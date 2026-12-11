@@ -32,7 +32,7 @@ The admin page returns 404 unless the signed-in user's profile role is `moderato
 
 ## 3. Scheduled menu sync
 
-`.github/workflows/sync-menus.yml` runs at 10:15 and 16:15 UTC (early morning and midday in Toronto) and on manual dispatch. It installs the Python requirements, runs the sync, runs the ingestion tests, and commits changes in `data/` back to `main`.
+`.github/workflows/sync-menus.yml` runs at 05:07, 11:07 and 16:07 UTC (12:07 am, 6:07 am and 11:07 am in Toronto in winter; an hour later in summer) and on manual dispatch. McMaster switches to the new day's menu at midnight, so the first run picks it up. It installs the Python requirements, runs the sync, runs the ingestion tests, and commits changes in `data/` back to `main`.
 
 Requirements:
 

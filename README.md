@@ -39,7 +39,7 @@ MacFoody is a free, community-driven campus food app for McMaster University stu
 
 ## How the data works
 
-Official menu data is scraped from McMaster's public [MacNutrition menu report](https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today) by a Python job in [`ingestion/`](ingestion/) and stored as versioned JSON in [`data/`](data/). A GitHub Actions workflow refreshes it every morning and around midday (America/Toronto). Hours come from the Hospitality Services "Open Now" feed. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for what was verified and what wasn't.
+Official menu data is scraped from McMaster's public [MacNutrition menu report](https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today) by a Python job in [`ingestion/`](ingestion/) and stored as versioned JSON in [`data/`](data/). A GitHub Actions workflow refreshes it just after midnight, early morning and late morning (America/Toronto). Hours come from the Hospitality Services "Open Now" feed. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for what was verified and what wasn't.
 
 Rules MacFoody follows:
 

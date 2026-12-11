@@ -2,9 +2,11 @@ name: Sync menus
 
 on:
   schedule:
-    # 10:15 and 16:15 UTC = early morning and midday in Toronto
-    - cron: "15 10 * * *"
-    - cron: "15 16 * * *"
+    # GitHub cron runs in UTC. Toronto is UTC-5 in winter (UTC-4 in summer).
+    # McMaster's site switches to the new day's menu at midnight Toronto time.
+    - cron: "7 5 * * *"   # 12:07 am EST / 1:07 am EDT: new day's menu
+    - cron: "7 11 * * *"  # 6:07 am EST / 7:07 am EDT: before breakfast, catches overnight edits
+    - cron: "7 16 * * *"  # 11:07 am EST / 12:07 pm EDT: lunch-time changes and hours
   workflow_dispatch:
 
 permissions:
