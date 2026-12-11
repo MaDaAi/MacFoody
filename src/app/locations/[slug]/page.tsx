@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FavouriteLocationButton } from "@/components/favourite-location";
-import { FoodCard, FoodGrid } from "@/components/food-card";
+import { LocationMenu } from "@/components/location-menu";
 import { ReportButton } from "@/components/report-button";
 import { Badge, Card, EmptyState, Notice, PageHeader } from "@/components/ui";
 import { getHours, getMenuDay } from "@/lib/data";
@@ -40,11 +40,6 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   const todayHours = days[today];
   const state = openStateNow(todayHours);
   const items = day.items.filter((i) => i.locationSlug === slug);
-  const byStation = new Map<string, typeof items>();
-  for (const i of items) {
-    const st = i.stations[0];
-    byStation.set(st, [...(byStation.get(st) ?? []), i]);
-  }
   const week = Object.keys(days).filter((d) => d >= today).sort().slice(0, 7);
   const reviewed = items.filter((i) => ratings.get(i.id)?.reviewCount);
   const locRating = reviewed.length
@@ -113,25 +108,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         ) : items.length === 0 ? (
           <EmptyState title="No menu published for today">Menus usually appear on the official site by the morning.</EmptyState>
         ) : (
-          <div className="space-y-6">
-            <nav aria-label="Stations" className="flex flex-wrap gap-2">
-              {[...byStation.keys()].map((st) => (
-                <a key={st} href={`#st-${st.replace(/\W+/g, "-")}`} className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm hover:border-primary">
-                  {st} ({byStation.get(st)!.length})
-                </a>
-              ))}
-            </nav>
-            {[...byStation.entries()].map(([st, list]) => (
-              <section key={st} id={`st-${st.replace(/\W+/g, "-")}`} className="scroll-mt-24">
-                <h3 className="mb-2 font-semibold">{st}</h3>
-                <FoodGrid>
-                  {list.map((i) => (
-                    <FoodCard key={i.id} item={i} stats={ratings.get(i.id)} showLocation={false} />
-                  ))}
-                </FoodGrid>
-              </section>
-            ))}
-          </div>
+          <LocationMenu items={items.map((i) => ({ ...i, ingredients: null, priceHistory: [], courses: [], sourceUrl: "", servingText: null }))} ratings={Object.fromEntries([...ratings].filter(([id]) => items.some((i) => i.id === id)))} />
         )}
         <p className="mt-4 text-xs text-muted">
           Scheduled menus don&apos;t guarantee an item is in stock. <Link href="/about" className="underline">About our data</Link>

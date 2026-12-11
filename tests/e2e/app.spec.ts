@@ -74,6 +74,23 @@ test.describe("tracker", () => {
   });
 });
 
+test.describe("location menu", () => {
+  test("filters a location's menu without leaving the page", async ({ page }) => {
+    await page.goto("/locations/centro");
+    const count = page.getByText(/^\d+ of \d+ dishes$/);
+    const total = Number((await count.textContent())!.split(" of ")[1].split(" ")[0]);
+    await page.getByRole("button", { name: "Halal", exact: true }).click();
+    const halal = Number((await count.textContent())!.split(" of ")[0]);
+    expect(halal).toBeGreaterThan(0);
+    expect(halal).toBeLessThan(total);
+    await page.getByPlaceholder("Search this menu").fill("chicken");
+    const both = Number((await count.textContent())!.split(" of ")[0]);
+    expect(both).toBeLessThanOrEqual(halal);
+    await page.getByRole("button", { name: "Clear" }).click();
+    await expect(count).toHaveText(`${total} of ${total} dishes`);
+  });
+});
+
 test.describe("pages", () => {
   for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/guidelines", "/about"]) {
     test(`${path} renders`, async ({ page }) => {

@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - "Where you should be" from the official residence budget planner: pick your plan (Traditional or Apartment-style, A–D) and the Tracker shows today's target TouchNet balance, how far ahead or behind you are, and the next weeks' targets.
 - "Continue with Google" sign-in (needs a Google OAuth client configured in Supabase).
+- Location pages: a sticky filter bar (search, diet chips, "My diet", meal period, sort, list/grid) and station chips that filter in place; long stations show 6 dishes with "Show all"; a back-to-top button.
 
 ### Changed
 
