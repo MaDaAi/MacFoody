@@ -118,8 +118,14 @@ if (process.argv.includes("--check")) {
     failed = true;
   }
   for (const out of [OUT_MD, OUT_TXT]) {
-    if (!existsSync(out) || readFileSync(out, "utf8").replace(/\r\n?/g, "\n") !== output) {
+    const current = existsSync(out) ? readFileSync(out, "utf8").replace(/\r\n?/g, "\n") : "";
+    if (current !== output) {
+      const a = current.split("\n");
+      const b = output.split("\n");
+      const i = a.findIndex((line, n) => line !== b[n]);
+      const at = i === -1 ? Math.min(a.length, b.length) : i;
       console.error(`${out} is out of date. Run: node scripts/third-party-notices.mjs`);
+      console.error(`  first difference at line ${at + 1}:\n  committed: ${JSON.stringify(a[at])}\n  generated: ${JSON.stringify(b[at])}`);
       failed = true;
     }
   }
