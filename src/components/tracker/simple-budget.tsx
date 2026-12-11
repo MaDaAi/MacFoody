@@ -7,8 +7,8 @@ import { useState } from "react";
 import type { PaymentMethod } from "@/lib/budget";
 import { cn } from "@/lib/cn";
 import { formatCents, parseDollars } from "@/lib/money";
-import { POLICY_2026_27 } from "@/lib/policies";
-import { setStore, uid, type BudgetSetup, type Store } from "@/lib/store";
+import { APARTMENT_RESIDENCES, POLICY_2026_27, findPlan, plannerTargetCents, weekEnding } from "@/lib/policies";
+import { setStore, uid, useStore, type BudgetSetup, type Store } from "@/lib/store";
 import { campusDateOf, campusToday, formatDateLabel } from "@/lib/time";
 import { buildTransaction, currentBalances, remainingToday, trackerForecast } from "@/lib/tracker";
 import { LOCATIONS } from "@/lib/locations";
@@ -60,11 +60,17 @@ function balancesFor(planType: PlanType, cents: number, flex: number) {
 export function QuickSetup({ onAdvanced }: { onAdvanced: () => void }) {
   const [step, setStep] = useState(0);
   const [planType, setPlanType] = useState<PlanType>("residence");
+  const [planCode, setPlanCode] = useState<string | null>(null);
   const [balance, setBalance] = useState("");
   const [end, setEnd] = useState(POLICY_2026_27.plannerEnd);
   const [weekendsOff, setWeekendsOff] = useState(false);
   const cents = parseDollars(balance);
   const copy = PLAN_COPY[planType];
+  const isRes = planType === "residence";
+  const totalSteps = isRes ? 3 : 2;
+  const balanceStep = isRes ? 2 : 1;
+  const plan = findPlan(planCode);
+  const target = plan ? plannerTargetCents(plan, campusToday()) : null;
 
   function save() {
     if (cents == null || cents < 0) return;
@@ -73,7 +79,7 @@ export function QuickSetup({ onAdvanced }: { onAdvanced: () => void }) {
       ...s,
       budget: {
         planType,
-        planCode: null,
+        planCode: isRes ? planCode : null,
         balances: balancesFor(planType, cents, 0),
         balancesAsOf: now,
         schedule: { start: campusToday(), end, excludedWeekdays: weekendsOff ? [0, 6] : [], awayDates: [], awayRanges: [] },
@@ -88,8 +94,55 @@ export function QuickSetup({ onAdvanced }: { onAdvanced: () => void }) {
 
   return (
     <Card className="mx-auto max-w-xl p-6">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gold">Step {step + 1} of 2</p>
-      {step === 0 ? (
+      <p className="text-xs font-semibold uppercase tracking-wide text-gold">
+        Step {step + 1} of {totalSteps}
+      </p>
+      {step === 1 && isRes ? (
+        <div>
+          <h2 className="mt-1 font-display text-2xl font-bold">Which meal plan do you have?</h2>
+          <p className="mt-1 text-sm text-muted">It&apos;s on your residence or MacCard account. If you didn&apos;t pick one, you were given plan C.</p>
+          {(["traditional", "apartment"] as const).map((group) => (
+            <div key={group} className="mt-4">
+              <p className="text-sm font-semibold">{group === "traditional" ? "Traditional" : "Apartment-style"}</p>
+              <p className="text-xs text-muted">
+                {group === "traditional" ? "Any residence" : `Only ${APARTMENT_RESIDENCES.join(", ")}`}
+              </p>
+              <div className="mt-2 grid grid-cols-4 gap-2">
+                {POLICY_2026_27.plans
+                  .filter((p) => p.group === group)
+                  .map((p) => (
+                    <button
+                      key={p.code}
+                      type="button"
+                      onClick={() => {
+                        setPlanCode(p.code);
+                        setStep(2);
+                      }}
+                      className="rounded-xl border border-border bg-surface px-2 py-3 text-center hover:border-primary hover:bg-primary-soft"
+                    >
+                      <span className="block font-display text-xl font-bold">{p.code.split(" ")[1]}</span>
+                      <span className="text-[11px] text-muted">{formatCents(p.basicCents, { compact: true })}</span>
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+          <div className="mt-5 flex items-center justify-between gap-2">
+            <Button variant="ghost" onClick={() => setStep(0)}>
+              Back
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setPlanCode(null);
+                setStep(2);
+              }}
+            >
+              Not sure / 4-month plan
+            </Button>
+          </div>
+        </div>
+      ) : step === 0 ? (
         <>
           <h2 className="mt-1 font-display text-2xl font-bold">How do you pay for food?</h2>
           <div className="mt-4 grid gap-2">
@@ -135,6 +188,11 @@ export function QuickSetup({ onAdvanced }: { onAdvanced: () => void }) {
               />
             </div>
             <span className="mt-2 block text-sm text-muted">{copy.balanceHint}</span>
+            {plan && target != null && (
+              <span className="mt-2 block rounded-xl bg-accent-soft px-3 py-2 text-sm">
+                The official {plan.code} planner says you should be at about <strong className="text-gold">{formatCents(target)}</strong> today.
+              </span>
+            )}
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm">
@@ -147,7 +205,7 @@ export function QuickSetup({ onAdvanced }: { onAdvanced: () => void }) {
             </label>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <Button variant="ghost" onClick={() => setStep(0)}>
+            <Button variant="ghost" onClick={() => setStep(balanceStep - 1)}>
               Back
             </Button>
             <Button type="submit" disabled={cents == null} className="px-6">
@@ -241,6 +299,8 @@ export function SimpleBudget({ store, onAdvanced }: { store: Store; onAdvanced: 
           </span>
         </div>
       </section>
+
+      {isRes && <PlannerCard setup={setup} balance={balance} today={today} />}
 
       {f.runOutDate ? (
         <Notice tone="warning" title={`At your current pace you'll run out around ${formatDateLabel(f.runOutDate, today)}`}>
@@ -346,4 +406,110 @@ export function SimpleBudget({ store, onAdvanced }: { store: Store; onAdvanced: 
       </button>
     </div>
   );
+}
+
+/** "Where you should be" from the official residence budget planner. */
+function PlannerCard({ setup, balance, today }: { setup: BudgetSetup; balance: number; today: string }) {
+  const plan = findPlan(setup.planCode);
+  if (!plan) {
+    return (
+      <Card className="p-5">
+        <h2 className="font-display text-lg font-bold">Compare with the official planner</h2>
+        <p className="mt-1 text-sm text-muted">Pick your plan to see the balance Hospitality Services says you should have each week.</p>
+        <PlanPicker />
+      </Card>
+    );
+  }
+  const target = plannerTargetCents(plan, today);
+  if (target == null) {
+    return (
+      <Card className="p-5 text-sm text-muted">
+        The official {plan.code} planner runs {POLICY_2026_27.plannerStart} to {POLICY_2026_27.plannerEnd}, so there&apos;s no target for today.
+      </Card>
+    );
+  }
+  const sunday = weekEnding(today);
+  const weekTarget = plannerTargetCents(plan, sunday) ?? 0;
+  const diff = balance - target;
+  const ahead = diff >= 0;
+  const close = Math.abs(diff) < 1000;
+  const upcoming = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(`${sunday}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 7 * i);
+    const iso = d.toISOString().slice(0, 10);
+    return { date: iso, cents: plannerTargetCents(plan, iso) };
+  }).filter((w) => w.cents != null);
+
+  return (
+    <Card className="p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gold">Official planner · {plan.code}</p>
+          <h2 className="mt-1 font-display text-lg font-bold">You should be at about {formatCents(target)} today</h2>
+        </div>
+        <span
+          className={cn(
+            "rounded-full px-3 py-1 text-sm font-bold",
+            close ? "bg-success-soft text-success" : ahead ? "bg-accent-soft text-gold" : "bg-danger-soft text-danger",
+          )}
+        >
+          {close ? "Right on track" : ahead ? `${formatCents(diff)} ahead` : `${formatCents(-diff)} behind`}
+        </span>
+      </div>
+      <p className="mt-2 text-sm text-muted">
+        {close
+          ? "Your TouchNet balance matches the planner."
+          : ahead
+            ? "You have more left than the planner expects, so you can treat yourself a bit. Remember unused Overhead disappears after the Winter term."
+            : "You've spent faster than the planner. Slowing down a little now keeps you from running short in April."}{" "}
+        Aim for <strong className="text-text">{formatCents(weekTarget)}</strong> by {formatDateLabel(sunday, today)}.
+      </p>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer font-semibold text-primary">Next few weeks</summary>
+        <table className="mt-2 w-full">
+          <tbody>
+            {upcoming.map((w) => (
+              <tr key={w.date} className="border-t border-border">
+                <td className="py-1.5 text-muted">Week ending {formatDateLabel(w.date, today)}</td>
+                <td className="py-1.5 text-right font-semibold tabular-nums">{formatCents(w.cents)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-2 text-xs text-muted">
+          Calculated the same way as the{" "}
+          <a href="https://hospitality.mcmaster.ca/meal-plans-and-cards/meal-plans/residence-meal-plans/" target="_blank" rel="noopener noreferrer" className="underline">
+            Hospitality Services planner
+          </a>{" "}
+          (an even spend over 238 days, Aug 23 – Apr 18).
+        </p>
+      </details>
+      <PlanPicker compact />
+    </Card>
+  );
+}
+
+function PlanPicker({ compact = false }: { compact?: boolean }) {
+  const setup = useStoreBudget();
+  return (
+    <label className={cn("block text-sm", compact ? "mt-3" : "mt-3")}>
+      <span className={cn(compact ? "text-xs text-muted" : "font-semibold")}>{compact ? "Wrong plan? " : "My plan"}</span>
+      <select
+        value={setup?.planCode ?? ""}
+        onChange={(e) => setStore((s) => ({ ...s, budget: s.budget ? { ...s.budget, planCode: e.target.value || null } : s.budget }))}
+        className={cn("rounded-lg border border-border bg-bg px-2", compact ? "ml-1 h-8 text-xs" : "mt-1 h-10 w-full")}
+      >
+        <option value="">Not sure / 4-month plan</option>
+        {POLICY_2026_27.plans.map((p) => (
+          <option key={p.code} value={p.code}>
+            {p.code.replace("Trad", "Traditional").replace("Apt", "Apartment")}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function useStoreBudget() {
+  return useStore().budget;
 }

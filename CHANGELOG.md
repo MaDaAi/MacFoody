@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-10
+
+### Added
+
+- "Where you should be" from the official residence budget planner: pick your plan (Traditional or Apartment-style, A–D) and the Tracker shows today's target TouchNet balance, how far ahead or behind you are, and the next weeks' targets.
+- "Continue with Google" sign-in (needs a Google OAuth client configured in Supabase).
+
+### Changed
+
+- The admin page is only reachable by moderators and admins (404 for everyone else, enforced in the proxy and the page) and its link is hidden from other users.
+- Theme is a simple light/dark switch; it starts out matching the device.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added

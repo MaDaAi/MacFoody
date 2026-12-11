@@ -21,6 +21,14 @@ Any other host works with `npm ci && npm run build && npm start`. The `data/` di
 4. Authentication → URL configuration: site URL = your domain; add `https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for development) to redirect URLs.
 5. Storage: the migration creates the public `review-photos` bucket (JPEG/WebP, 5 MB).
 6. Promote yourself: `update public.profiles set role = 'admin' where username = '…';`
+7. Google sign-in (optional):
+   1. Google Cloud Console → APIs & Services → OAuth consent screen: create an **External** app named MacFoody, add your support email, scopes `email`, `profile`, `openid`, then publish it.
+   2. Credentials → Create credentials → OAuth client ID → **Web application**.
+      - Authorized JavaScript origins: `https://<your-domain>`
+      - Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
+   3. Supabase → Authentication → Sign In / Providers → Google: enable, paste the client ID and client secret, save.
+
+The admin page returns 404 unless the signed-in user's profile role is `moderator` or `admin`.
 
 ## 3. Scheduled menu sync
 

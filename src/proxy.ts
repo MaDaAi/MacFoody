@@ -1,12 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Keeps the Supabase auth session fresh. A no-op when Supabase isn't configured. */
+const notFound = () => new NextResponse("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
+
+/**
+ * Keeps the Supabase auth session fresh, and hides /admin from everyone who
+ * isn't a moderator or admin (they get a plain 404).
+ */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const isAdmin = request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/");
   let response = NextResponse.next({ request });
-  if (!url || !key) return response;
+  if (!url || !key) return isAdmin ? notFound() : response;
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -19,7 +25,13 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  if (isAdmin) {
+    const userId = data?.claims?.sub;
+    if (!userId) return notFound();
+    const { data: profile } = await supabase.from("profiles").select("role, status").eq("id", userId).maybeSingle();
+    if (!profile || profile.status === "banned" || (profile.role !== "moderator" && profile.role !== "admin")) return notFound();
+  }
   return response;
 }
 

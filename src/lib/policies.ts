@@ -196,3 +196,32 @@ export function startingBalances(plan: PlanOption): { basic: Cents; overhead: Ce
   const overhead = Math.floor(plan.basicCents / 2);
   return { basic: plan.basicCents - overhead, overhead };
 }
+
+/**
+ * The official budget planner's target Basic balance (the number on TouchNet)
+ * for a plan on a given date. The published weekly table is a straight line
+ * from 50% of the BASIC account on the start date to $0 on the end date over
+ * 238 days (34 weeks); this formula reproduces 267 of its 272 values exactly
+ * (the other 5 are typos on the page). Returns null outside the planner period.
+ */
+export function plannerTargetCents(plan: PlanOption, date: string, policy: MealPlanPolicy = POLICY_2026_27): Cents | null {
+  if (date < policy.plannerStart || date > policy.plannerEnd) return null;
+  const start = startingBalances(plan).basic;
+  const days = Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${policy.plannerStart}T12:00:00Z`)) / 864e5);
+  const left = Math.max(0, policy.plannerDays - days);
+  return Math.round((start * left) / policy.plannerDays);
+}
+
+/** The next Sunday on or after `date` (the planner's week-end rows). */
+export function weekEnding(date: string): string {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+export function findPlan(code: string | null | undefined, policy: MealPlanPolicy = POLICY_2026_27): PlanOption | undefined {
+  return code ? policy.plans.find((p) => p.code === code) : undefined;
+}
+
+/** Residences that can choose Apartment-style plans (everyone can choose Traditional). */
+export const APARTMENT_RESIDENCES = ["Bates", "Mary E. Keyes", "select Lincoln Alexander Hall rooms"];

@@ -14,8 +14,8 @@ Please **don't open a public issue** for security problems. Use GitHub's private
 
 | Area | Control |
 | --- | --- |
-| Authorization | Supabase RLS on all tables; role/status changes blocked for non-admins by trigger; moderation actions audited |
-| Authentication | Email magic links (no passwords stored); confirmed email required; session refresh limited to community routes |
+| Authorization | Supabase RLS on all tables; role/status changes blocked for non-admins by trigger; moderation actions audited; `/admin` returns 404 to non-staff (checked in the proxy and the page) |
+| Authentication | Google OAuth or email magic links (no passwords stored); confirmed email required; session refresh limited to community routes |
 | Input | Length/range `check` constraints in the DB; ID/slug regex validation in routes; parameterized queries via Supabase client |
 | XSS | React escaping; no `dangerouslySetInnerHTML` except the static theme boot script; CSP with `object-src 'none'`, `frame-ancestors 'none'` |
 | CSRF | State-changing route handlers check `Origin`; Supabase writes use bearer tokens, not ambient cookies |

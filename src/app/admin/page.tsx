@@ -1,9 +1,11 @@
 import { CheckCircle2, CircleAlert, CircleX, Database } from "lucide-react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { ModerationQueue } from "@/components/moderation-queue";
 import { Badge, Card, Notice, PageHeader, Stat } from "@/components/ui";
 import { getAvailableDates, getFoods, getHours, getIngestionRuns, getMenuDay } from "@/lib/data";
+import { isStaff } from "@/lib/supabase/roles";
 import { campusToday, isOlderThan, relativeTime } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
@@ -12,6 +14,8 @@ export const dynamic = "force-dynamic";
 const ICON = { success: CheckCircle2, partial: CircleAlert, failed: CircleX, running: CircleAlert };
 
 export default async function AdminPage() {
+  // Staff only. Everyone else gets a 404 so the page isn't discoverable.
+  if (!(await isStaff())) notFound();
   const today = campusToday();
   const [runs, foods, dates, day, hours] = await Promise.all([getIngestionRuns(), getFoods(), getAvailableDates(), getMenuDay(today), getHours()]);
   const last = runs[0];
@@ -25,7 +29,7 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Admin" subtitle="Data health is public for transparency. Moderation tools need a moderator account." />
+      <PageHeader title="Admin" subtitle="Data health and moderation tools for MacFoody staff." />
 
       <section className="space-y-4">
         <h2 className="flex items-center gap-2 font-display text-xl font-bold">

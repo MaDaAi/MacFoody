@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/supabase/use-auth";
 import { Logo } from "./logo";
 
 const PRIMARY = [
@@ -20,12 +21,16 @@ const SECONDARY = [
   { href: "/favourites", label: "Favourites", icon: Heart },
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/settings", label: "Settings", icon: Settings },
-  { href: "/admin", label: "Admin", icon: ShieldCheck },
 ];
+
+const STAFF_LINK = { href: "/admin", label: "Admin", icon: ShieldCheck };
 
 export function Sidebar() {
   const pathname = usePathname();
   const { compareTray } = useStore();
+  const { profile } = useAuth();
+  const staff = profile?.role === "moderator" || profile?.role === "admin";
+  const links = staff ? [...SECONDARY, STAFF_LINK] : SECONDARY;
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-border bg-surface px-3 py-5 lg:flex">
       <Link href="/" className="mb-6 px-2" aria-label="MacFoody home">
@@ -52,7 +57,7 @@ export function Sidebar() {
       </nav>
       <div className="my-4 h-px bg-border" />
       <nav aria-label="Secondary" className="flex flex-col gap-1">
-        {SECONDARY.map(({ href, label, icon: Icon }) => (
+        {links.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}

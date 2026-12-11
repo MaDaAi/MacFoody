@@ -13,7 +13,7 @@ import {
   type Schedule,
 } from "@/lib/budget";
 import { formatCents, parseDollars, percentOf, splitHalf } from "@/lib/money";
-import { POLICY_2026_27, startingBalances } from "@/lib/policies";
+import { POLICY_2026_27, plannerTargetCents, startingBalances, weekEnding } from "@/lib/policies";
 
 const sched = (over: Partial<Schedule> = {}): Schedule => ({
   start: "2027-01-04",
@@ -94,6 +94,21 @@ describe("residence meal plan (verified 2026-27 policy)", () => {
     expect(mealPlanPurchasingPower(1000, 300)).toBe(1300);
     expect(mealPlanPurchasingPower(300, 1000)).toBe(600);
     expect(forfeitableOverhead(300, 1000)).toBe(700);
+  });
+
+  it("reproduces the official weekly budget planner", () => {
+    const plan = (code: string) => POLICY_2026_27.plans.find((p) => p.code === code)!;
+    // Values from the 2026-27 planner table on hospitality.mcmaster.ca
+    expect(plannerTargetCents(plan("Trad A"), "2026-08-23")).toBe(352250);
+    expect(plannerTargetCents(plan("Trad A"), "2026-08-30")).toBe(341890);
+    expect(plannerTargetCents(plan("Trad B"), "2026-11-01")).toBe(256765);
+    expect(plannerTargetCents(plan("Trad D"), "2026-12-13")).toBe(204485);
+    expect(plannerTargetCents(plan("Apt A"), "2026-10-04")).toBe(179324);
+    expect(plannerTargetCents(plan("Apt C"), "2027-03-28")).toBe(21331);
+    expect(plannerTargetCents(plan("Trad C"), "2027-04-18")).toBe(0);
+    expect(plannerTargetCents(plan("Trad C"), "2027-05-01")).toBeNull();
+    expect(weekEnding("2026-12-10")).toBe("2026-12-13");
+    expect(weekEnding("2026-12-13")).toBe("2026-12-13");
   });
 
   it("shows the TouchNet charge as half the menu price", () => {

@@ -47,9 +47,12 @@ test.describe("tracker", () => {
   test("quick setup with a TouchNet balance, then log a dish", async ({ page }) => {
     await page.goto("/tracker");
     await page.getByRole("button", { name: /Residence meal plan/ }).click();
+    await page.getByRole("button", { name: /^C\s*\$7,505$/ }).click();
+    await expect(page.getByText(/official Trad C planner says you should be at about/)).toBeVisible();
     await page.getByLabel("Your balance on TouchNet 360").fill("1000");
     await page.getByRole("button", { name: "Start tracking" }).click();
     await expect(page.getByText("You can still spend today")).toBeVisible();
+    await expect(page.getByText(/Official planner · Trad C/)).toBeVisible();
     await expect(page.getByText("$1,000.00").first()).toBeVisible();
 
     await page.goto("/search?price_min=5&price_max=6&sort=price_asc");
@@ -72,13 +75,20 @@ test.describe("tracker", () => {
 });
 
 test.describe("pages", () => {
-  for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/guidelines", "/about", "/admin"]) {
+  for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/guidelines", "/about"]) {
     test(`${path} renders`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBeLessThan(400);
       await expect(page.locator("h1")).toHaveCount(1);
     });
   }
+
+  test("admin page is hidden from signed-out visitors", async ({ page }) => {
+    const res = await page.goto("/admin");
+    expect(res?.status()).toBe(404);
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
+  });
 
   test("unknown food returns 404", async ({ page }) => {
     const res = await page.goto("/food/does-not-exist-123");

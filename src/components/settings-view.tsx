@@ -4,7 +4,8 @@ import { Download, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { clearStore, migrate, setStore, updatePrefs, useHydrated, useStore, type Theme } from "@/lib/store";
+import { clearStore, migrate, setStore, updatePrefs, useHydrated, useStore } from "@/lib/store";
+import { useEffectiveTheme } from "./theme";
 import { Button, Card, Notice, Skeleton } from "./ui";
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -23,6 +24,7 @@ export function SettingsView() {
   const store = useStore();
   const hydrated = useHydrated();
   const [msg, setMsg] = useState<string | null>(null);
+  const theme = useEffectiveTheme();
   if (!hydrated) return <Skeleton className="h-96 w-full" />;
   const { prefs } = store;
 
@@ -32,9 +34,9 @@ export function SettingsView() {
         <div className="py-4">
           <h2 className="font-display text-lg font-bold">Appearance</h2>
           <div role="radiogroup" aria-label="Theme" className="mt-2 flex gap-2">
-            {(["system", "light", "dark"] as Theme[]).map((t) => (
-              <label key={t} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm capitalize ${prefs.theme === t ? "border-primary bg-primary-soft font-semibold text-primary" : "border-border"}`}>
-                <input type="radio" name="theme" className="sr-only" checked={prefs.theme === t} onChange={() => updatePrefs({ theme: t })} />
+            {(["light", "dark"] as const).map((t) => (
+              <label key={t} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm capitalize ${theme === t ? "border-primary bg-primary-soft font-semibold text-primary" : "border-border"}`}>
+                <input type="radio" name="theme" className="sr-only" checked={theme === t} onChange={() => updatePrefs({ theme: t })} />
                 {t}
               </label>
             ))}
