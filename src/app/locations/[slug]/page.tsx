@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 
 import { FavouriteLocationButton } from "@/components/favourite-location";
 import { LocationMenu } from "@/components/location-menu";
+import { StationHoursCard } from "@/components/station-hours-card";
 import { ReportButton } from "@/components/report-button";
 import { Badge, Card, EmptyState, Notice, PageHeader } from "@/components/ui";
-import { getHours, getMenuDay } from "@/lib/data";
+import { getHours, getMenuDay, getStationSections } from "@/lib/data";
 import { formatRanges, openStateNow } from "@/lib/hours";
 import { LOCATIONS, directionsUrl, getLocation } from "@/lib/locations";
 import { getRatingStats } from "@/lib/supabase/public";
@@ -35,7 +36,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   const loc = getLocation(slug);
   if (!loc) notFound();
   const today = campusToday();
-  const [day, hoursDoc, ratings] = await Promise.all([getMenuDay(today), getHours(), getRatingStats()]);
+  const [day, hoursDoc, ratings, sections] = await Promise.all([getMenuDay(today), getHours(), getRatingStats(), getStationSections(slug)]);
   const days = hoursDoc?.locations[slug]?.days ?? {};
   const todayHours = days[today];
   const state = openStateNow(todayHours);
@@ -66,7 +67,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           <a href={loc.officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-sm font-semibold hover:bg-surface-2">
             Official page <ExternalLink className="h-3.5 w-3.5" aria-hidden />
           </a>
-          <ReportButton targetType="location" targetId={slug} label="Report a change" kinds={["incorrect_info", "unavailable", "other"]} />
+          <ReportButton targetType="location" targetId={slug} label="Report a change" kinds={["station_hours", "incorrect_info", "unavailable", "other"]} />
         </div>
       </PageHeader>
       <p className="max-w-2xl text-muted">{loc.description}</p>
@@ -101,6 +102,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         </Card>
       </div>
 
+      <StationHoursCard sections={sections} locationCloses={todayHours?.ranges.at(-1)?.close ?? null} />
+
       <section>
         <h2 className="mb-3 font-display text-xl font-bold">Today&apos;s menu</h2>
         {!loc.hasOfficialMenu ? (
@@ -108,7 +111,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         ) : items.length === 0 ? (
           <EmptyState title="No menu published for today">Menus usually appear on the official site by the morning.</EmptyState>
         ) : (
-          <LocationMenu items={items.map((i) => ({ ...i, ingredients: null, priceHistory: [], courses: [], sourceUrl: "", servingText: null }))} ratings={Object.fromEntries([...ratings].filter(([id]) => items.some((i) => i.id === id)))} />
+          <LocationMenu sections={sections} locationCloses={todayHours?.ranges.at(-1)?.close ?? null} items={items.map((i) => ({ ...i, ingredients: null, priceHistory: [], sourceUrl: "", servingText: null }))} ratings={Object.fromEntries([...ratings].filter(([id]) => items.some((i) => i.id === id)))} />
         )}
         <p className="mt-4 text-xs text-muted">
           Scheduled menus don&apos;t guarantee an item is in stock. <Link href="/about" className="underline">About our data</Link>

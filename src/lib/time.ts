@@ -80,3 +80,9 @@ export function isoDaysAgo(days: number): string {
 export function isOlderThan(iso: string | null | undefined, hours: number): boolean {
   return !iso || Date.now() - new Date(iso).getTime() > hours * 3600 * 1000;
 }
+
+/** Day of week in America/Toronto (0 = Sunday). */
+export function campusWeekday(now: Date = new Date()): number {
+  const name = new Intl.DateTimeFormat("en-CA", { timeZone: CAMPUS_TZ, weekday: "short" }).format(now);
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(name);
+}

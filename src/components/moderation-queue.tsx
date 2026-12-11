@@ -107,7 +107,7 @@ export function ModerationQueue() {
           <div className="space-y-2">
             {reports.map((r) => {
               const href = LINK[r.target_type](r.target_id);
-              const isData = ["incorrect_info", "unavailable", "allergen_discrepancy"].includes(r.kind);
+              const isData = ["incorrect_info", "unavailable", "allergen_discrepancy", "station_hours"].includes(r.kind);
               return (
                 <Card key={r.id} className="p-4 text-sm">
                   <div className="flex flex-wrap items-center gap-2">

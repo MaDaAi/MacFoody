@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from .hours import sync_hours
+from .station_hours import sync_station_hours
 from .pipeline import sync
 
 
@@ -44,7 +45,12 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # hours are optional; keep previous file
             logging.warning("hours sync failed: %s", exc)
             run["hoursLocations"] = 0
-    summary = {k: run.get(k) for k in ("status", "offerings", "newFoods", "labelsFetched", "requests", "hoursLocations")}
+        try:
+            run["stationSchedules"] = sync_station_hours(Path(args.data_dir))
+        except Exception as exc:  # optional; keep previous file
+            logging.warning("station hours sync failed: %s", exc)
+            run["stationSchedules"] = 0
+    summary = {k: run.get(k) for k in ("status", "offerings", "newFoods", "labelsFetched", "requests", "hoursLocations", "stationSchedules")}
     summary["errors"] = len(run["errors"])
     print(json.dumps(summary))
     return 0 if run["status"] != "failed" else 1

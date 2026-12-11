@@ -51,6 +51,18 @@ One request at a time, at least 0.75 s apart, 4 retries with exponential backoff
 
 Returns 23 outlets with per-day status (`open`, `closed`, `24hours`) and time ranges like `7:30am`–`3pm` (split service is supported). Times are converted to 24-hour `HH:MM` in America/Toronto and stored in `data/hours.json`.
 
+## 2b. Station and sub-menu hours
+
+The LibCal feed only has whole-location hours. Several locations run stations or menus on their own schedule, which the official menu pages (`https://hospitality.mcmaster.ca/locations/our-locations/<location>-menu/`) list under each section heading, e.g. Centro "Late Night Favourites — Monday - Friday | 8:00 pm - 11:00 pm", "Weekend Favourites — Saturday - Sunday | 12:00 pm - Close", "Smash House Burgers — Only available Mondays & Wednesday | 8:00 pm - 10:00 pm", La Piazza "Breakfast — Monday - Friday | 8:00 am - 11:00 am", Bistro@MKR "Lunch: Monday - Friday ... | Dinner: Sunday - Thursday ...". `station_hours.py` parses these into `data/station-hours.json` (12 sections as of 2026-12-11). Whole-location lines such as "Friday: 11:00 am - 6:00 pm" are skipped because LibCal is the source for those.
+
+Some stations close earlier than their location (students report this for Tazij at La Piazza), but **no official page or feed publishes those times**. MacFoody doesn't guess them. Students can report station hours from a location page ("A station opens or closes at different times"); a moderator checks the report (a posted sign or confirmation from staff) and adds it to `data/station-hours-overrides.json`:
+
+```json
+{ "location": "la-piazza", "station": "Tazij", "days": [1, 2, 3, 4, 5], "open": "11:00", "close": "19:00", "checkedOn": "2026-12-11", "note": "Posted sign at the station" }
+```
+
+These appear on the site labelled "student-verified" with the date they were checked.
+
 ## 3. Locations directory
 
 From `https://hospitality.mcmaster.ca/locations/our-locations/`: names, buildings, descriptions and official menu page links, hard-coded in `src/lib/locations.ts`. Building coordinates are **approximate** and used only for "near me" sorting; the UI says so.

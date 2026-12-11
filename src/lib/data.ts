@@ -5,6 +5,7 @@ import path from "node:path";
 import { cache } from "react";
 
 import { buildMenuItems } from "./menu-model";
+import type { StationSection } from "./station-hours";
 import type { DayHours, IngestionRun, MenuItem, RawFood, RawOffering } from "./types";
 import { campusToday } from "./time";
 
@@ -135,4 +136,28 @@ export async function getDayHours(slug: string, date = campusToday()): Promise<D
 
 export const getIngestionRuns = cache(async (): Promise<IngestionRun[]> => {
   return (await readJson<{ runs: IngestionRun[] }>("ingestion-runs.json"))?.runs ?? [];
+});
+
+interface StationHoursDoc {
+  fetchedAt: string;
+  locations: Record<string, { sourceUrl: string; sections: Omit<StationSection, "source">[] }>;
+}
+
+interface OverridesDoc {
+  entries: (Omit<StationSection, "source" | "name"> & { location: string; station: string })[];
+}
+
+/** Official sub-menu schedules plus moderator-verified station hours. */
+export const getStationSections = cache(async (slug: string): Promise<StationSection[]> => {
+  const [official, overrides] = await Promise.all([
+    readJson<StationHoursDoc>("station-hours.json"),
+    readJson<OverridesDoc>("station-hours-overrides.json"),
+  ]);
+  const loc = official?.locations[slug];
+  const out: StationSection[] = (loc?.sections ?? []).map((s) => ({ ...s, source: "official", sourceUrl: loc?.sourceUrl }));
+  for (const e of overrides?.entries ?? []) {
+    if (e.location !== slug) continue;
+    out.push({ name: e.station, days: e.days, open: e.open, close: e.close, source: "community", checkedOn: e.checkedOn, note: e.note });
+  }
+  return out;
 });

@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Notice, buttonClass } from "./ui";
 
-type Kind = "abuse" | "spam" | "incorrect_info" | "unavailable" | "allergen_discrepancy" | "other";
+type Kind = "abuse" | "spam" | "incorrect_info" | "unavailable" | "allergen_discrepancy" | "station_hours" | "other";
 
 const KIND_LABELS: Record<Kind, string> = {
   abuse: "Harassment or offensive content",
@@ -16,6 +16,7 @@ const KIND_LABELS: Record<Kind, string> = {
   incorrect_info: "Incorrect price, nutrition or description",
   unavailable: "Not available right now",
   allergen_discrepancy: "Allergen or dietary info looks wrong",
+  station_hours: "A station opens or closes at different times (tell us which and when)",
   other: "Something else",
 };
 

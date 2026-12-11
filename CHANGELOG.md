@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-11
+
+### Added
+
+- Station and sub-menu hours: official schedules parsed daily from the Hospitality Services menu pages (Centro late night, weekend, brunch and theme nights; La Piazza and Bistro-2-Go breakfast; Bistro@MKR lunch and dinner). Location pages show a live "Times inside this location" card, dim dishes that aren't being served right now, and add a "Serving now" filter.
+- Moderator-verified station hours (`data/station-hours-overrides.json`) for stations whose times aren't published, and a "station hours" report type.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added

@@ -6,7 +6,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { applyFilters, type FilterSpec, type SortKey } from "@/lib/filters";
 import { useHydrated, useStore } from "@/lib/store";
+import { sectionState, sectionsFor, formatSection, type StationSection } from "@/lib/station-hours";
 import type { DietaryTag, MealPeriod, MenuItem, RatingStats } from "@/lib/types";
+import { useCampusClock } from "./station-hours-card";
 import { DIET_LABELS } from "./dietary";
 import { FoodCard, FoodGrid } from "./food-card";
 import { EmptyState } from "./ui";
@@ -26,7 +28,17 @@ const SORTS: [SortKey | "menu", string][] = [
 ];
 const PREVIEW = 6;
 
-export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: Record<string, RatingStats> }) {
+export function LocationMenu({
+  items,
+  ratings,
+  sections = [],
+  locationCloses = null,
+}: {
+  items: MenuItem[];
+  ratings: Record<string, RatingStats>;
+  sections?: StationSection[];
+  locationCloses?: string | null;
+}) {
   const { prefs } = useStore();
   const hydrated = useHydrated();
   const [q, setQ] = useState("");
@@ -35,6 +47,8 @@ export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: R
   const [station, setStation] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey | "menu">("menu");
   const [useProfile, setUseProfile] = useState(false);
+  const [servingNow, setServingNow] = useState(false);
+  const clock = useCampusClock();
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [showTop, setShowTop] = useState(false);
   const [view, setView] = useState<"grid" | "list">("list");
@@ -57,6 +71,16 @@ export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: R
   }, [filterKey]);
 
   const ratingMap = useMemo(() => new Map(Object.entries(ratings)), [ratings]);
+  /** Why a dish isn't being served right now, or null if it is (or we don't know). */
+  const notServing = (item: MenuItem): string | null => {
+    if (!clock) return null;
+    const relevant = sectionsFor(sections, [...item.stations, ...item.courses]);
+    if (!relevant.length) return null;
+    const states = relevant.map((sec) => ({ sec, st: sectionState(sec, clock.weekday, clock.minutes, locationCloses) }));
+    if (states.some((x) => x.st.state === "open")) return null;
+    const first = states.find((x) => x.st.state === "later") ?? states[0];
+    return `${first.st.label} · ${formatSection(first.sec)}`;
+  };
   const stations = useMemo(() => {
     const counts = new Map<string, number>();
     items.forEach((i) => counts.set(i.stations[0], (counts.get(i.stations[0]) ?? 0) + 1));
@@ -74,11 +98,11 @@ export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: R
     stations: station ? [station] : [],
     sort: sort === "menu" ? (q.trim() ? "relevance" : undefined) : sort,
   };
-  const results = applyFilters(items, spec, ratingMap);
+  const results = applyFilters(items, spec, ratingMap).filter((r) => !servingNow || !notServing(r.item));
   // "Menu order" keeps the official order inside each station.
   const ordered = sort === "menu" && !q.trim() ? items.filter((i) => results.some((r) => r.item.id === i.id)).map((i) => results.find((r) => r.item.id === i.id)!) : results;
   const grouped = sort === "menu" && !q.trim();
-  const filtersOn = Boolean(q.trim() || diets.length || periods.length || station || useProfile || sort !== "menu");
+  const filtersOn = Boolean(q.trim() || diets.length || periods.length || station || useProfile || servingNow || sort !== "menu");
 
   const groups = new Map<string, typeof ordered>();
   if (grouped) for (const r of ordered) groups.set(r.item.stations[0], [...(groups.get(r.item.stations[0]) ?? []), r]);
@@ -93,9 +117,18 @@ export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: R
     setStation(null);
     setSort("menu");
     setUseProfile(false);
+    setServingNow(false);
   }
 
-  const card = (r: (typeof ordered)[number]) => <FoodCard key={r.item.id} item={r.item} stats={ratingMap.get(r.item.id)} warnings={r.warnings} showLocation={false} view={view} />;
+  const card = (r: (typeof ordered)[number]) => {
+    const off = notServing(r.item);
+    return (
+      <div key={r.item.id} className={cn("relative", off && "opacity-60")}>
+        {off && <p className="mb-1 text-xs font-semibold text-gold">Not served right now · {off}</p>}
+        <FoodCard item={r.item} stats={ratingMap.get(r.item.id)} warnings={r.warnings} showLocation={false} view={view} />
+      </div>
+    );
+  };
 
   return (
     <div>
@@ -134,6 +167,11 @@ export function LocationMenu({ items, ratings }: { items: MenuItem[]; ratings: R
             <button type="button" aria-pressed={useProfile} onClick={() => setUseProfile((v) => !v)} className={chip(useProfile)}>
               <SlidersHorizontal className="mr-1 inline h-3.5 w-3.5" aria-hidden />
               My diet
+            </button>
+          )}
+          {sections.length > 0 && (
+            <button type="button" aria-pressed={servingNow} onClick={() => setServingNow((v) => !v)} className={chip(servingNow)}>
+              Serving now
             </button>
           )}
           {DIETS.map((d) => (

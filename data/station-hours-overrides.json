@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "about": "Station hours that are not published on the official Hospitality Services pages, confirmed by a MacFoody moderator (for example from student reports or posted signs). Days: 0 = Sunday ... 6 = Saturday. Times are 24-hour America/Toronto; close null means until the location closes.",
+  "entries": []
+}
