@@ -98,7 +98,7 @@ for (const f of FONTS) {
 }
 lines.push("## Packages", "");
 for (const p of packages) {
-  lines.push(`### ${p.name}@${p.version}`, "", `Licence: ${p.licence}${p.repository ? `  \nSource: ${p.repository}` : ""}`, "");
+  lines.push(`### ${p.name}@${p.version}`, "", `Licence: ${p.licence}${p.repository ? ` | Source: ${p.repository}` : ""}`, "");
   if (p.platformSpecific) {
     lines.push("Optional or platform-specific build; licence text is included in the package.", "");
     continue;
@@ -109,7 +109,7 @@ for (const p of packages) {
   }
   for (const f of p.files) lines.push(`${f.file}:`, "", "```", f.text.replace(/```/g, "'''"), "```", "");
 }
-const output = lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+const output = lines.join("\n").split("\n").map((l) => l.trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 
 if (process.argv.includes("--check")) {
   let failed = false;

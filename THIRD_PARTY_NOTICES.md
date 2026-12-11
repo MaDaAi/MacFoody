@@ -169,7 +169,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -268,7 +268,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -353,8 +353,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @img/colour@1.1.0
 
-Licence: MIT  
-Source: https://github.com/lovell/colour
+Licence: MIT | Source: https://github.com/lovell/colour
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -510,15 +509,13 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @img/sharp-win32-x64@0.35.6
 
-Licence: Apache-2.0 AND LGPL-3.0-or-later  
-Source: https://github.com/lovell/sharp
+Licence: Apache-2.0 AND LGPL-3.0-or-later | Source: https://github.com/lovell/sharp
 
 Optional or platform-specific build; licence text is included in the package.
 
 ### @next/env@16.5.1
 
-Licence: MIT  
-Source: https://github.com/vercel/next.js
+Licence: MIT | Source: https://github.com/vercel/next.js
 
 license.md:
 
@@ -548,8 +545,7 @@ SOFTWARE.
 
 ### @next/safe-image-optimization@0.0.5
 
-Licence: MIT  
-Source: https://github.com/vercel-labs/next-safe-image-optimization
+Licence: MIT | Source: https://github.com/vercel-labs/next-safe-image-optimization
 
 license.md:
 
@@ -639,8 +635,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @next/safe-image-optimization-win32-x64-msvc@0.0.5
 
-Licence: MIT  
-Source: https://github.com/vercel-labs/next-safe-image-optimization
+Licence: MIT | Source: https://github.com/vercel-labs/next-safe-image-optimization
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -688,15 +683,13 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @next/swc-win32-x64-msvc@16.5.1
 
-Licence: MIT  
-Source: https://github.com/vercel/next.js
+Licence: MIT | Source: https://github.com/vercel/next.js
 
 Optional or platform-specific build; licence text is included in the package.
 
 ### @playwright/test@1.66.0
 
-Licence: Apache-2.0  
-Source: https://github.com/microsoft/playwright
+Licence: Apache-2.0 | Source: https://github.com/microsoft/playwright
 
 LICENSE:
 
@@ -917,8 +910,7 @@ available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/b
 
 ### @reduxjs/toolkit@2.16.0
 
-Licence: MIT  
-Source: https://github.com/reduxjs/redux-toolkit
+Licence: MIT | Source: https://github.com/reduxjs/redux-toolkit
 
 LICENSE:
 
@@ -948,8 +940,7 @@ SOFTWARE.
 
 ### @standard-schema/spec@1.1.0
 
-Licence: MIT  
-Source: https://github.com/standard-schema/standard-schema
+Licence: MIT | Source: https://github.com/standard-schema/standard-schema
 
 LICENSE:
 
@@ -979,8 +970,7 @@ SOFTWARE.
 
 ### @standard-schema/utils@0.3.0
 
-Licence: MIT  
-Source: https://github.com/standard-schema/standard-schema
+Licence: MIT | Source: https://github.com/standard-schema/standard-schema
 
 LICENSE:
 
@@ -1010,8 +1000,7 @@ SOFTWARE.
 
 ### @supabase/auth-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1041,8 +1030,7 @@ SOFTWARE.
 
 ### @supabase/functions-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1072,8 +1060,7 @@ SOFTWARE.
 
 ### @supabase/phoenix@0.4.5
 
-Licence: MIT  
-Source: https://github.com/supabase/phoenix
+Licence: MIT | Source: https://github.com/supabase/phoenix
 
 LICENSE.md:
 
@@ -1104,8 +1091,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### @supabase/postgrest-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1135,8 +1121,7 @@ SOFTWARE.
 
 ### @supabase/realtime-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1166,8 +1151,7 @@ SOFTWARE.
 
 ### @supabase/ssr@0.12.7
 
-Licence: MIT  
-Source: https://github.com/supabase/ssr
+Licence: MIT | Source: https://github.com/supabase/ssr
 
 LICENSE:
 
@@ -1197,8 +1181,7 @@ SOFTWARE.
 
 ### @supabase/storage-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1228,8 +1211,7 @@ SOFTWARE.
 
 ### @supabase/supabase-js@2.120.0
 
-Licence: MIT  
-Source: https://github.com/supabase/supabase-js
+Licence: MIT | Source: https://github.com/supabase/supabase-js
 
 LICENSE:
 
@@ -1259,8 +1241,7 @@ SOFTWARE.
 
 ### @swc/helpers@0.5.24
 
-Licence: Apache-2.0  
-Source: https://github.com/swc-project/swc
+Licence: Apache-2.0 | Source: https://github.com/swc-project/swc
 
 LICENSE:
 
@@ -1470,8 +1451,7 @@ limitations under the License.
 
 ### @types/d3-array@3.2.2
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1501,8 +1481,7 @@ MIT License
 
 ### @types/d3-color@3.1.3
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1532,8 +1511,7 @@ MIT License
 
 ### @types/d3-ease@3.0.2
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1563,8 +1541,7 @@ MIT License
 
 ### @types/d3-interpolate@3.0.4
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1594,8 +1571,7 @@ MIT License
 
 ### @types/d3-path@3.1.1
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1625,8 +1601,7 @@ MIT License
 
 ### @types/d3-scale@4.0.9
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1656,8 +1631,7 @@ MIT License
 
 ### @types/d3-shape@3.2.0
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1687,8 +1661,7 @@ MIT License
 
 ### @types/d3-time@3.0.4
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1718,8 +1691,7 @@ MIT License
 
 ### @types/d3-timer@3.0.2
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1749,8 +1721,7 @@ MIT License
 
 ### @types/react@19.3.3
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1780,8 +1751,7 @@ MIT License
 
 ### @types/use-sync-external-store@0.0.6
 
-Licence: MIT  
-Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+Licence: MIT | Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 LICENSE:
 
@@ -1811,8 +1781,7 @@ MIT License
 
 ### baseline-browser-mapping@2.11.43
 
-Licence: Apache-2.0  
-Source: https://github.com/web-platform-dx/baseline-browser-mapping
+Licence: Apache-2.0 | Source: https://github.com/web-platform-dx/baseline-browser-mapping
 
 LICENSE.txt:
 
@@ -2022,8 +1991,7 @@ Apache License
 
 ### caniuse-lite@1.0.30001832
 
-Licence: CC-BY-4.0  
-Source: browserslist/caniuse-lite
+Licence: CC-BY-4.0 | Source: browserslist/caniuse-lite
 
 LICENSE:
 
@@ -2079,7 +2047,7 @@ exhaustive, and do not form part of our licenses.
      such as asking that all changes be marked or described.
      Although not required by our licenses, you are encouraged to
      respect those requests where reasonable. More_considerations
-     for the public: 
+     for the public:
 	wiki.creativecommons.org/Considerations_for_licensees
 
 =======================================================================
@@ -2418,15 +2386,13 @@ Creative Commons may be contacted at creativecommons.org.
 
 ### client-only@0.0.1
 
-Licence: MIT  
-Source: https://reactjs.org/
+Licence: MIT | Source: https://reactjs.org/
 
 No licence file is included in the published package; it is distributed under MIT.
 
 ### clsx@2.1.1
 
-Licence: MIT  
-Source: lukeed/clsx
+Licence: MIT | Source: lukeed/clsx
 
 license:
 
@@ -2444,8 +2410,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### cookie@1.1.1
 
-Licence: MIT  
-Source: jshttp/cookie
+Licence: MIT | Source: jshttp/cookie
 
 LICENSE:
 
@@ -2477,8 +2442,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### csstype@3.2.4
 
-Licence: MIT  
-Source: https://github.com/frenic/csstype
+Licence: MIT | Source: https://github.com/frenic/csstype
 
 LICENSE:
 
@@ -2506,8 +2470,7 @@ SOFTWARE.
 
 ### d3-array@3.2.5
 
-Licence: ISC  
-Source: https://github.com/d3/d3-array
+Licence: ISC | Source: https://github.com/d3/d3-array
 
 LICENSE:
 
@@ -2529,8 +2492,7 @@ THIS SOFTWARE.
 
 ### d3-color@3.1.1
 
-Licence: ISC  
-Source: https://github.com/d3/d3-color
+Licence: ISC | Source: https://github.com/d3/d3-color
 
 LICENSE:
 
@@ -2552,8 +2514,7 @@ THIS SOFTWARE.
 
 ### d3-ease@3.0.2
 
-Licence: BSD-3-Clause  
-Source: https://github.com/d3/d3-ease
+Licence: BSD-3-Clause | Source: https://github.com/d3/d3-ease
 
 LICENSE:
 
@@ -2590,8 +2551,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### d3-format@3.1.3
 
-Licence: ISC  
-Source: https://github.com/d3/d3-format
+Licence: ISC | Source: https://github.com/d3/d3-format
 
 LICENSE:
 
@@ -2613,8 +2573,7 @@ THIS SOFTWARE.
 
 ### d3-interpolate@3.0.2
 
-Licence: ISC  
-Source: https://github.com/d3/d3-interpolate
+Licence: ISC | Source: https://github.com/d3/d3-interpolate
 
 LICENSE:
 
@@ -2636,8 +2595,7 @@ THIS SOFTWARE.
 
 ### d3-path@3.1.1
 
-Licence: ISC  
-Source: https://github.com/d3/d3-path
+Licence: ISC | Source: https://github.com/d3/d3-path
 
 LICENSE:
 
@@ -2659,8 +2617,7 @@ THIS SOFTWARE.
 
 ### d3-scale@4.0.3
 
-Licence: ISC  
-Source: https://github.com/d3/d3-scale
+Licence: ISC | Source: https://github.com/d3/d3-scale
 
 LICENSE:
 
@@ -2682,8 +2639,7 @@ THIS SOFTWARE.
 
 ### d3-shape@3.2.1
 
-Licence: ISC  
-Source: https://github.com/d3/d3-shape
+Licence: ISC | Source: https://github.com/d3/d3-shape
 
 LICENSE:
 
@@ -2705,8 +2661,7 @@ THIS SOFTWARE.
 
 ### d3-time@3.1.1
 
-Licence: ISC  
-Source: https://github.com/d3/d3-time
+Licence: ISC | Source: https://github.com/d3/d3-time
 
 LICENSE:
 
@@ -2728,8 +2683,7 @@ THIS SOFTWARE.
 
 ### d3-time-format@4.1.1
 
-Licence: ISC  
-Source: https://github.com/d3/d3-time-format
+Licence: ISC | Source: https://github.com/d3/d3-time-format
 
 LICENSE:
 
@@ -2751,8 +2705,7 @@ THIS SOFTWARE.
 
 ### d3-timer@3.0.2
 
-Licence: ISC  
-Source: https://github.com/d3/d3-timer
+Licence: ISC | Source: https://github.com/d3/d3-timer
 
 LICENSE:
 
@@ -2774,8 +2727,7 @@ THIS SOFTWARE.
 
 ### decimal.js-light@2.5.1
 
-Licence: MIT  
-Source: https://github.com/MikeMcl/decimal.js-light
+Licence: MIT | Source: https://github.com/MikeMcl/decimal.js-light
 
 LICENCE.md:
 
@@ -2806,8 +2758,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### detect-libc@2.1.2
 
-Licence: Apache-2.0  
-Source: https://github.com/lovell/detect-libc
+Licence: Apache-2.0 | Source: https://github.com/lovell/detect-libc
 
 LICENSE:
 
@@ -3017,8 +2968,7 @@ Apache License
 
 ### es-toolkit@1.53.2
 
-Licence: MIT  
-Source: https://github.com/toss/es-toolkit
+Licence: MIT | Source: https://github.com/toss/es-toolkit
 
 LICENSE:
 
@@ -3092,8 +3042,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### eventemitter3@5.0.4
 
-Licence: MIT  
-Source: https://github.com/primus/eventemitter3
+Licence: MIT | Source: https://github.com/primus/eventemitter3
 
 LICENSE:
 
@@ -3123,8 +3072,7 @@ SOFTWARE.
 
 ### iceberg-js@0.8.1
 
-Licence: MIT  
-Source: https://github.com/supabase/iceberg-js
+Licence: MIT | Source: https://github.com/supabase/iceberg-js
 
 LICENSE:
 
@@ -3154,8 +3102,7 @@ SOFTWARE.
 
 ### immer@11.2.14
 
-Licence: MIT  
-Source: https://github.com/immerjs/immer
+Licence: MIT | Source: https://github.com/immerjs/immer
 
 LICENSE:
 
@@ -3185,8 +3132,7 @@ SOFTWARE.
 
 ### internmap@2.0.3
 
-Licence: ISC  
-Source: https://github.com/mbostock/internmap
+Licence: ISC | Source: https://github.com/mbostock/internmap
 
 LICENSE:
 
@@ -3208,8 +3154,7 @@ THIS SOFTWARE.
 
 ### lucide-react@1.89.0
 
-Licence: ISC  
-Source: https://github.com/lucide-icons/lucide
+Licence: ISC | Source: https://github.com/lucide-icons/lucide
 
 LICENSE:
 
@@ -3261,8 +3206,7 @@ SOFTWARE.
 
 ### nanoid@3.3.20
 
-Licence: MIT  
-Source: ai/nanoid
+Licence: MIT | Source: ai/nanoid
 
 LICENSE:
 
@@ -3291,8 +3235,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### next@16.5.1
 
-Licence: MIT  
-Source: vercel/next.js
+Licence: MIT | Source: vercel/next.js
 
 license.md:
 
@@ -3322,8 +3265,7 @@ SOFTWARE.
 
 ### picocolors@1.1.1
 
-Licence: ISC  
-Source: alexeyraspopov/picocolors
+Licence: ISC | Source: alexeyraspopov/picocolors
 
 LICENSE:
 
@@ -3347,8 +3289,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ### playwright@1.66.0
 
-Licence: Apache-2.0  
-Source: https://github.com/microsoft/playwright
+Licence: Apache-2.0 | Source: https://github.com/microsoft/playwright
 
 LICENSE:
 
@@ -3569,8 +3510,7 @@ available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/b
 
 ### playwright-core@1.66.0
 
-Licence: Apache-2.0  
-Source: https://github.com/microsoft/playwright
+Licence: Apache-2.0 | Source: https://github.com/microsoft/playwright
 
 LICENSE:
 
@@ -3791,8 +3731,7 @@ available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/b
 
 ### postcss@8.5.23
 
-Licence: MIT  
-Source: postcss/postcss
+Licence: MIT | Source: postcss/postcss
 
 LICENSE:
 
@@ -3821,8 +3760,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### react@19.3.1
 
-Licence: MIT  
-Source: https://github.com/react/react
+Licence: MIT | Source: https://github.com/react/react
 
 LICENSE:
 
@@ -3852,8 +3790,7 @@ SOFTWARE.
 
 ### react-dom@19.3.1
 
-Licence: MIT  
-Source: https://github.com/react/react
+Licence: MIT | Source: https://github.com/react/react
 
 LICENSE:
 
@@ -3883,8 +3820,7 @@ SOFTWARE.
 
 ### react-is@16.13.1
 
-Licence: MIT  
-Source: https://github.com/facebook/react
+Licence: MIT | Source: https://github.com/facebook/react
 
 LICENSE:
 
@@ -3914,8 +3850,7 @@ SOFTWARE.
 
 ### react-redux@9.3.1
 
-Licence: MIT  
-Source: github:reduxjs/react-redux
+Licence: MIT | Source: github:reduxjs/react-redux
 
 LICENSE.md:
 
@@ -3945,8 +3880,7 @@ SOFTWARE.
 
 ### recharts@3.11.3
 
-Licence: MIT  
-Source: https://github.com/recharts/recharts
+Licence: MIT | Source: https://github.com/recharts/recharts
 
 LICENSE:
 
@@ -3976,8 +3910,7 @@ SOFTWARE.
 
 ### redux@5.0.1
 
-Licence: MIT  
-Source: github:reduxjs/redux
+Licence: MIT | Source: github:reduxjs/redux
 
 LICENSE.md:
 
@@ -4007,8 +3940,7 @@ SOFTWARE.
 
 ### redux-thunk@3.1.0
 
-Licence: MIT  
-Source: github:reduxjs/redux-thunk
+Licence: MIT | Source: github:reduxjs/redux-thunk
 
 LICENSE.md:
 
@@ -4038,8 +3970,7 @@ SOFTWARE.
 
 ### reselect@5.2.0
 
-Licence: MIT  
-Source: https://github.com/reduxjs/reselect
+Licence: MIT | Source: https://github.com/reduxjs/reselect
 
 LICENSE:
 
@@ -4069,8 +4000,7 @@ SOFTWARE.
 
 ### scheduler@0.28.0
 
-Licence: MIT  
-Source: https://github.com/react/react
+Licence: MIT | Source: https://github.com/react/react
 
 LICENSE:
 
@@ -4100,29 +4030,25 @@ SOFTWARE.
 
 ### semver@7.8.6
 
-Licence: ISC  
-Source: https://github.com/npm/node-semver
+Licence: ISC | Source: https://github.com/npm/node-semver
 
 Optional or platform-specific build; licence text is included in the package.
 
 ### server-only@0.0.1
 
-Licence: MIT  
-Source: https://reactjs.org/
+Licence: MIT | Source: https://reactjs.org/
 
 No licence file is included in the published package; it is distributed under MIT.
 
 ### sharp@0.35.6
 
-Licence: Apache-2.0  
-Source: https://github.com/lovell/sharp
+Licence: Apache-2.0 | Source: https://github.com/lovell/sharp
 
 Optional or platform-specific build; licence text is included in the package.
 
 ### source-map-js@1.3.0
 
-Licence: BSD-3-Clause  
-Source: 7rulnik/source-map-js
+Licence: BSD-3-Clause | Source: 7rulnik/source-map-js
 
 LICENSE:
 
@@ -4158,8 +4084,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### styled-jsx@5.1.6
 
-Licence: MIT  
-Source: vercel/styled-jsx
+Licence: MIT | Source: vercel/styled-jsx
 
 license.md:
 
@@ -4189,8 +4114,7 @@ SOFTWARE.
 
 ### tailwind-merge@3.7.3
 
-Licence: MIT  
-Source: https://github.com/dcastil/tailwind-merge
+Licence: MIT | Source: https://github.com/dcastil/tailwind-merge
 
 LICENSE.md:
 
@@ -4220,8 +4144,7 @@ SOFTWARE.
 
 ### tiny-invariant@1.3.3
 
-Licence: MIT  
-Source: https://github.com/alexreardon/tiny-invariant
+Licence: MIT | Source: https://github.com/alexreardon/tiny-invariant
 
 LICENSE:
 
@@ -4251,8 +4174,7 @@ SOFTWARE.
 
 ### tslib@2.8.1
 
-Licence: 0BSD  
-Source: https://github.com/Microsoft/tslib
+Licence: 0BSD | Source: https://github.com/Microsoft/tslib
 
 LICENSE.txt:
 
@@ -4273,8 +4195,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ### tslib@2.8.1
 
-Licence: 0BSD  
-Source: https://github.com/Microsoft/tslib
+Licence: 0BSD | Source: https://github.com/Microsoft/tslib
 
 LICENSE.txt:
 
@@ -4295,8 +4216,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ### tslib@2.8.1
 
-Licence: 0BSD  
-Source: https://github.com/Microsoft/tslib
+Licence: 0BSD | Source: https://github.com/Microsoft/tslib
 
 LICENSE.txt:
 
@@ -4317,8 +4237,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ### tslib@2.8.1
 
-Licence: 0BSD  
-Source: https://github.com/Microsoft/tslib
+Licence: 0BSD | Source: https://github.com/Microsoft/tslib
 
 LICENSE.txt:
 
@@ -4339,8 +4258,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ### tslib@2.8.1
 
-Licence: 0BSD  
-Source: https://github.com/Microsoft/tslib
+Licence: 0BSD | Source: https://github.com/Microsoft/tslib
 
 LICENSE.txt:
 
@@ -4367,8 +4285,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### use-sync-external-store@1.7.0
 
-Licence: MIT  
-Source: https://github.com/react/react
+Licence: MIT | Source: https://github.com/react/react
 
 LICENSE:
 
@@ -4398,8 +4315,7 @@ SOFTWARE.
 
 ### victory-vendor@38.1.1
 
-Licence: MIT AND ISC AND BSD-3-Clause  
-Source: https://github.com/FormidableLabs/victory
+Licence: MIT AND ISC AND BSD-3-Clause | Source: https://github.com/FormidableLabs/victory
 
 LICENSE.txt:
 
@@ -4558,8 +4474,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### zod@4.6.7
 
-Licence: MIT  
-Source: https://github.com/colinhacks/zod
+Licence: MIT | Source: https://github.com/colinhacks/zod
 
 LICENSE:
 
