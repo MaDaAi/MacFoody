@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { clientKey, rateLimit, tooManyRequests } from "@/lib/security";
 import { getMenuDay } from "@/lib/data";
 import { recommend, type RecCategory } from "@/lib/recommend";
 import { getRatingStats } from "@/lib/supabase/public";
@@ -13,6 +14,7 @@ function list(v: string | null, max = 50): string[] {
 
 /** Personalised recommendations. Preferences are passed per request and never stored on the server. */
 export async function GET(req: NextRequest) {
+  if (!rateLimit(`recommend:${clientKey(req)}`, 60, 60_000)) return tooManyRequests();
   const p = req.nextUrl.searchParams;
   const category = (p.get("cat") as RecCategory) ?? "for_you";
   if (!CATEGORIES.includes(category)) return NextResponse.json({ error: "unknown category" }, { status: 400 });

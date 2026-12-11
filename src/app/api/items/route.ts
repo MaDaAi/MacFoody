@@ -1,10 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { clientKey, rateLimit, tooManyRequests } from "@/lib/security";
 import { getFoodItem } from "@/lib/data";
 import { getRatingStats } from "@/lib/supabase/public";
 
 /** Fetch up to 20 items by id (used by favourites and comparisons). */
 export async function GET(req: NextRequest) {
+  if (!rateLimit(`items:${clientKey(req)}`, 60, 60_000)) return tooManyRequests();
   const ids = (req.nextUrl.searchParams.get("ids") ?? "")
     .split(",")
     .map((s) => s.trim())

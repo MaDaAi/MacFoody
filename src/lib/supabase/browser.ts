@@ -3,12 +3,14 @@
 import { createBrowserClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./config";
+import { AUTH_COOKIE_OPTIONS, SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./config";
 
 let client: SupabaseClient | null = null;
 
 export function getBrowserSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured()) return null;
-  client ??= createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  client ??= createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    cookieOptions: { ...AUTH_COOKIE_OPTIONS, secure: AUTH_COOKIE_OPTIONS.secure && location.protocol === "https:" },
+  });
   return client;
 }

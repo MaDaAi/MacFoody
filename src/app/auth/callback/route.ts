@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { safeNextPath } from "@/lib/safe-redirect";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 /** Completes email sign-in links. Only same-site relative redirects are allowed. */
 export async function GET(req: NextRequest) {
   const url = req.nextUrl;
   const code = url.searchParams.get("code");
-  const nextParam = url.searchParams.get("next") ?? "/community";
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/community";
+  const next = safeNextPath(url.searchParams.get("next"), url.origin, "/community");
   const sb = await getServerSupabase();
   if (sb && code) {
     const { error } = await sb.auth.exchangeCodeForSession(code);

@@ -15,6 +15,7 @@ export async function proxy(request: NextRequest) {
   if (!url || !key) return isAdmin ? notFound() : response;
 
   const supabase = createServerClient(url, key, {
+    cookieOptions: { secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/" },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (toSet, headers) => {

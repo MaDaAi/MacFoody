@@ -1,0 +1,36 @@
+name: Monitor live site
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Site is up and today's menu is fresh
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o health.json -w "%{http_code}" --max-time 30 https://macfoody.vercel.app/api/health)
+          cat health.json; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::Health check returned $code (site down or menu data stale)"
+            exit 1
+          fi
+      - name: Admin page is not public
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 https://macfoody.vercel.app/admin)
+          if [ "$code" != "404" ]; then
+            echo "::error::/admin returned $code to an anonymous visitor (expected 404)"
+            exit 1
+          fi
+      - name: Security headers present
+        run: |
+          headers=$(curl -sSI --max-time 30 https://macfoody.vercel.app/ | tr 'A-Z' 'a-z')
+          for h in content-security-policy strict-transport-security x-content-type-options x-frame-options; do
+            echo "$headers" | grep -q "^$h:" || { echo "::error::Missing header $h"; exit 1; }
+          done
