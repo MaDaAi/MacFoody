@@ -60,3 +60,7 @@ __pycache__/
 
 # temporary sync files
 data/.tmp-*
+
+# supabase cli
+supabase/.temp/
+supabase/.branches/

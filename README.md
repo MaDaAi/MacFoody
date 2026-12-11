@@ -4,6 +4,7 @@
 
 <h1 align="center">MacFoody</h1>
 <p align="center"><strong>Eat smarter at Mac.</strong></p>
+<p align="center"><a href="https://macfoody.vercel.app"><strong>macfoody.vercel.app</strong></a></p>
 
 <p align="center">
   <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml/badge.svg" /></a>
@@ -74,7 +75,7 @@ python -m venv .venv
 ### Connect community features (optional)
 
 1. Create a free Supabase project.
-2. Run [`supabase/migrations/20261210000000_init.sql`](supabase/migrations/20261210000000_init.sql) in the SQL editor (or `supabase db push`).
+2. Apply the migrations in [`supabase/migrations/`](supabase/migrations/) with `supabase db push`, or run them in order in the SQL editor.
 3. In Authentication settings, enable email sign-in with confirmation and add `<your-site>/auth/callback` to the redirect URLs.
 4. Copy `.env.example` to `.env.local` and fill in the URL and keys.
 5. Make yourself an admin: `update profiles set role = 'admin' where username = 'your_username';`

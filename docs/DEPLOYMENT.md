@@ -16,7 +16,7 @@ Any other host works with `npm ci && npm run build && npm start`. The `data/` di
 ## 2. Supabase
 
 1. Create a project (free tier is enough to start).
-2. SQL editor → run `supabase/migrations/20261210000000_init.sql`. With the CLI: `supabase link` then `supabase db push`.
+2. With the CLI: `supabase link` then `supabase db push --remote` (applies every file in `supabase/migrations/` in order). Run `supabase db advisors --remote --type security` afterwards; it should report no findings.
 3. Authentication → Providers → Email: enable, require email confirmation.
 4. Authentication → URL configuration: site URL = your domain; add `https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for development) to redirect URLs.
 5. Storage: the migration creates the public `review-photos` bucket (JPEG/WebP, 5 MB).
