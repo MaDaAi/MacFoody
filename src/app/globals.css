@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * MacFoody design tokens.
+ * Beet (primary), Saffron (accent), Cream (light surface), Charcoal (dark).
+ * An original palette that avoids McMaster's official maroon/gold branding.
+ */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #fff8ee;
+  --border: #ece6dc;
+  --text: #1c1a17;
+  --muted: #6b645a;
+  --primary: #a3214f;
+  --primary-strong: #861a41;
+  --primary-soft: #fbe7ee;
+  --on-primary: #ffffff;
+  --accent: #f0a020;
+  --accent-soft: #fff1d6;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --ring: #a3214f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121212;
+  --surface: #1b1a19;
+  --surface-2: #232120;
+  --border: #2f2c29;
+  --text: #f3efe8;
+  --muted: #a59d92;
+  --primary: #ef6f98;
+  --primary-strong: #f58cae;
+  --primary-soft: #3a1726;
+  --on-primary: #1b0710;
+  --accent: #f5b547;
+  --accent-soft: #3a2a0c;
+  --success: #22c55e;
+  --success-soft: #0f2e1b;
+  --warning: #f59e0b;
+  --warning-soft: #33250a;
+  --danger: #f87171;
+  --danger-soft: #3b1414;
+  --ring: #ef6f98;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --radius-card: 1.1rem;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Users can hide calorie numbers everywhere (Settings > Nutrition). */
+html[data-hide-calories="true"] .cal {
+  display: none !important;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
