@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "sync": "python -m macfoody_ingest --data-dir data"
+    "sync": "python -m macfoody_ingest --data-dir data",
+    "notices": "node scripts/third-party-notices.mjs",
+    "notices:check": "node scripts/third-party-notices.mjs --check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

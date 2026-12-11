@@ -118,6 +118,11 @@ export function ModerationQueue() {
                   </div>
                   {r.details && <p className="mt-2">{r.details}</p>}
                   {r.kind === "allergen_discrepancy" && <p className="mt-2 text-xs text-danger">Never change official allergen data from a report alone. Verify with Hospitality Services first.</p>}
+                  {r.kind === "copyright" && (
+                    <p className="mt-2 text-xs text-muted">
+                      Copyright notice: if the complaint names the work, the claimant and the infringing content, forward it to the poster without delay, tell the claimant it was forwarded, and keep a record for six months (Copyright Act s. 41.26). Remove the content if the poster agrees or if it is clearly someone else&apos;s work.
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {(r.target_type === "review" || r.target_type === "photo") && (
                       <>

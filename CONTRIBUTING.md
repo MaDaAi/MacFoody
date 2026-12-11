@@ -35,3 +35,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirement
 ## Reporting wrong data
 
 Use **Report an issue** on a dish page, or open a "Data correction" issue. Allergen corrections are checked with Hospitality Services before anything official changes.
+
+## Licensing your contribution
+
+By submitting a pull request you confirm that you wrote the change (or otherwise have the right to submit it) and agree that it is licensed under the project's [MIT License](LICENSE), the same terms everyone else receives it under. Don't submit code, images or text copied from sources whose licence doesn't allow it, and keep any third-party copyright notices you bring in. If you add a dependency, run `npm run notices` so `THIRD_PARTY_NOTICES.md` stays current (CI checks it).
+
+Don't commit copies of other people's web pages or personal information. Test fixtures should be trimmed to the structure a parser needs, with names, contact details and descriptions removed.

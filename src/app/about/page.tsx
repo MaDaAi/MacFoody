@@ -59,7 +59,13 @@ export default async function AboutPage() {
         <a href="https://github.com/MaDaAi/MacFoody" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        . Issues and contributions are welcome.
+        {" "}under the MIT licence. Issues and contributions are welcome. It&apos;s built on open-source software and fonts whose
+        licences and copyright notices are listed in the{" "}
+        <a href="/third-party-notices.txt" target="_blank" rel="noopener noreferrer">
+          third-party notices
+        </a>
+        . Menu data comes from McMaster Hospitality Services and remains McMaster&apos;s; MacFoody republishes it unchanged for
+        non-commercial student use, with links back to the official source.
       </p>
     </Prose>
   );

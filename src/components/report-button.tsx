@@ -8,10 +8,11 @@ import { cn } from "@/lib/cn";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Notice, buttonClass } from "./ui";
 
-type Kind = "abuse" | "spam" | "incorrect_info" | "unavailable" | "allergen_discrepancy" | "station_hours" | "other";
+type Kind = "abuse" | "spam" | "incorrect_info" | "unavailable" | "allergen_discrepancy" | "station_hours" | "copyright" | "other";
 
 const KIND_LABELS: Record<Kind, string> = {
   abuse: "Harassment or offensive content",
+  copyright: "This uses my photo or writing without permission (copyright)",
   spam: "Spam or advertising",
   incorrect_info: "Incorrect price, nutrition or description",
   unavailable: "Not available right now",

@@ -63,10 +63,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <footer className="mx-auto mb-24 w-full max-w-6xl px-4 text-xs text-muted lg:mb-6">
               <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-4">
                 <span>MacFoody is an independent student project, not affiliated with McMaster University.</span>
-                <Link href="/about" className="underline-offset-2 hover:underline">About &amp; data sources</Link>
-                <Link href="/privacy" className="underline-offset-2 hover:underline">Privacy</Link>
-                <Link href="/guidelines" className="underline-offset-2 hover:underline">Community guidelines</Link>
-                <Link href="/terms" className="underline-offset-2 hover:underline">Terms</Link>
+                <Link href="/about" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">About &amp; data sources</Link>
+                <Link href="/privacy" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">Privacy</Link>
+                <Link href="/guidelines" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">Community guidelines</Link>
+                <Link href="/terms" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">Terms</Link>
+                <a href="/third-party-notices.txt" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">Open-source licences</a>
               </div>
             </footer>
           </div>

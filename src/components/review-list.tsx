@@ -185,7 +185,7 @@ export function ReviewList({ foodId, userId, limit = 30, showFood = false }: { f
                 </button>
               </>
             ) : (
-              <ReportButton targetType="review" targetId={r.id} label="Report" compact kinds={["abuse", "spam", "other"]} />
+              <ReportButton targetType="review" targetId={r.id} label="Report" compact kinds={["abuse", "spam", "copyright", "other"]} />
             )}
           </div>
         </Card>

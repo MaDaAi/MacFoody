@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
   if (!rateLimit(`export:${auth.user.id}`, 5, 60 * 60 * 1000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   void req;
   const uid = auth.user.id;
-  const [profile, reviews, photos, votes, reports, follows, appeals, notifications] = await Promise.all([
+  const [profile, reviews, photos, votes, reports, follows, appeals, notifications, terms] = await Promise.all([
     sb.from("profiles").select("*").eq("id", uid).maybeSingle(),
     sb.from("reviews").select("*").eq("user_id", uid),
     sb.from("review_photos").select("*").eq("user_id", uid),
@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
     sb.from("user_follows").select("*").eq("follower_id", uid),
     sb.from("appeals").select("*").eq("user_id", uid),
     sb.from("notifications").select("*").eq("user_id", uid),
+    sb.from("terms_acceptances").select("version, accepted_at").eq("user_id", uid),
   ]);
   const body = {
     exportedAt: new Date().toISOString(),
@@ -33,6 +34,7 @@ export async function GET(req: NextRequest) {
     following: follows.data,
     appeals: appeals.data,
     notifications: notifications.data,
+    termsAccepted: terms.data,
     note: "Tracker, diary and preferences are stored on your device; export them from Settings.",
   };
   return new NextResponse(JSON.stringify(body, null, 2), {

@@ -18,6 +18,11 @@ interface Rec {
   stats: RatingStats | null;
 }
 
+/** Preferences travel in the request body so they never appear in URLs or request logs. */
+function postRecommend(body: Record<string, unknown>) {
+  return fetch("/api/recommend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+}
+
 export function PersonalRail() {
   const store = useStore();
   const hydrated = useHydrated();
@@ -26,21 +31,22 @@ export function PersonalRail() {
   const [budgetRecs, setBudgetRecs] = useState<Rec[] | null>(null);
   const budgetLeft = hydrated ? remainingToday(store, campusToday()) : null;
 
-  const params = new URLSearchParams();
-  if (prefs.diets.length) params.set("diet", prefs.diets.join(","));
-  if (prefs.excludeAllergens.length) params.set("no", prefs.excludeAllergens.join(","));
-  if (prefs.strict) params.set("strict", "1");
-  if (prefs.proteinFocus) params.set("protein", "1");
   const favs = Object.keys(store.favourites);
-  if (favs.length) params.set("fav", favs.slice(0, 200).join(","));
-  if (prefs.favouriteLocations.length) params.set("favloc", prefs.favouriteLocations.join(","));
-  const key = params.toString();
-  const personalised = key.length > 0;
+  const body = {
+    diet: prefs.diets,
+    no: prefs.excludeAllergens,
+    strict: prefs.strict,
+    protein: prefs.proteinFocus,
+    fav: favs.slice(0, 200),
+    favloc: prefs.favouriteLocations,
+  };
+  const personalised = body.diet.length + body.no.length + body.fav.length + body.favloc.length > 0 || body.strict || body.protein;
+  const key = JSON.stringify(body);
 
   useEffect(() => {
     if (!hydrated || !personalised) return;
     let cancelled = false;
-    fetch(`/api/recommend?cat=for_you&${key}`)
+    postRecommend({ ...JSON.parse(key), cat: "for_you" })
       .then((r) => r.json())
       .then((d) => !cancelled && setRecs(d.recommendations))
       .catch(() => !cancelled && setRecs([]));
@@ -52,7 +58,7 @@ export function PersonalRail() {
   useEffect(() => {
     if (!hydrated || budgetLeft == null || budgetLeft <= 0) return;
     let cancelled = false;
-    fetch(`/api/recommend?cat=within_budget&budget=${budgetLeft}&${key}`)
+    postRecommend({ ...JSON.parse(key), cat: "within_budget", budget: Math.max(0, Math.round(budgetLeft)) })
       .then((r) => r.json())
       .then((d) => !cancelled && setBudgetRecs(d.recommendations))
       .catch(() => !cancelled && setBudgetRecs([]));

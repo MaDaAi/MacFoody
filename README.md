@@ -30,7 +30,7 @@ MacFoody is a free, community-driven campus food app for McMaster University stu
 | Search | Natural-language search ("halal meals under $12 at Centro", "at least 30 g protein", "dairy-free breakfast"), deterministic and free, plus a full filter panel: diets, allergen exclusions, strict mode, price, 7 nutrient ranges, location, station, meal period, open now, near a building, rating, reviews, photos; saved presets; grid/list views |
 | Dish pages | Price, serving, full nutrition and macro split, ingredients, allergens, official tags, rating distribution, reviews, availability, price history, similar dishes, source link and freshness |
 | Locations | Directory of 21 outlets with official hours and open/closed status, per-station menus, schematic campus map with "I'm near…" building picker (no location permission needed) |
-| Community | Magic-link sign-in (no passwords; never your MacID), reviews with taste/portion/value ratings, photo uploads with metadata stripping, helpful votes, reporting, public profiles, badges, following, trending and most-reviewed lists |
+| Community | "Continue with Google" or email magic-link sign-in (no passwords; never your MacID), random public usernames that never reveal your email, reviews with taste/portion/value ratings, photo uploads with metadata stripping, helpful votes, reporting, public profiles, badges, following, trending and most-reviewed lists |
 | Tracker | Two-step setup from your TouchNet 360 balance, a daily "you can still spend" number and one-tap logging; under Details: residence / commuter / custom budgets, versioned 2026–27 policy, Basic/Overhead/Flex/top-up accounts, daily/weekly/monthly budgets, run-out forecast, projected end balance, excluded weekdays and time away, budgeting modes, reconciliation, transaction history with charts, CSV export/import |
 | Nutrition | Food diary with serving adjustments, custom foods, saved meals, goals with safety checks, weekly macros; can be fully disabled or have calories hidden |
 | Compare | Up to four dishes side by side, differences highlighted without declaring a "winner" |
@@ -106,4 +106,6 @@ Full instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## License
 
-Code is released under the [MIT License](LICENSE). Menu, nutrition and hours data in `data/` is published by McMaster University Hospitality Services and remains theirs; it is included for convenience and is **not** covered by the MIT license.
+Code is released under the [MIT License](LICENSE). Menu, nutrition and hours data in `data/` is published by McMaster University Hospitality Services and remains theirs; it is included for convenience and is **not** covered by the MIT license. MacFoody is an independent, non-commercial student project and is not affiliated with or endorsed by McMaster University; "McMaster" is used only to describe whose menus these are.
+
+Third-party software and fonts are listed with their licences in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (regenerate with `npm run notices`).

@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Terms of Use, with a copyright-complaint process and a "copyright" report type for reviews.
+- The terms version each account accepts is recorded at sign-in and included in the account data export.
+- Third-party licence notices for every shipped package and font (`THIRD_PARTY_NOTICES.md`, linked in the footer); CI checks they're current and that licences are allowed.
+
+### Changed
+
+- New accounts get a random public username instead of one built from the email address; existing unchanged ones are replaced.
+- Personalised recommendations send preferences in the request body instead of the URL, so they don't appear in request logs.
+- Privacy policy covers both changes and the copyright-complaint records.
+- Ingestion test fixtures are trimmed to headings and hours, with staff contact details and page copy removed.
+
+### Fixed
+
+- Garbled consent wording on the sign-in page.
+
 ## [0.4.0] - 2026-12-11
 
 ### Added
@@ -32,7 +51,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
-- McMaster maroon and gold colour scheme; cleaner light mode with card shadows; gold actions in dark mode.
+- Maroon and gold colour scheme; cleaner light mode with card shadows; gold actions in dark mode.
 - "Affordable picks" skip sides and add-ons under $3.
 
 ### Fixed

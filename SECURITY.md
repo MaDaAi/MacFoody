@@ -27,6 +27,18 @@ Please **don't open a public issue** for security problems. Use GitHub's private
 | Redirects | Post-login redirects restricted to same-origin paths |
 | Monitoring | Scheduled workflow checks uptime, menu freshness, admin exposure and security headers |
 
+## If something goes wrong
+
+The maintainer is responsible for incident response. For any suspected breach of personal information (for example an exposed key, a database policy mistake or unauthorized account access):
+
+1. **Contain** it: rotate the affected keys in Vercel/Supabase, revoke sessions, fix or roll back the deployment.
+2. **Assess** what personal information was involved, how many people, and whether there's a real risk of significant harm (identity, financial, reputational or physical harm, or harassment).
+3. **Record** every breach, even minor ones, in the private breach register (date, what happened, data and people affected, risk assessment, actions taken) and keep it for at least 24 months.
+4. **Notify** affected users as soon as feasible when there's a real risk of significant harm, through the app and by email, saying what happened, what data was involved, what we've done and what they can do. Where PIPEDA applies, also report to the Office of the Privacy Commissioner of Canada.
+5. **Review** the cause and add a test or monitor so it can't recur.
+
+Copyright complaints about user posts are handled through the "copyright" report type: valid notices are forwarded to the poster, the complainant is told, and a record is kept for six months, as the Copyright Act's notice-and-notice rules require.
+
 ## Pre-launch checklist
 
 - [ ] Supabase: email confirmation on, redirect URLs restricted to your domains

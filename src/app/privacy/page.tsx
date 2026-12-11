@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <h2>Community accounts</h2>
       <ul>
         <li>
-          <strong>What we store:</strong> your email address (used for sign-in, never shown publicly), a username, optional display name and bio, and the reviews, ratings, photos, helpful votes, reports, follows and appeals you create.
+          <strong>What we store:</strong> your email address (used for sign-in, never shown publicly), a username (randomly generated at sign-up, so it doesn&apos;t reveal your email or MacID, and you can change it), a record of which version of these terms you accepted and when, optional display name and bio, and the reviews, ratings, photos, helpful votes, reports, follows and appeals you create.
         </li>
         <li>
           <strong>Public:</strong> your username, display name, bio, reviews, photos and contribution counts.
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           <strong>Supabase</strong> stores community data (accounts, reviews, photos, votes and reports) in its <strong>Canada (Central)</strong> region and provides sign-in.
         </li>
         <li>
-          <strong>Vercel</strong> hosts the website. Its server functions run in the <strong>United States</strong> (Washington, D.C. region), so requests to the site, including your sign-in cookie and any filters you apply, are processed there and may be subject to U.S. law. Vercel keeps standard short-term request logs (such as IP addresses) for security and reliability.
+          <strong>Vercel</strong> hosts the website. Its server functions run in the <strong>United States</strong> (Washington, D.C. region), so requests to the site, including your sign-in cookie and any filters you apply, are processed there and may be subject to U.S. law. Vercel keeps standard short-term request logs (such as IP address and the page address requested) for security and reliability. Personalised recommendations send your dietary profile in the body of the request, not the address, so it doesn&apos;t appear in those logs.
         </li>
         <li>
           <strong>Google</strong> provides sign-in if you choose it.
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
 
       <h2>Retention</h2>
       <p>
-        Community content stays until you delete it or it&apos;s removed under the <Link href="/guidelines">community guidelines</Link>. Moderation records are kept as an audit trail. Deleted accounts are removed from our database immediately; copies in provider backups and logs expire on their normal schedules.
+        Community content stays until you delete it or it&apos;s removed under the <Link href="/guidelines">community guidelines</Link>. Moderation records are kept as an audit trail, and copyright complaints for at least six months as the Copyright Act requires. Deleted accounts are removed from our database immediately; copies in provider backups and logs expire on their normal schedules.
       </p>
 
       <h2>Health information</h2>

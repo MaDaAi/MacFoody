@@ -30,6 +30,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm audit --omit=dev --audit-level=high
+      - name: Licences and third-party notices
+        run: npm run notices:check
       - name: Build with community features configured (placeholder keys)
         run: npm run build
         env:
