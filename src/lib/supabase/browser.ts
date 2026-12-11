@@ -10,7 +10,7 @@ let client: SupabaseClient | null = null;
 export function getBrowserSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured()) return null;
   client ??= createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    cookieOptions: { ...AUTH_COOKIE_OPTIONS, secure: AUTH_COOKIE_OPTIONS.secure && location.protocol === "https:" },
+    cookieOptions: { ...AUTH_COOKIE_OPTIONS, secure: AUTH_COOKIE_OPTIONS.secure && typeof location !== "undefined" && location.protocol === "https:" },
   });
   return client;
 }
