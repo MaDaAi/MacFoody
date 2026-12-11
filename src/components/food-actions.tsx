@@ -4,7 +4,7 @@ import { Check, GitCompareArrows, Heart, NotebookPen, Share2, X } from "lucide-r
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
-import type { PaymentMethod } from "@/lib/budget";
+import { mealPlanCharge, type PaymentMethod } from "@/lib/budget";
 import { cn } from "@/lib/cn";
 import { formatCents } from "@/lib/money";
 import { scaleNutrition } from "@/lib/nutrition";
@@ -77,7 +77,7 @@ export function ShareButton({ title }: { title: string }) {
 type LogMode = "eat" | "buy" | "both";
 
 const METHODS: { value: PaymentMethod; label: string }[] = [
-  { value: "meal_plan", label: "Residence meal plan (Basic)" },
+  { value: "meal_plan", label: "Residence meal plan" },
   { value: "flex", label: "Flex" },
   { value: "topup", label: "Basic top-up" },
   { value: "commuter", label: "Mac Express (commuter)" },
@@ -122,7 +122,8 @@ function LogDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   const [meal, setMeal] = useState(() => defaultMeal(item.mealPeriods));
   const [method, setMethod] = useState<PaymentMethod>(defaultMethod);
   const [taxable, setTaxable] = useState(true);
-  const [at, setAt] = useState(nowLocalInput);
+  const [initialAt] = useState(nowLocalInput);
+  const [at, setAt] = useState(initialAt);
   const [done, setDone] = useState<string | null>(null);
   const nutritionOff = !store.prefs.nutritionEnabled;
   const effectiveMode: LogMode = nutritionOff ? "buy" : mode;
@@ -135,7 +136,8 @@ function LogDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   }, []);
 
   function submit() {
-    const iso = new Date(at).toISOString();
+    // Keep the exact time when the user did not change it, so ordering against balance updates is precise.
+    const iso = at === initialAt ? new Date().toISOString() : new Date(at).toISOString();
     const date = at.slice(0, 10) || campusToday();
     const ref = { foodId: item.id, name: item.name, locationSlug: item.locationSlug, locationName: item.locationName };
     setStore((s) => {
@@ -283,7 +285,7 @@ function LogDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) {
                   )}
                   <p className="col-span-2 text-sm text-muted">
                     Listed price: <strong className="text-text">{formatCents(item.priceCents! * qty)}</strong>
-                    {method === "meal_plan" && " (half from Basic, half from Overhead, tax-exempt)"}
+                    {method === "meal_plan" && <> · <strong className="text-gold">{formatCents(mealPlanCharge(item.priceCents! * qty))}</strong> off your TouchNet balance, no tax</>}
                   </p>
                 </div>
               )}

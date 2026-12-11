@@ -30,7 +30,7 @@ const DIET_STYLE: Record<DietaryTag, string> = {
   halal: "bg-[#e6f4ee] text-[#0f6b45] dark:bg-[#10291f] dark:text-[#6ee7b7]",
   vegan: "bg-[#eaf6dd] text-[#3f6b12] dark:bg-[#1b2a0e] dark:text-[#a3e635]",
   vegetarian: "bg-[#eef7e6] text-[#4d6b1f] dark:bg-[#1f2a12] dark:text-[#bef264]",
-  gluten_free: "bg-accent-soft text-warning",
+  gluten_free: "bg-accent-soft text-gold",
   kosher: "bg-[#e8eefb] text-[#2747a3] dark:bg-[#141d36] dark:text-[#93b4ff]",
 };
 

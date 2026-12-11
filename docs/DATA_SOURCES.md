@@ -34,6 +34,7 @@ The proof-of-concept synced Centro only and compared against the live site. Exam
 - **Scheduled ≠ in stock.** The report is a menu plan, not live inventory.
 - **Allergen disclaimer.** The official page says: "Please speak to a Hospitality Manager for the most up-to-date allergen information." MacFoody repeats this wherever allergens appear.
 - **`0.00` prices** are treated as "no price published", not free.
+- **Implausible nutrition.** A few items publish batch-sized values (e.g. a $9.99 taco listed at 30,721 kcal and 2,222 g protein, or 292 g protein in a 640 kcal dish). MacFoody shows the official numbers with a warning but flags them (`nutritionSuspect`) when macros imply far more energy than the listed calories or a single serving exceeds 5,000 kcal / 250 g protein, and keeps them out of nutrition filters and rankings.
 - **Kosher** is not published by the source, so MacFoody cannot offer an official Kosher filter.
 - Some outlets (franchises, E-Café, Caffeine The Elements, The Buttery, …) do not publish nutrition menus here.
 
@@ -68,6 +69,8 @@ Verified facts:
 - The official budget planner spreads the plan over **238 days** (starting balance = 50% of BASIC, e.g. Trad A $3,522.50 → $14.80/day, reaching $0 on April 18, 2027). MacFoody's unit test reproduces the $14.80 figure.
 - Flex: off-campus partners, vending, printing, Campus Store, confectionery; fully refundable; no tax savings.
 - Top-ups: tax-exempt, carried forward or refundable on written request.
+
+What students see: the official page says Overhead is a bucket students "never see or spend directly", and the planner's starting balance is half the BASIC account. So the balance on TouchNet 360 is the Basic half, and each purchase takes half the menu price from it. MacFoody's tracker asks for that TouchNet number and shows every dish's meal-plan charge (half the price, tax-free). Tax exemption applies to the Basic portion of residence meal plans (most residence students are first-years, but it isn't a first-year rule).
 
 Not stated by the source, so flagged in the UI as unverified:
 

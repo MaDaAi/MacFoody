@@ -1,5 +1,5 @@
 /** Pure transforms from the ingestion JSON into UI-ready menu items. */
-import type { MealPeriod, MenuItem, RawFood, RawOffering } from "./types";
+import type { MealPeriod, MenuItem, Nutrition, RawFood, RawOffering } from "./types";
 
 export function mealPeriodForCourse(course: string | null, station = ""): MealPeriod {
   const c = `${course ?? ""} ${station}`.toLowerCase();
@@ -8,6 +8,19 @@ export function mealPeriodForCourse(course: string | null, station = ""): MealPe
   if (/dinner|supper|evening/.test(c)) return "dinner";
   if (/lunch/.test(c)) return "lunch";
   return "all_day";
+}
+
+/**
+ * Flags official nutrition that can't be right for one serving: macros that
+ * add up to far more energy than the listed calories, or a single portion
+ * over 5,000 kcal. Values are never changed, only flagged.
+ */
+export function isNutritionSuspect(n: Nutrition): boolean {
+  const kcal = n.calories ?? null;
+  if (kcal != null && kcal > 5000) return true;
+  if ((n.protein_g ?? 0) > 250) return true;
+  const macroKcal = (n.protein_g ?? 0) * 4 + (n.carbohydrate_g ?? 0) * 4 + (n.fat_g ?? 0) * 9;
+  return kcal != null && macroKcal > kcal * 1.5 + 50;
 }
 
 /**
@@ -55,6 +68,7 @@ export function buildMenuItems(offerings: RawOffering[], foods: Record<string, R
       dietaryTags: label?.dietaryTags ?? [],
       extraTags: label?.unrecognizedTags ?? [],
       labelStatus: label ? "official" : "unknown",
+      nutritionSuspect: isNutritionSuspect(o.nutrition ?? {}),
       sourceUrl: o.sourceUrl,
       fetchedAt: o.fetchedAt,
       firstSeen: food?.firstSeen ?? o.date,

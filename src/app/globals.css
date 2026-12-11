@@ -3,53 +3,59 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * MacFoody design tokens.
- * Beet (primary), Saffron (accent), Cream (light surface), Charcoal (dark).
- * An original palette that avoids McMaster's official maroon/gold branding.
+ * MacFoody design tokens: maroon and gold.
  */
 :root {
-  --bg: #fafaf7;
+  --bg: #f6f3ef;
   --surface: #ffffff;
-  --surface-2: #fff8ee;
-  --border: #ece6dc;
-  --text: #1c1a17;
-  --muted: #6b645a;
-  --primary: #a3214f;
-  --primary-strong: #861a41;
-  --primary-soft: #fbe7ee;
+  --surface-2: #f1ebe4;
+  --border: #e2d9cf;
+  --text: #1c1215;
+  --muted: #5c5054;
+  --primary: #7a003c;
+  --primary-strong: #5c002d;
+  --primary-soft: #f7e4ec;
   --on-primary: #ffffff;
-  --accent: #f0a020;
-  --accent-soft: #fff1d6;
-  --success: #16a34a;
+  --accent: #fdbf57;
+  --accent-strong: #e0a12f;
+  --accent-soft: #fff3d6;
+  --on-accent: #3d2600;
+  --gold-text: #8a5a00;
+  --success: #15803d;
   --success-soft: #dcfce7;
-  --warning: #b45309;
+  --warning: #a16207;
   --warning-soft: #fef3c7;
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
-  --ring: #a3214f;
+  --ring: #7a003c;
+  --shadow: 0 1px 2px rgba(60, 20, 30, 0.06), 0 4px 16px -8px rgba(60, 20, 30, 0.12);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #121212;
-  --surface: #1b1a19;
-  --surface-2: #232120;
-  --border: #2f2c29;
-  --text: #f3efe8;
-  --muted: #a59d92;
-  --primary: #ef6f98;
-  --primary-strong: #f58cae;
-  --primary-soft: #3a1726;
-  --on-primary: #1b0710;
-  --accent: #f5b547;
+  --bg: #130e10;
+  --surface: #1d1619;
+  --surface-2: #271e22;
+  --border: #382b31;
+  --text: #f6eee9;
+  --muted: #b4a7a3;
+  --primary: #fdbf57;
+  --primary-strong: #ffd182;
+  --primary-soft: #3a2a0c;
+  --on-primary: #2b1b00;
+  --accent: #fdbf57;
+  --accent-strong: #ffd182;
   --accent-soft: #3a2a0c;
+  --on-accent: #2b1b00;
+  --gold-text: #fdbf57;
   --success: #22c55e;
   --success-soft: #0f2e1b;
   --warning: #f59e0b;
   --warning-soft: #33250a;
   --danger: #f87171;
   --danger-soft: #3b1414;
-  --ring: #ef6f98;
+  --ring: #fdbf57;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }
 
@@ -66,6 +72,9 @@
   --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold-text);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -75,6 +84,7 @@
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
   --radius-card: 1.1rem;
+  --shadow-card: var(--shadow);
 }
 
 html {

@@ -50,7 +50,10 @@ export function recommend(
   };
   if (category === "within_budget" && opts.budgetCents != null) spec.priceMaxCents = opts.budgetCents;
   else if (prefs.maxPriceCents != null) spec.priceMaxCents = prefs.maxPriceCents;
-  if (category === "affordable") spec.priceMaxCents = Math.min(spec.priceMaxCents ?? Infinity, 800);
+  if (category === "affordable") {
+    spec.priceMaxCents = Math.min(spec.priceMaxCents ?? Infinity, 800);
+    spec.priceMinCents = 300; // skip sides and add-ons like gravy
+  }
   if (category === "high_protein") spec.ranges = { protein_g: { min: 25 } };
 
   const tried = new Set(opts.triedIds ?? []);
@@ -64,7 +67,7 @@ export function recommend(
     const stats = ratings.get(item.id);
     const rating = stats ? bayesianRating(stats.avgOverall, stats.reviewCount) : null;
     const ppd = proteinPerDollar(item);
-    const protein = item.nutrition.protein_g ?? null;
+    const protein = item.nutritionSuspect ? null : (item.nutrition.protein_g ?? null);
 
     if (prefs.diets.length) reasons.push(`Officially ${prefs.diets.map(label).join(" + ")}`);
     if (prefs.excludeAllergens.length && item.allergenStatus !== "unknown") reasons.push("No listed conflicts with your allergen settings");

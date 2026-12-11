@@ -15,6 +15,7 @@ import { Badge, Card, Notice, SectionHeader } from "@/components/ui";
 import { getFoodItem, getMenuDay } from "@/lib/data";
 import { normalizeText } from "@/lib/filters";
 import { getLocation } from "@/lib/locations";
+import { mealPlanCharge } from "@/lib/budget";
 import { formatCents } from "@/lib/money";
 import { getRatingStats } from "@/lib/supabase/public";
 import { campusToday, formatDateLabel, relativeTime } from "@/lib/time";
@@ -92,6 +93,19 @@ export default async function FoodPage({ params }: PageProps<"/food/[id]">) {
           <span className="font-display text-3xl font-extrabold tabular-nums">{item.priceCents == null ? "Not listed" : formatCents(item.priceCents)}</span>
           <span className="text-xs text-muted">per {item.servingText ?? item.servingUnit ?? "serving"}</span>
           {item.priceCents == null && <span className="mt-1 text-xs text-muted">McMaster hasn&apos;t published a price for this item.</span>}
+          {item.priceCents != null && (
+            <div className="mt-3 space-y-1.5 border-t border-border pt-3 text-sm">
+              <p className="flex items-center justify-between gap-3">
+                <span className="text-muted">Residence meal plan</span>
+                <strong className="rounded-full bg-accent-soft px-2 py-0.5 text-gold">{formatCents(mealPlanCharge(item.priceCents))}</strong>
+              </p>
+              <p className="text-xs text-muted">What leaves your TouchNet balance. No tax.</p>
+              <p className="flex items-center justify-between gap-3">
+                <span className="text-muted">Flex or card</span>
+                <strong>{formatCents(item.priceCents)} + HST</strong>
+              </p>
+            </div>
+          )}
         </Card>
       </header>
 
@@ -114,7 +128,7 @@ export default async function FoodPage({ params }: PageProps<"/food/[id]">) {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
-          <NutritionPanel nutrition={item.nutrition} servingLabel={item.servingText ?? item.servingUnit ?? "serving"} priceCents={item.priceCents} />
+          <NutritionPanel nutrition={item.nutrition} servingLabel={item.servingText ?? item.servingUnit ?? "serving"} priceCents={item.priceCents} suspect={item.nutritionSuspect} />
 
           <Card className="p-5">
             <h2 className="font-display text-lg font-bold">Allergens &amp; ingredients</h2>

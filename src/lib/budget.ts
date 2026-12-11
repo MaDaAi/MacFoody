@@ -271,3 +271,11 @@ export function forecast(input: BudgetInput): Forecast {
     recommendations,
   };
 }
+
+/**
+ * What a residence meal-plan purchase takes from the balance students see on
+ * TouchNet 360 (the Basic half). Tax-exempt. Basic pays the odd cent.
+ */
+export function mealPlanCharge(listedCents: Cents): Cents {
+  return splitHalf(listedCents)[0];
+}

@@ -111,6 +111,8 @@ export interface MenuItem {
   dietaryTags: DietaryTag[];
   extraTags: string[];
   labelStatus: "official" | "unknown";
+  /** Official nutrition is internally inconsistent (e.g. a whole batch entered as one serving). */
+  nutritionSuspect: boolean;
   sourceUrl: string;
   fetchedAt: string;
   firstSeen: string;

@@ -20,6 +20,7 @@ export function item(over: Partial<MenuItem> = {}): MenuItem {
     dietaryTags: [],
     extraTags: [],
     labelStatus: "official",
+    nutritionSuspect: false,
     sourceUrl: "https://example.test",
     fetchedAt: "2026-12-10T12:00:00Z",
     firstSeen: "2026-12-01",

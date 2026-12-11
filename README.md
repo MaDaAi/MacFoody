@@ -17,7 +17,7 @@ MacFoody is a free, community-driven campus food app for McMaster University stu
 - **What can I eat on campus today, and where?** Today's menus from every dining location that publishes nutrition data, with official hours.
 - **How much does it cost, and does it fit my diet?** Prices, full nutrition, ingredients, allergens and official Halal / Vegetarian / Vegan / Gluten-free classifications, with a composable filter engine and a strict mode.
 - **Is it worth it?** Student reviews, photos and confidence-weighted ratings.
-- **Can I afford it?** A meal-plan budget tracker that understands McMaster's 50/50 Basic/Overhead split, tax-exempt Basic purchases and refundable Flex.
+- **Can I afford it?** Every dish shows what it takes from your TouchNet balance on a residence meal plan (half the price, no tax), and a simple tracker tells you how much you can spend today to make your plan last.
 - **Does it fit my goals?** An optional, private food diary with macro tracking.
 
 > MacFoody is an independent student project. It is **not affiliated with, endorsed by or operated by McMaster University**.
@@ -31,7 +31,7 @@ MacFoody is a free, community-driven campus food app for McMaster University stu
 | Dish pages | Price, serving, full nutrition and macro split, ingredients, allergens, official tags, rating distribution, reviews, availability, price history, similar dishes, source link and freshness |
 | Locations | Directory of 21 outlets with official hours and open/closed status, per-station menus, schematic campus map with "I'm near…" building picker (no location permission needed) |
 | Community | Magic-link sign-in (no passwords; never your MacID), reviews with taste/portion/value ratings, photo uploads with metadata stripping, helpful votes, reporting, public profiles, badges, following, trending and most-reviewed lists |
-| Tracker | Residence / commuter / custom budgets, versioned 2026–27 policy, Basic/Overhead/Flex/top-up accounts, daily/weekly/monthly budgets, run-out forecast, projected end balance, excluded weekdays and time away, budgeting modes, reconciliation, transaction history with charts, CSV export/import |
+| Tracker | Two-step setup from your TouchNet 360 balance, a daily "you can still spend" number and one-tap logging; under Details: residence / commuter / custom budgets, versioned 2026–27 policy, Basic/Overhead/Flex/top-up accounts, daily/weekly/monthly budgets, run-out forecast, projected end balance, excluded weekdays and time away, budgeting modes, reconciliation, transaction history with charts, CSV export/import |
 | Nutrition | Food diary with serving adjustments, custom foods, saved meals, goals with safety checks, weekly macros; can be fully disabled or have calories hidden |
 | Compare | Up to four dishes side by side, differences highlighted without declaring a "winner" |
 | Admin | Public ingestion/data-health dashboard and a moderator queue (reports, hide/remove, warn/restrict/ban, appeals) with an audit log |

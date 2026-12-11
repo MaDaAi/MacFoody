@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/cn";
+import { mealPlanCharge } from "@/lib/budget";
 import { formatCents } from "@/lib/money";
 import type { MenuItem, RatingStats } from "@/lib/types";
 import { AllergenSummary, DietBadges } from "./dietary";
@@ -27,7 +28,7 @@ export function FoodCard({
   return (
     <article
       className={cn(
-        "group relative flex rounded-[var(--radius-card)] border border-border bg-surface p-4 transition-shadow hover:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.25)]",
+        "group relative flex rounded-[var(--radius-card)] border border-border bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-primary/40",
         view === "grid" ? "flex-col gap-3" : "flex-row items-center gap-4",
       )}
     >
@@ -55,12 +56,13 @@ export function FoodCard({
       </div>
       <div className={cn("flex items-end justify-between gap-3", view === "list" && "flex-col items-end")}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-          {protein != null && (
+          {item.nutritionSuspect && <span className="text-warning">Official nutrition looks wrong</span>}
+          {!item.nutritionSuspect && protein != null && (
             <span>
               <strong className="text-text tabular-nums">{Math.round(protein)}g</strong> protein
             </span>
           )}
-          {calories != null && (
+          {!item.nutritionSuspect && calories != null && (
             <span className="cal">
               <strong className="text-text tabular-nums">{Math.round(calories)}</strong> kcal
             </span>
@@ -72,8 +74,15 @@ export function FoodCard({
             </span>
           )}
         </div>
-        <span className={cn("font-display text-lg font-bold tabular-nums", item.priceCents == null && "text-sm font-semibold text-muted")}>
-          {item.priceCents == null ? "No price listed" : formatCents(item.priceCents)}
+        <span className="flex flex-col items-end leading-tight">
+          <span className={cn("font-display text-lg font-bold tabular-nums", item.priceCents == null && "text-sm font-semibold text-muted")}>
+            {item.priceCents == null ? "No price listed" : formatCents(item.priceCents)}
+          </span>
+          {item.priceCents != null && (
+            <span className="mt-0.5 whitespace-nowrap rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-gold" title="Taken from your TouchNet balance with a residence meal plan, tax-free">
+              Meal plan {formatCents(mealPlanCharge(item.priceCents))}
+            </span>
+          )}
         </span>
       </div>
       {view === "grid" && (

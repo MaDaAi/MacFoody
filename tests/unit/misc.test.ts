@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { openStateAt } from "@/lib/hours";
-import { buildMenuItems, mealPeriodForCourse } from "@/lib/menu-model";
+import { buildMenuItems, isNutritionSuspect, mealPeriodForCourse } from "@/lib/menu-model";
 import { macroSplit, scaleNutrition, sumNutrition, validateGoals } from "@/lib/nutrition";
 import { parseQuery } from "@/lib/query-parser";
 import { bayesianRating, summarize, wilsonLowerBound } from "@/lib/ratings";
@@ -107,6 +107,21 @@ describe("hours", () => {
     expect(openStateAt({ status: "24hours", ranges: [{ open: "00:00", close: "24:00" }], text: null, note: null }, 3 * 60).label).toBe("Open 24 hours");
     expect(openStateAt({ status: "closed", ranges: [], text: "Closed", note: null }, 600).state).toBe("closed");
     expect(openStateAt(undefined, 600).state).toBe("unknown");
+  });
+});
+
+describe("nutrition plausibility", () => {
+  it("flags batch-sized or impossible official values but not big real meals", () => {
+    expect(isNutritionSuspect({ calories: 30721, protein_g: 2222.49 })).toBe(true); // pulled pork taco on the official site
+    expect(isNutritionSuspect({ calories: 640, protein_g: 292.48, fat_g: 20, carbohydrate_g: 50 })).toBe(true); // macros exceed energy
+    expect(isNutritionSuspect({ calories: 3161, protein_g: 141.5, fat_g: 230, carbohydrate_g: 110 })).toBe(false); // full rack of ribs
+    expect(isNutritionSuspect({ calories: 773, protein_g: 24.9, fat_g: 38.8, carbohydrate_g: 80.7 })).toBe(false);
+  });
+
+  it("keeps suspect items out of protein rankings", () => {
+    const bogus = item({ id: "bogus", nutrition: { protein_g: 2000, calories: 30000 }, nutritionSuspect: true });
+    const real = item({ id: "real", nutrition: { protein_g: 40, calories: 700 } });
+    expect(recommend([bogus, real], { diets: [], excludeAllergens: [], strict: false, favouriteIds: [], favouriteLocations: [] }, "high_protein").map((r) => r.item.id)).toEqual(["real"]);
   });
 });
 

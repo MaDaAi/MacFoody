@@ -49,22 +49,23 @@ export default async function ExplorePage() {
 
   return (
     <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-[1.6rem] bg-primary px-6 py-8 text-on-primary md:px-10 md:py-10">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent/30 blur-2xl" aria-hidden />
-        <p className="text-sm font-semibold opacity-80">{formatDateLabel(day.date, today)} on campus</p>
+      <section className="relative overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#7a003c_0%,#5c002d_55%,#3f001f_100%)] px-6 py-8 text-white shadow-card md:px-10 md:py-10">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#fdbf57]/25 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-1 left-0 h-1.5 w-full bg-[#fdbf57]" aria-hidden />
+        <p className="text-sm font-semibold text-[#fdbf57]">{formatDateLabel(day.date, today)} on campus</p>
         <h1 className="mt-1 max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">
-          Eat smarter at Mac.
+          Eat smarter at <span className="text-[#fdbf57]">Mac</span>.
         </h1>
-        <p className="mt-3 max-w-xl text-sm opacity-90 md:text-base">
+        <p className="mt-3 max-w-xl text-sm text-white/85 md:text-base">
           {items.length > 0
             ? `${items.length.toLocaleString()} dishes across ${locationCounts.size} dining locations today, with prices, nutrition and allergens from McMaster's official nutrition site.`
             : "Today's menus haven't been published yet."}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href="/search" className="inline-flex h-11 items-center gap-2 rounded-xl bg-surface px-4 text-sm font-bold text-primary hover:opacity-90">
+          <Link href="/search" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#fdbf57] px-4 text-sm font-bold text-[#3d2600] hover:bg-[#ffd182]">
             Browse today&apos;s menu <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <Link href="/tracker" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/30 px-4 text-sm font-bold hover:bg-white/10">
+          <Link href="/tracker" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/40 px-4 text-sm font-bold text-white hover:bg-white/10">
             Plan my meal budget
           </Link>
         </div>
@@ -86,7 +87,7 @@ export default async function ExplorePage() {
 
       <nav aria-label="Quick filters" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
         {QUICK_FILTERS.map((f) => (
-          <Link key={f.label} href={f.href} className="shrink-0 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary">
+          <Link key={f.label} href={f.href} className="shrink-0 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold shadow-card hover:border-accent-strong hover:bg-accent-soft">
             {f.label}
           </Link>
         ))}

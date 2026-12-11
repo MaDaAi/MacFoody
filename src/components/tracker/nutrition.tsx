@@ -101,7 +101,7 @@ export function NutritionDashboard({ store }: { store: Store }) {
               <XAxis dataKey="day" tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} />
               <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} unit="g" />
               <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12 }} />
-              <Bar dataKey="protein" stackId="m" fill="var(--primary)" name="Protein (g)" />
+              <Bar dataKey="protein" stackId="m" fill="#c0264f" name="Protein (g)" />
               <Bar dataKey="carbs" stackId="m" fill="var(--accent)" name="Carbs (g)" />
               <Bar dataKey="fat" stackId="m" fill="var(--success)" name="Fat (g)" radius={[6, 6, 0, 0]} />
             </BarChart>

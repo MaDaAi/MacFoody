@@ -11,13 +11,14 @@ import { BudgetDashboard } from "./budget-dashboard";
 import { BudgetSetupForm } from "./budget-setup";
 import { Diary } from "./diary";
 import { NutritionDashboard } from "./nutrition";
+import { QuickSetup, SimpleBudget } from "./simple-budget";
 import { Transactions } from "./transactions";
 
 const TABS = [
-  { id: "budget", label: "Meal plan", icon: Wallet },
-  { id: "transactions", label: "Transactions", icon: Receipt },
+  { id: "budget", label: "Money", icon: Wallet },
+  { id: "transactions", label: "History", icon: Receipt },
   { id: "nutrition", label: "Nutrition", icon: Apple },
-  { id: "diary", label: "Food diary", icon: NotebookTabs },
+  { id: "diary", label: "Food log", icon: NotebookTabs },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -29,6 +30,7 @@ export function Tracker() {
     return (TABS.find((t) => t.id === h)?.id ?? "budget") as Tab;
   });
   const [editingBudget, setEditingBudget] = useState(false);
+  const [advanced, setAdvanced] = useState(false);
 
   const select = (t: Tab) => {
     setTab(t);
@@ -60,17 +62,30 @@ export function Tracker() {
 
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === "budget" &&
-          (!store.budget || editingBudget ? (
-            <>
-              {!store.budget && (
-                <Notice className="mb-4" title="Private by design">
-                  Your balances, purchases and diary are stored only on this device. Export or delete them anytime in <Link href="/settings">Settings</Link>.
-                </Notice>
-              )}
-              <BudgetSetupForm existing={store.budget} onDone={() => setEditingBudget(false)} />
-            </>
+          (!advanced ? (
+            store.budget ? (
+              <SimpleBudget store={store} onAdvanced={() => setAdvanced(true)} />
+            ) : (
+              <QuickSetup onAdvanced={() => setAdvanced(true)} />
+            )
           ) : (
-            <BudgetDashboard store={store} onEdit={() => setEditingBudget(true)} />
+            <div className="space-y-4">
+              <button type="button" onClick={() => setAdvanced(false)} className="text-sm font-semibold text-primary hover:underline">
+                ← Back to simple view
+              </button>
+              {!store.budget || editingBudget ? (
+                <>
+                  {!store.budget && (
+                    <Notice className="mb-4" title="Private by design">
+                      Your balances, purchases and diary are stored only on this device. Export or delete them anytime in <Link href="/settings">Settings</Link>.
+                    </Notice>
+                  )}
+                  <BudgetSetupForm existing={store.budget} onDone={() => setEditingBudget(false)} />
+                </>
+              ) : (
+                <BudgetDashboard store={store} onEdit={() => setEditingBudget(true)} />
+              )}
+            </div>
           ))}
         {tab === "transactions" && <Transactions store={store} />}
         {tab === "nutrition" && !nutritionOff && <NutritionDashboard store={store} />}

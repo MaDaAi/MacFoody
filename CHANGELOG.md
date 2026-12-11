@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-10
+
+### Added
+
+- Two-step Tracker setup based on the balance students see on TouchNet 360, a single "you can still spend today" number and one-tap "I spent $X" logging. The detailed dashboard moved behind "Details".
+- Meal-plan price on every dish ("Meal plan $4.50"): what a residence plan takes from the TouchNet balance, tax-free, next to the Flex/card price plus HST.
+- Plausibility check for official nutrition. Dishes whose published values can't be right for one serving are flagged and kept out of nutrition rankings and filters.
+
+### Changed
+
+- McMaster maroon and gold colour scheme; cleaner light mode with card shadows; gold actions in dark mode.
+- "Affordable picks" skip sides and add-ons under $3.
+
+### Fixed
+
+- Purchases logged in the same minute as a balance update were not deducted.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

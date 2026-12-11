@@ -11,7 +11,8 @@ import { addDays, campusDateOf } from "./time";
  * timestamp (balances at that exact moment, used when reconciling).
  */
 export function isAfterAsOf(txAt: string, asOf: string): boolean {
-  return asOf.length === 10 ? campusDateOf(txAt) >= asOf : txAt > asOf;
+  // Purchases entered with minute precision count if they fall in the same minute or later.
+  return asOf.length === 10 ? campusDateOf(txAt) >= asOf : txAt >= asOf.slice(0, 16);
 }
 
 /** Balances = setup balances minus every transaction recorded after the as-of point. */

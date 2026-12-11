@@ -5,6 +5,7 @@ import {
   applyAllocation,
   forecast,
   forfeitableOverhead,
+  mealPlanCharge,
   mealPlanPurchasingPower,
   nthSpendingDay,
   remainingSpendingDays,
@@ -93,6 +94,11 @@ describe("residence meal plan (verified 2026-27 policy)", () => {
     expect(mealPlanPurchasingPower(1000, 300)).toBe(1300);
     expect(mealPlanPurchasingPower(300, 1000)).toBe(600);
     expect(forfeitableOverhead(300, 1000)).toBe(700);
+  });
+
+  it("shows the TouchNet charge as half the menu price", () => {
+    expect(mealPlanCharge(899)).toBe(450);
+    expect(mealPlanCharge(1000)).toBe(500);
   });
 
   it("rejects fractional cents", () => {

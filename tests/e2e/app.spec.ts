@@ -44,13 +44,13 @@ test.describe("food page", () => {
 });
 
 test.describe("tracker", () => {
-  test("set up a residence plan and log a purchase from a dish page", async ({ page }) => {
+  test("quick setup with a TouchNet balance, then log a dish", async ({ page }) => {
     await page.goto("/tracker");
-    await page.getByLabel("Basic balance").fill("1000");
-    await page.getByLabel("Overhead balance").fill("1000");
-    await page.getByRole("button", { name: "Save budget" }).click();
-    await expect(page.getByText("Food value left")).toBeVisible();
-    await expect(page.getByText("$2,000.00").first()).toBeVisible();
+    await page.getByRole("button", { name: /Residence meal plan/ }).click();
+    await page.getByLabel("Your balance on TouchNet 360").fill("1000");
+    await page.getByRole("button", { name: "Start tracking" }).click();
+    await expect(page.getByText("You can still spend today")).toBeVisible();
+    await expect(page.getByText("$1,000.00").first()).toBeVisible();
 
     await page.goto("/search?price_min=5&price_max=6&sort=price_asc");
     await page.locator("main article h3 a").first().click();
@@ -61,11 +61,13 @@ test.describe("tracker", () => {
     await expect(page.getByText("Added to your diary and recorded the purchase.")).toBeVisible();
 
     await page.goto("/tracker");
-    // Basic pays the odd cent, so food value = 2 × min(Basic, Overhead) after the split.
-    const basic = 100000 - Math.ceil(cents / 2);
-    const overhead = 100000 - Math.floor(cents / 2);
-    const remaining = (overhead >= basic ? 2 * basic : basic + overhead) / 100;
-    await expect(page.getByText(`$${remaining.toLocaleString("en-CA", { minimumFractionDigits: 2 })}`).first()).toBeVisible();
+    // TouchNet shows Basic, which pays half the menu price (Basic takes the odd cent).
+    const touchnet = (100000 - Math.ceil(cents / 2)) / 100;
+    await expect(page.getByText(`$${touchnet.toLocaleString("en-CA", { minimumFractionDigits: 2 })}`).first()).toBeVisible();
+
+    await page.getByLabel("Amount spent").fill("3.25");
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(page.getByText("−$3.25")).toBeVisible();
   });
 });
 

@@ -26,7 +26,7 @@ export function Button({ variant = "primary", size = "md", className, ...props }
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-[var(--radius-card)] border border-border bg-surface", className)} {...props} />;
+  return <div className={cn("rounded-[var(--radius-card)] border border-border bg-surface shadow-card", className)} {...props} />;
 }
 
 export function Badge({ tone = "neutral", className, ...props }: ComponentProps<"span"> & { tone?: "neutral" | "primary" | "success" | "warning" | "danger" | "accent" }) {
@@ -36,7 +36,7 @@ export function Badge({ tone = "neutral", className, ...props }: ComponentProps<
     success: "bg-success-soft text-success border-transparent",
     warning: "bg-warning-soft text-warning border-transparent",
     danger: "bg-danger-soft text-danger border-transparent",
-    accent: "bg-accent-soft text-warning border-transparent",
+    accent: "bg-accent-soft text-gold border-transparent",
   };
   return <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold", tones[tone], className)} {...props} />;
 }
@@ -100,7 +100,7 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
 
 export function Stat({ label, value, hint, className }: { label: string; value: ReactNode; hint?: ReactNode; className?: string }) {
   return (
-    <div className={cn("rounded-2xl border border-border bg-surface p-4", className)}>
+    <div className={cn("rounded-2xl border border-border bg-surface p-4 shadow-card", className)}>
       <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
       <p className="mt-1 font-display text-2xl font-bold tabular-nums">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}

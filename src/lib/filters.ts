@@ -88,7 +88,7 @@ function textScore(item: MenuItem, q: string): number {
 }
 
 export function proteinPerDollar(item: MenuItem): number | null {
-  const p = item.nutrition.protein_g;
+  const p = item.nutritionSuspect ? null : item.nutrition.protein_g;
   if (p == null || item.priceCents == null || item.priceCents <= 0) return null;
   return p / (item.priceCents / 100);
 }
@@ -126,7 +126,7 @@ export function applyFilters(
     for (const key of RANGE_KEYS) {
       const r = spec.ranges?.[key];
       if (!r || (r.min == null && r.max == null)) continue;
-      const v = item.nutrition[key];
+      const v = item.nutritionSuspect ? null : item.nutrition[key];
       if (v == null || (r.min != null && v < r.min) || (r.max != null && v > r.max)) {
         rangeFail = true;
         break;
@@ -152,6 +152,11 @@ export function applyFilters(
   return sortItems(out, spec.sort ?? (spec.q ? "relevance" : "name"), ratings);
 }
 
+/** A nutrient value, or null when the official numbers look wrong. */
+function trusted(item: MenuItem, key: NutrientKey): number | null {
+  return item.nutritionSuspect ? null : (item.nutrition[key] ?? null);
+}
+
 function nullsLast(a: number | null | undefined, b: number | null | undefined, dir: 1 | -1): number {
   if (a == null && b == null) return 0;
   if (a == null) return 1;
@@ -170,8 +175,8 @@ export function sortItems(
     name: byName,
     price_asc: (a, b) => nullsLast(a.item.priceCents, b.item.priceCents, 1) || byName(a, b),
     price_desc: (a, b) => nullsLast(a.item.priceCents, b.item.priceCents, -1) || byName(a, b),
-    protein_desc: (a, b) => nullsLast(a.item.nutrition.protein_g, b.item.nutrition.protein_g, -1) || byName(a, b),
-    calories_asc: (a, b) => nullsLast(a.item.nutrition.calories, b.item.nutrition.calories, 1) || byName(a, b),
+    protein_desc: (a, b) => nullsLast(trusted(a.item, "protein_g"), trusted(b.item, "protein_g"), -1) || byName(a, b),
+    calories_asc: (a, b) => nullsLast(trusted(a.item, "calories"), trusted(b.item, "calories"), 1) || byName(a, b),
     protein_per_dollar: (a, b) => nullsLast(proteinPerDollar(a.item), proteinPerDollar(b.item), -1) || byName(a, b),
     rating: (a, b) => {
       const ra = ratings.get(a.item.id);
