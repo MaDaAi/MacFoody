@@ -128,3 +128,10 @@ html[data-hide-calories="true"] .cal {
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
+
+/* WCAG 2.2 target size: checkboxes and radios are at least 24px. */
+input[type="checkbox"]:not(.sr-only),
+input[type="radio"]:not(.sr-only) {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}

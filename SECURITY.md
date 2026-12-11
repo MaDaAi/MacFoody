@@ -19,11 +19,13 @@ Please **don't open a public issue** for security problems. Use GitHub's private
 | Input | Length/range `check` constraints in the DB; ID/slug regex validation in routes; parameterized queries via Supabase client |
 | XSS | React escaping; no `dangerouslySetInnerHTML` except the static theme boot script; CSP with `object-src 'none'`, `frame-ancestors 'none'` |
 | CSRF | State-changing route handlers check `Origin`; Supabase writes use bearer tokens, not ambient cookies |
-| Rate limits | DB triggers (reviews, photos, reports per hour); in-memory limits on account export/deletion |
+| Rate limits | DB triggers (reviews, photos, reports per hour); per-IP limits on public APIs; limits on account export/deletion |
 | Uploads | Client re-encodes images (strips EXIF/GPS), bucket restricted to JPEG/WebP ≤ 5 MB, storage path bound to the uploader's ID |
 | Secrets | Only `NEXT_PUBLIC_*` values reach the browser; service-role key is server-only; `.env*` is git-ignored |
 | CSV | Exports neutralize spreadsheet formula injection |
-| Dependencies | Dependabot for npm, pip and Actions; `npm audit` in CI |
+| Dependencies | Dependabot for npm, pip and Actions; `npm audit` in CI; Actions pinned to commit SHAs; exact Python pins |
+| Redirects | Post-login redirects restricted to same-origin paths |
+| Monitoring | Scheduled workflow checks uptime, menu freshness, admin exposure and security headers |
 
 ## Pre-launch checklist
 

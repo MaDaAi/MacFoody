@@ -123,8 +123,8 @@ export function LocationMenu({
   const card = (r: (typeof ordered)[number]) => {
     const off = notServing(r.item);
     return (
-      <div key={r.item.id} className={cn("relative", off && "opacity-60")}>
-        {off && <p className="mb-1 text-xs font-semibold text-gold">Not served right now · {off}</p>}
+      <div key={r.item.id} className={cn("relative", off && "rounded-[calc(var(--radius-card)+4px)] bg-surface-2 p-1.5 [&_article]:shadow-none")}>
+        {off && <p className="mb-1 px-1 text-xs font-semibold text-gold">Not served right now · {off}</p>}
         <FoodCard item={r.item} stats={ratingMap.get(r.item.id)} warnings={r.warnings} showLocation={false} view={view} />
       </div>
     );
