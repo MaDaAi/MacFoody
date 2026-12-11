@@ -1,0 +1,24 @@
+name: Data correction
+description: A price, menu item, hour or location detail looks wrong
+labels: [data]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the dish or location page
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you see the correct information?
+      description: e.g. the official menu, a receipt, the posted hours
+  - type: markdown
+    attributes:
+      value: "**Allergen issues:** MacFoody shows McMaster's official data and never changes allergen information based on reports alone. If you have a serious allergy, please speak to a Hospitality Services manager."

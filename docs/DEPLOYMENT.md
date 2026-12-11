@@ -1,0 +1,42 @@
+# Deployment
+
+MacFoody runs on free tiers: any Node 20+ host for the app (Vercel recommended), Supabase for community features, and GitHub Actions for the daily menu sync.
+
+## 1. Host the app (Vercel)
+
+1. Import the GitHub repository in Vercel. Framework preset: Next.js. No build settings to change.
+2. Add environment variables (Production and Preview):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only, needed for account deletion)
+3. Deploy. Every push to `main`, including the bot's data commits, redeploys with fresh menus.
+
+Any other host works with `npm ci && npm run build && npm start`. The `data/` directory must ship with the app (it's included via `outputFileTracingIncludes`).
+
+## 2. Supabase
+
+1. Create a project (free tier is enough to start).
+2. SQL editor → run `supabase/migrations/20261210000000_init.sql`. With the CLI: `supabase link` then `supabase db push`.
+3. Authentication → Providers → Email: enable, require email confirmation.
+4. Authentication → URL configuration: site URL = your domain; add `https://<your-domain>/auth/callback` (and `http://localhost:3000/auth/callback` for development) to redirect URLs.
+5. Storage: the migration creates the public `review-photos` bucket (JPEG/WebP, 5 MB).
+6. Promote yourself: `update public.profiles set role = 'admin' where username = '…';`
+
+## 3. Scheduled menu sync
+
+`.github/workflows/sync-menus.yml` runs at 10:15 and 16:15 UTC (early morning and midday in Toronto) and on manual dispatch. It installs the Python requirements, runs the sync, runs the ingestion tests, and commits changes in `data/` back to `main`.
+
+Requirements:
+
+- Repository → Settings → Actions → General → Workflow permissions: **Read and write**.
+- If `main` is protected, allow GitHub Actions to push, or change the workflow to open a pull request.
+
+If the source is down, the job fails without touching the last good data, and the admin page shows the failed run.
+
+## 4. Before going public
+
+- [ ] Run the security checklist in [SECURITY.md](../SECURITY.md).
+- [ ] Review the privacy policy (`/privacy`) for your deployment (hosting region, contact method).
+- [ ] Confirm the community guidelines and appoint at least one moderator.
+- [ ] Re-verify meal-plan policy figures for the current academic year.
+- [ ] Check `npm audit` and `pip-audit` output.
