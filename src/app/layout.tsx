@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BottomNav, Sidebar } from "@/components/nav";
 import { ServiceWorker } from "@/components/service-worker";
 import { THEME_BOOT_SCRIPT, ThemeSync, ThemeToggle } from "@/components/theme";
+import { HeaderAccount } from "@/components/account";
 import { Logo } from "@/components/logo";
 import { SearchBar } from "@/components/search-bar";
 import "./globals.css";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Link>
                 <SearchBar />
                 <ThemeToggle />
+                <HeaderAccount />
               </div>
             </header>
             <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 lg:pb-12">

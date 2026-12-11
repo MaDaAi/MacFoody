@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Download, Heart, LogOut, Settings, ShieldAlert, SlidersHorizontal, Wallet } from "lucide-react";
+import { BadgeCheck, Download, Heart, Settings, ShieldAlert, SlidersHorizontal, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +9,7 @@ import type { MyProfile } from "@/lib/supabase/use-auth";
 
 import { useHydrated, useStore } from "@/lib/store";
 import { useAuth } from "@/lib/supabase/use-auth";
+import { SignOutButton } from "./account";
 import { ReviewList } from "./review-list";
 import { Button, Card, Notice, Skeleton, buttonClass } from "./ui";
 
@@ -125,9 +126,7 @@ function AccountForm({ auth, p }: { auth: ReturnType<typeof useAuth>; p: MyProfi
           <Link href={`/u/${p.username}`} className={buttonClass("secondary", "sm")}>
             Public profile
           </Link>
-          <Button variant="ghost" size="sm" onClick={() => sb.auth.signOut().then(() => router.push("/"))}>
-            <LogOut className="h-4 w-4" aria-hidden /> Sign out
-          </Button>
+          <SignOutButton size="sm" />
         </div>
       </div>
       {p.status !== "active" && (

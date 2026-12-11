@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { clearStore, migrate, setStore, updatePrefs, useHydrated, useStore } from "@/lib/store";
+import { SignOutButton } from "./account";
 import { useEffectiveTheme } from "./theme";
+import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Card, Notice, Skeleton } from "./ui";
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -51,6 +53,8 @@ export function SettingsView() {
           </Link>
         </div>
       </Card>
+
+      <AccountSection />
 
       <Card className="divide-y divide-border px-5">
         <div className="py-4">
@@ -120,5 +124,25 @@ export function SettingsView() {
         </p>
       </Card>
     </div>
+  );
+}
+
+function AccountSection() {
+  const { configured, user, profile } = useAuth();
+  if (!configured) return null;
+  return (
+    <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
+      <div>
+        <h2 className="font-display text-lg font-bold">Account</h2>
+        <p className="text-sm text-muted">{user ? `Signed in as @${profile?.username ?? user.email}` : "You're not signed in."}</p>
+      </div>
+      {user ? (
+        <SignOutButton />
+      ) : (
+        <Link href="/auth" className="inline-flex h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary">
+          Sign in
+        </Link>
+      )}
+    </Card>
   );
 }

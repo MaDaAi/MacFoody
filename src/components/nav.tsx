@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/supabase/use-auth";
+import { SidebarAccount } from "./account";
 import { Logo } from "./logo";
 
 const PRIMARY = [
@@ -75,9 +76,12 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
-      <p className="mt-auto px-2 text-xs leading-relaxed text-muted">
+      <div className="mt-auto space-y-3">
+        <SidebarAccount />
+      <p className="px-2 text-xs leading-relaxed text-muted">
         Independent student project. Not affiliated with or endorsed by McMaster University.
       </p>
+      </div>
     </aside>
   );
 }
