@@ -353,7 +353,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @img/colour@1.1.0
 
-Licence: MIT | Source: https://github.com/lovell/colour
+Licence: MIT
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -509,7 +509,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @img/sharp-win32-x64@0.35.6
 
-Licence: Apache-2.0 AND LGPL-3.0-or-later | Source: https://github.com/lovell/sharp
+Licence: Apache-2.0 AND LGPL-3.0-or-later
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -635,7 +635,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @next/safe-image-optimization-win32-x64-msvc@0.0.5
 
-Licence: MIT | Source: https://github.com/vercel-labs/next-safe-image-optimization
+Licence: MIT
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -683,7 +683,7 @@ Optional or platform-specific build; licence text is included in the package.
 
 ### @next/swc-win32-x64-msvc@16.5.1
 
-Licence: MIT | Source: https://github.com/vercel/next.js
+Licence: MIT
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -4030,7 +4030,7 @@ SOFTWARE.
 
 ### semver@7.8.6
 
-Licence: ISC | Source: https://github.com/npm/node-semver
+Licence: ISC
 
 Optional or platform-specific build; licence text is included in the package.
 
@@ -4042,7 +4042,7 @@ No licence file is included in the published package; it is distributed under MI
 
 ### sharp@0.35.6
 
-Licence: Apache-2.0 | Source: https://github.com/lovell/sharp
+Licence: Apache-2.0
 
 Optional or platform-specific build; licence text is included in the package.
 

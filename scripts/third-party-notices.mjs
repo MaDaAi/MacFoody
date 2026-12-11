@@ -53,7 +53,7 @@ for (const [path, meta] of Object.entries(lock.packages)) {
   const dir = join(ROOT, path);
   let licence = meta.license;
   let repository = "";
-  if (existsSync(join(dir, "package.json"))) {
+  if (!platformSpecific && existsSync(join(dir, "package.json"))) {
     const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
     licence ??= typeof pkg.license === "string" ? pkg.license : pkg.license?.type;
     repository = typeof pkg.repository === "string" ? pkg.repository : (pkg.repository?.url ?? pkg.homepage ?? "");
