@@ -92,7 +92,7 @@ test.describe("location menu", () => {
 });
 
 test.describe("pages", () => {
-  for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/guidelines", "/about"]) {
+  for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/terms", "/guidelines", "/about"]) {
     test(`${path} renders`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBeLessThan(400);

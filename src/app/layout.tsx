@@ -66,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link href="/about" className="underline-offset-2 hover:underline">About &amp; data sources</Link>
                 <Link href="/privacy" className="underline-offset-2 hover:underline">Privacy</Link>
                 <Link href="/guidelines" className="underline-offset-2 hover:underline">Community guidelines</Link>
+                <Link href="/terms" className="underline-offset-2 hover:underline">Terms</Link>
               </div>
             </footer>
           </div>

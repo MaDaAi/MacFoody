@@ -61,7 +61,7 @@ function Inner() {
         Continue with Google
       </button>
       <p className="mt-2 text-center text-xs text-muted">
-        By continuing you agree to the <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>. Use your McMaster Google account for a verified student badge.
+        By continuing you confirm youBy continuing you agree to the <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>.apos;re 13 or older and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>. Use your McMaster Google account for a verified student badge.
       </p>
       {googleError && <p className="mt-2 text-center text-sm text-danger">{googleError}</p>}
       <div className="my-5 flex items-center gap-3 text-xs text-muted">
@@ -89,7 +89,7 @@ function Inner() {
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--primary)]" />
           <span>
-            I agree to the <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>.
+            I            I agree to the <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>.apos;m 13 or older and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>.
           </span>
         </label>
         {state === "error" && <p className="text-sm text-danger">Couldn&apos;t send the link. Check the address and try again in a minute.</p>}
