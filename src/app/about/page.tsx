@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Prose } from "@/components/prose";
 import { PageHeader } from "@/components/ui";
 import { getMenuDay } from "@/lib/data";
-import { relativeTime } from "@/lib/time";
+import { formatCampusDateTime } from "@/lib/time";
 
 export const metadata: Metadata = { title: "About & data sources" };
 export const revalidate = 600;
@@ -23,7 +24,8 @@ export default async function AboutPage() {
           <a href="https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today" target="_blank" rel="noopener noreferrer">
             MacNutrition menu report
           </a>
-          , synced automatically{day.fetchedAt ? ` (last updated ${relativeTime(day.fetchedAt)})` : ""}.
+          , synced automatically{day.fetchedAt ? ` (last retrieved ${formatCampusDateTime(day.fetchedAt)})` : ""}. See the{" "}
+          <Link href="/data">proof and sync history</Link>.
         </li>
         <li>
           <strong>Hours:</strong> the{" "}

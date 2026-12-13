@@ -14,6 +14,8 @@ from typing import Optional
 
 import httpx
 
+from . import provenance
+
 from .client import USER_AGENT
 
 HOURS_URL = "https://hospitality-mcmaster.libcal.com/widget/hours/grid?iid=4258&format=json&weeks={weeks}&systemTime=0"
@@ -104,17 +106,22 @@ def parse_hours(payload: dict) -> dict:
     return locations
 
 
-def fetch_hours(weeks: int = 2, transport: Optional[httpx.BaseTransport] = None) -> dict:
+def fetch_hours(
+    weeks: int = 2, transport: Optional[httpx.BaseTransport] = None, evidence_out: Optional[list] = None
+) -> dict:
     with httpx.Client(timeout=30, headers={"User-Agent": USER_AGENT}, transport=transport) as c:
         r = c.get(HOURS_URL.format(weeks=weeks))
         r.raise_for_status()
+        if evidence_out is not None:
+            evidence_out.append(provenance.evidence(r))
         return r.json()
 
 
 def sync_hours(data_dir: Path, weeks: int = 2) -> int:
     from .pipeline import atomic_write_json
 
-    locations = parse_hours(fetch_hours(weeks))
+    proof: list[dict] = []
+    locations = parse_hours(fetch_hours(weeks, evidence_out=proof))
     if not locations:
         raise RuntimeError("hours feed returned no locations; keeping previous hours.json")
     atomic_write_json(Path(data_dir) / "hours.json", {
@@ -122,6 +129,7 @@ def sync_hours(data_dir: Path, weeks: int = 2) -> int:
         "timezone": "America/Toronto",
         "sourceUrl": SOURCE_PAGE,
         "fetchedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "retrieval": {**proof[0], "runUrl": provenance.run_url()} if proof else None,
         "locations": locations,
     })
     return len(locations)

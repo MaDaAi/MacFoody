@@ -11,10 +11,39 @@ import { campusToday } from "./time";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
+/** Proof that a menu file is a real pull from the official site (written by the ingestion job). */
+export interface MenuRetrieval {
+  fetchedAt: string;
+  sourceUrl: string;
+  finalUrl: string | null;
+  httpStatus: number | null;
+  /** The source server's own clock (HTTP Date header) when it answered. */
+  serverDate: string | null;
+  pageBytes: number | null;
+  pageSha256: string | null;
+  /** The menu date printed on the official page itself. */
+  sourceMenuDate: string | null;
+  stationReports: number;
+  stationReportsSha256: string | null;
+  labelsFetched: number;
+  runUrl: string | null;
+}
+
+/** Evidence for a single HTTP response (hours feed, station pages). */
+export interface ResponseEvidence {
+  url: string;
+  status: number;
+  serverDate: string | null;
+  bytes: number;
+  sha256: string;
+  runUrl?: string | null;
+}
+
 interface MenuDoc {
   date: string;
   fetchedAt: string;
   sourceUrl: string;
+  retrieval?: MenuRetrieval;
   offerings: RawOffering[];
 }
 
@@ -26,6 +55,7 @@ interface FoodsDoc {
 interface HoursDoc {
   fetchedAt: string;
   sourceUrl: string;
+  retrieval?: ResponseEvidence | null;
   locations: Record<string, { officialName: string; days: Record<string, DayHours> }>;
 }
 
@@ -65,6 +95,8 @@ export interface MenuDay {
   isFallback: boolean;
   fetchedAt: string | null;
   sourceUrl: string | null;
+  /** Missing for files written before 2026-12-13, when proof-of-retrieval recording started. */
+  retrieval: MenuRetrieval | null;
   items: MenuItem[];
 }
 
@@ -82,6 +114,7 @@ export const getMenuDay = cache(async (date: string = campusToday()): Promise<Me
       isFallback: false,
       fetchedAt: doc.fetchedAt,
       sourceUrl: doc.sourceUrl,
+      retrieval: doc.retrieval ?? null,
       items: buildMenuItems(doc.offerings, foods.foods),
     };
   }
@@ -96,11 +129,12 @@ export const getMenuDay = cache(async (date: string = campusToday()): Promise<Me
         isFallback: true,
         fetchedAt: fb.fetchedAt,
         sourceUrl: fb.sourceUrl,
+        retrieval: fb.retrieval ?? null,
         items: buildMenuItems(fb.offerings, foods.foods),
       };
     }
   }
-  return { date, requested: date, isFallback: true, fetchedAt: null, sourceUrl: null, items: [] };
+  return { date, requested: date, isFallback: true, fetchedAt: null, sourceUrl: null, retrieval: null, items: [] };
 });
 
 /** Look up a food: today's offering if available, else the catalogue record. */
@@ -138,10 +172,13 @@ export const getIngestionRuns = cache(async (): Promise<IngestionRun[]> => {
   return (await readJson<{ runs: IngestionRun[] }>("ingestion-runs.json"))?.runs ?? [];
 });
 
-interface StationHoursDoc {
+export interface StationHoursDoc {
   fetchedAt: string;
-  locations: Record<string, { sourceUrl: string; sections: Omit<StationSection, "source">[] }>;
+  runUrl?: string | null;
+  locations: Record<string, { sourceUrl: string; retrieval?: ResponseEvidence; sections: Omit<StationSection, "source">[] }>;
 }
+
+export const getStationHoursDoc = cache(async (): Promise<StationHoursDoc | null> => readJson<StationHoursDoc>("station-hours.json"));
 
 interface OverridesDoc {
   entries: (Omit<StationSection, "source" | "name"> & { location: string; station: string })[];
@@ -150,7 +187,7 @@ interface OverridesDoc {
 /** Official sub-menu schedules plus moderator-verified station hours. */
 export const getStationSections = cache(async (slug: string): Promise<StationSection[]> => {
   const [official, overrides] = await Promise.all([
-    readJson<StationHoursDoc>("station-hours.json"),
+    getStationHoursDoc(),
     readJson<OverridesDoc>("station-hours-overrides.json"),
   ]);
   const loc = official?.locations[slug];

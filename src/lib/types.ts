@@ -148,4 +148,6 @@ export interface IngestionRun {
   offerings: number;
   labelsFetched: number;
   requests: number;
+  /** GitHub Actions run that did the sync (recorded from 2026-12-13). */
+  runUrl?: string | null;
 }

@@ -1,8 +1,9 @@
-import { CalendarDays, ExternalLink, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { DataSourceStamp } from "@/components/data-source-stamp";
 import { ALLERGEN_LABELS, ALLERGY_DISCLAIMER, AllergenSummary, DietBadges } from "@/components/dietary";
 import { CompareButton, FavouriteButton, LogButton, ShareButton } from "@/components/food-actions";
 import { FoodCard, FoodRail } from "@/components/food-card";
@@ -18,7 +19,7 @@ import { getLocation } from "@/lib/locations";
 import { mealPlanCharge } from "@/lib/budget";
 import { formatCents } from "@/lib/money";
 import { getRatingStats } from "@/lib/supabase/public";
-import { campusToday, formatDateLabel, relativeTime } from "@/lib/time";
+import { campusToday, formatDateLabel } from "@/lib/time";
 
 export const revalidate = 600;
 
@@ -187,12 +188,8 @@ export default async function FoodPage({ params }: PageProps<"/food/[id]">) {
 
           <Card className="p-5 text-sm">
             <h2 className="font-display text-lg font-bold">Source</h2>
-            <p className="mt-2 text-muted">
-              Official data from McMaster&apos;s MacNutrition menu report, updated {relativeTime(item.fetchedAt)}.
-            </p>
-            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-              View official menu <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-            </a>
+            <p className="mt-2 text-muted">Official data from McMaster&apos;s MacNutrition menu report. MacFoody doesn&apos;t edit prices, nutrition or allergens.</p>
+            <DataSourceStamp className="mt-3" what="This dish" fetchedAt={item.fetchedAt} sourceUrl={item.sourceUrl} />
           </Card>
         </aside>
       </div>

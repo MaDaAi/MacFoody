@@ -1,6 +1,7 @@
-import { ArrowRight, Clock, Leaf, Sparkles } from "lucide-react";
+import { ArrowRight, Leaf, Sparkles } from "lucide-react";
 import Link from "next/link";
 
+import { DataSourceStamp } from "@/components/data-source-stamp";
 import { FoodCard, FoodRail } from "@/components/food-card";
 import { PersonalRail } from "@/components/personal-rail";
 import { Badge, Card, EmptyState, Notice, SectionHeader } from "@/components/ui";
@@ -9,7 +10,7 @@ import { formatRanges, openStateNow } from "@/lib/hours";
 import { LOCATIONS } from "@/lib/locations";
 import { recommend } from "@/lib/recommend";
 import { getRatingStats } from "@/lib/supabase/public";
-import { campusToday, formatDateLabel, relativeTime } from "@/lib/time";
+import { campusToday, formatDateLabel } from "@/lib/time";
 
 export const revalidate = 300;
 
@@ -76,14 +77,7 @@ export default async function ExplorePage() {
           Today&apos;s menu couldn&apos;t be loaded, so this is the menu for {formatDateLabel(day.date, today)}. It may be outdated.
         </Notice>
       )}
-      {day.fetchedAt && (
-        <p className="-mt-6 flex items-center gap-1.5 text-xs text-muted">
-          <Clock className="h-3.5 w-3.5" aria-hidden /> Menu data updated {relativeTime(day.fetchedAt)} ·{" "}
-          <a href="https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today" className="underline" rel="noopener noreferrer" target="_blank">
-            official source
-          </a>
-        </p>
-      )}
+      <DataSourceStamp className="-mt-6" what="Menu, prices and nutrition" fetchedAt={day.fetchedAt} sourceUrl={day.sourceUrl} serverDate={day.retrieval?.serverDate} />
 
       <nav aria-label="Quick filters" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
         {QUICK_FILTERS.map((f) => (

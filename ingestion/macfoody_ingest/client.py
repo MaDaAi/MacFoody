@@ -15,6 +15,8 @@ from typing import Callable, Optional
 
 import httpx
 
+from .provenance import evidence
+
 BASE_URL = "https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport"
 USER_AGENT = "MacFoodyMenuSync/0.1 (+https://github.com/MaDaAi/MacFoody)"
 
@@ -41,6 +43,8 @@ class MenuClient:
         self._sleep = sleep
         self._last = 0.0
         self.request_count = 0
+        #: Evidence for every successful response, in order (see provenance.py).
+        self.responses: list[dict] = []
         self._http = httpx.Client(
             timeout=timeout,
             follow_redirects=True,
@@ -76,6 +80,7 @@ class MenuClient:
                 if resp.status_code >= 400:
                     # Client errors are not retried: the request itself is wrong.
                     raise FetchError(f"HTTP {resp.status_code} for {url} (not retried)")
+                self.responses.append(evidence(resp))
                 return resp.text
             except (httpx.TransportError, FetchError) as exc:
                 if isinstance(exc, FetchError) and "not retried" in str(exc):

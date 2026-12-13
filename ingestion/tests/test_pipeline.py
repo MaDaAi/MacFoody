@@ -21,7 +21,7 @@ def fake_site(fail_today: bool = False, fail_reports: bool = False):
         calls["n"] += 1
         path = request.url.path
         if path.endswith("/Today"):
-            return httpx.Response(503 if fail_today else 200, text=TODAY)
+            return httpx.Response(503 if fail_today else 200, text=TODAY, headers={"Date": "Thu, 10 Dec 2026 05:07:12 GMT"})
         if "/GetReport/" in path:
             if fail_reports:
                 return httpx.Response(500)
@@ -163,3 +163,31 @@ def test_declared_none_allergens_flag():
     rec2 = {}
     pipeline.merge_label(rec2, LabelInfo(None, None, [], []), "2026-12-10T00:00:00+00:00")
     assert rec2["label"]["allergensDeclaredNone"] is False
+
+
+def test_menu_file_records_proof_of_retrieval(tmp_path, frozen_today, monkeypatch):
+    import hashlib
+
+    monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    transport, _ = fake_site()
+    run = pipeline.sync(tmp_path, days=1, client=make_client(transport))
+    menu = json.loads((tmp_path / "menus" / "2026-12-10.json").read_text(encoding="utf-8"))
+    proof = menu["retrieval"]
+    assert proof["httpStatus"] == 200
+    assert proof["serverDate"] == "2026-12-10T05:07:12+00:00"  # the source server's own clock
+    assert proof["finalUrl"].endswith("/ServiceMenuReport/Today")
+    assert proof["pageSha256"] == hashlib.sha256(TODAY.encode()).hexdigest()
+    assert proof["pageBytes"] == len(TODAY.encode())
+    assert proof["sourceMenuDate"] == "2026-12-10"
+    assert proof["stationReports"] > 0 and len(proof["stationReportsSha256"]) == 64
+    assert proof["runUrl"] == "https://github.com/owner/repo/actions/runs/42"
+    assert run["runUrl"] == proof["runUrl"]
+
+
+def test_missing_server_date_is_recorded_as_unknown(tmp_path, frozen_today):
+    from macfoody_ingest.provenance import server_date
+
+    assert server_date(httpx.Response(200)) is None
+    assert server_date(httpx.Response(200, headers={"Date": "not a date"})) is None

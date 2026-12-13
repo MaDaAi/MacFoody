@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Proof of retrieval: every sync records McMaster's own server timestamp, the HTTP status, the date printed on the official page, SHA-256 fingerprints of what was downloaded, and the sync job that ran. Pages show the exact date and time each dataset was retrieved with a link to compare against the official page, flag data older than 30 hours, and a new "Data sources & proof" page (`/data`) lists the evidence and recent syncs.
+
 - Terms of Use, with a copyright-complaint process and a "copyright" report type for reviews.
 - The terms version each account accepts is recorded at sign-in and included in the account data export.
 - Third-party licence notices for every shipped package and font (`THIRD_PARTY_NOTICES.md`, linked in the footer); CI checks they're current and that licences are allowed.

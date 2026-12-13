@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, Optional
 from zoneinfo import ZoneInfo
 
-from . import parser
+from . import parser, provenance
 from .client import MenuClient, page_url
 from .normalize import (
     canonical_allergens,
@@ -153,6 +153,26 @@ def label_is_fresh(rec: dict, today: date) -> bool:
     return (today - fetched).days < LABEL_MAX_AGE_DAYS
 
 
+def retrieval_record(fetched_at: str, src: str, page: Any, page_evidence: Optional[dict], others: list[dict]) -> dict:
+    """What we can show to prove a menu file is a real pull from the official site."""
+    reports = [e for e in others if "/GetReport/" in e["url"]]
+    labels = [e for e in others if "/GetLabel/" in e["url"]]
+    return {
+        "fetchedAt": fetched_at,
+        "sourceUrl": src,
+        "finalUrl": page_evidence["url"] if page_evidence else None,
+        "httpStatus": page_evidence["status"] if page_evidence else None,
+        "serverDate": page_evidence["serverDate"] if page_evidence else None,
+        "pageBytes": page_evidence["bytes"] if page_evidence else None,
+        "pageSha256": page_evidence["sha256"] if page_evidence else None,
+        "sourceMenuDate": page.menu_date.isoformat() if getattr(page, "menu_date", None) else None,
+        "stationReports": len(reports),
+        "stationReportsSha256": provenance.combined_sha256(reports),
+        "labelsFetched": len(labels),
+        "runUrl": provenance.run_url(),
+    }
+
+
 def sync(
     data_dir: Path,
     days: int = 1,
@@ -179,6 +199,7 @@ def sync(
         "offerings": 0,
         "labelsFetched": 0,
         "requests": 0,
+        "runUrl": provenance.run_url(),
     }
     today = today_toronto()
     labels_done = 0
@@ -188,8 +209,10 @@ def sync(
             ymd = d.strftime("%Y%m%d")
             src = page_url(None if offset == 0 else ymd)
             fetched_at = now_utc_iso()
+            first_response = len(client.responses)
             try:
                 page = parser.parse_menu_page(client.menu_page(None if offset == 0 else ymd))
+                page_evidence = client.responses[first_response] if len(client.responses) > first_response else None
                 if page.menu_date and page.menu_date != d:
                     raise parser.SourceStructureError(
                         f"requested {d} but page shows {page.menu_date}")
@@ -225,6 +248,9 @@ def sync(
                     "timezone": "America/Toronto",
                     "fetchedAt": fetched_at,
                     "sourceUrl": src,
+                    "retrieval": retrieval_record(
+                        fetched_at, src, page, page_evidence, client.responses[first_response + 1:]
+                    ),
                     "stations": [asdict(s) | {"locationSlug": location_slug(s.location)} for s in page.stations],
                     "allergenOptions": page.allergen_options,
                     "tagOptions": page.tag_options,

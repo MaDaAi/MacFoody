@@ -2,11 +2,12 @@ import { ExternalLink, Map as MapIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { DataSourceStamp } from "@/components/data-source-stamp";
 import { Badge, Card, Notice, PageHeader } from "@/components/ui";
 import { getDayHours, getHours, getMenuDay } from "@/lib/data";
 import { formatRanges, openStateNow } from "@/lib/hours";
 import { LOCATIONS } from "@/lib/locations";
-import { campusToday, relativeTime } from "@/lib/time";
+import { campusToday } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Dining locations" };
 export const revalidate = 300;
@@ -32,9 +33,10 @@ export default async function LocationsPage() {
         </Link>
       </PageHeader>
       {hoursDoc && (
-        <p className="-mt-3 mb-4 text-xs text-muted">
-          Hours from Hospitality Services, updated {relativeTime(hoursDoc.fetchedAt)}. Hours can change without notice.
-        </p>
+        <div className="-mt-3 mb-4">
+          <DataSourceStamp what="Opening hours" fetchedAt={hoursDoc.fetchedAt} sourceUrl={hoursDoc.sourceUrl} serverDate={hoursDoc.retrieval?.serverDate} retrievedFrom={hoursDoc.retrieval?.url} />
+          <p className="mt-1 pl-5 text-xs text-muted">Hours can change without notice.</p>
+        </div>
       )}
       {!hoursDoc && <Notice tone="warning" className="mb-4">Operating hours are unavailable right now.</Notice>}
       <ul className="grid gap-3 md:grid-cols-2">

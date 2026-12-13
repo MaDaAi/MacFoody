@@ -39,7 +39,17 @@ test.describe("food page", () => {
     await expect(page).toHaveURL(/\/food\//);
     await expect(page.getByRole("heading", { name: "Nutrition" })).toBeVisible();
     await expect(page.getByText(/Hospitality Services manager/).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /View official menu/ })).toHaveAttribute("href", /macnutrition\.mcmaster\.ca/);
+    await expect(page.getByRole("link", { name: /Compare with the official page/ })).toHaveAttribute("href", /macnutrition\.mcmaster\.ca/);
+    await expect(page.getByText(/retrieved from/).first()).toContainText("macnutrition.mcmaster.ca");
+  });
+});
+
+test.describe("data proof", () => {
+  test("shows when and where each dataset was retrieved", async ({ page }) => {
+    await page.goto("/data");
+    await expect(page.getByRole("heading", { name: "Data sources and proof" })).toBeVisible();
+    await expect(page.getByText(/Menu retrieved from/)).toContainText("macnutrition.mcmaster.ca");
+    await expect(page.getByRole("heading", { name: "Recent syncs" })).toBeVisible();
   });
 });
 

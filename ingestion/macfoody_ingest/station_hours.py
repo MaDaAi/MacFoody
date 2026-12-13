@@ -20,6 +20,8 @@ from typing import Optional
 
 import httpx
 
+from . import provenance
+
 from .client import USER_AGENT
 from .hours import to_24h
 
@@ -161,7 +163,7 @@ def fetch_station_hours(transport: Optional[httpx.BaseTransport] = None) -> dict
                 continue
             sections = parse_station_page(r.text)
             if sections:
-                out[slug] = {"sourceUrl": url, "sections": sections}
+                out[slug] = {"sourceUrl": url, "retrieval": provenance.evidence(r), "sections": sections}
     return out
 
 
@@ -175,6 +177,7 @@ def sync_station_hours(data_dir: Path) -> int:
         "schemaVersion": 1,
         "timezone": "America/Toronto",
         "fetchedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "runUrl": provenance.run_url(),
         "locations": locations,
     })
     return sum(len(v["sections"]) for v in locations.values())
