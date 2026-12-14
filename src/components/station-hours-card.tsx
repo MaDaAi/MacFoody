@@ -1,26 +1,17 @@
 "use client";
 
 import { Clock3, ExternalLink, Users } from "lucide-react";
-import { useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/cn";
 import { formatDays, sectionState, type StationSection } from "@/lib/station-hours";
 import { campusMinutes, campusWeekday, formatHHMM } from "@/lib/time";
+import { useNow } from "@/lib/use-now";
 import { Card } from "./ui";
 
 /** Current campus weekday/minute, refreshed every minute on the client. */
 export function useCampusClock(): { weekday: number; minutes: number } | null {
-  const tick = useSyncExternalStore(
-    (cb) => {
-      const t = setInterval(cb, 60_000);
-      return () => clearInterval(t);
-    },
-    () => Math.floor(Date.now() / 60_000),
-    () => -1,
-  );
-  if (tick < 0) return null;
-  const now = new Date(tick * 60_000);
-  return { weekday: campusWeekday(now), minutes: campusMinutes(now) };
+  const now = useNow();
+  return now ? { weekday: campusWeekday(now), minutes: campusMinutes(now) } : null;
 }
 
 export function StationHoursCard({ sections, locationCloses }: { sections: StationSection[]; locationCloses: string | null }) {

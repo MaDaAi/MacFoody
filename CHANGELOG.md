@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Open/closed status is worked out in the browser from the visitor's own clock and the official weekly hours, so it updates every minute, rolls over at midnight, and keeps working if a sync is late. Places open past midnight now show as open after 12 am.
+- Sign-in is Google only; email magic-link sign-in is removed. Apple sign-in is planned.
 - New accounts get a random public username instead of one built from the email address; existing unchanged ones are replaced.
 - Personalised recommendations send preferences in the request body instead of the URL, so they don't appear in request logs.
 - Privacy policy covers both changes and the copyright-complaint records.

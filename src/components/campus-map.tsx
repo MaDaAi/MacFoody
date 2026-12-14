@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { cn } from "@/lib/cn";
+import { openStateOn, type HoursByDate } from "@/lib/hours";
 import { BUILDINGS, LOCATIONS, distanceMetres, walkingMinutes } from "@/lib/locations";
 import { updatePrefs, useHydrated, useStore } from "@/lib/store";
+import { useNow } from "@/lib/use-now";
 import { Badge, Card } from "./ui";
 
 const ON_CAMPUS = LOCATIONS.filter((l) => !l.offCampus);
@@ -20,7 +22,13 @@ const project = (lat: number, lng: number) => ({
   y: PAD + ((maxLat - lat) / (maxLat - minLat)) * (H - PAD * 2),
 });
 
-export function CampusMap({ status, counts }: { status: Record<string, { open: boolean; label: string }>; counts: Record<string, number> }) {
+export function CampusMap({ hours, counts, at }: { hours: Record<string, HoursByDate>; counts: Record<string, number>; at: string }) {
+  const now = useNow() ?? new Date(at);
+  const status: Record<string, { open: boolean; label: string }> = {};
+  for (const [slug, days] of Object.entries(hours)) {
+    const s = openStateOn(days, now);
+    status[slug] = { open: s.state === "open", label: s.label };
+  }
   const { prefs } = useStore();
   const hydrated = useHydrated();
   const building = BUILDINGS.find((b) => b.code === (hydrated ? prefs.building : null)) ?? null;

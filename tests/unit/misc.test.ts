@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { openStateAt } from "@/lib/hours";
+import { hoursAround, openStateAt, openStateOn } from "@/lib/hours";
 import { buildMenuItems, isNutritionSuspect, mealPeriodForCourse } from "@/lib/menu-model";
 import { macroSplit, scaleNutrition, sumNutrition, validateGoals } from "@/lib/nutrition";
 import { parseQuery } from "@/lib/query-parser";
@@ -107,6 +107,29 @@ describe("hours", () => {
     expect(openStateAt({ status: "24hours", ranges: [{ open: "00:00", close: "24:00" }], text: null, note: null }, 3 * 60).label).toBe("Open 24 hours");
     expect(openStateAt({ status: "closed", ranges: [], text: "Closed", note: null }, 600).state).toBe("closed");
     expect(openStateAt(undefined, 600).state).toBe("unknown");
+  });
+  it("uses the clock it is given, not the sync date", () => {
+    const lunch = { status: "open", ranges: [{ open: "11:30", close: "14:00" }], text: null, note: null };
+    const closed = { status: "closed", ranges: [], text: "Closed", note: null };
+    const days = { "2026-12-13": closed, "2026-12-14": lunch };
+    // 12:00 and 15:00 in Toronto (EST, UTC-5) on Dec 14
+    expect(openStateOn(days, new Date("2026-12-14T17:00:00Z")).label).toBe("Open until 2pm");
+    expect(openStateOn(days, new Date("2026-12-14T20:00:00Z")).label).toBe("Closed for the day");
+    // 11:00 pm UTC on Dec 13 is still Dec 13 on campus, which is closed
+    expect(openStateOn(days, new Date("2026-12-13T23:00:00Z")).label).toBe("Closed today");
+    expect(openStateOn(days, new Date("2026-12-20T17:00:00Z")).state).toBe("unknown");
+  });
+  it("keeps a late-night range open after midnight", () => {
+    const late = { status: "open", ranges: [{ open: "20:00", close: "02:00" }], text: null, note: null };
+    const closed = { status: "closed", ranges: [], text: "Closed", note: null };
+    const days = { "2026-12-14": late, "2026-12-15": closed };
+    expect(openStateOn(days, new Date("2026-12-15T06:00:00Z")).label).toBe("Open until 2am"); // 1 am
+    expect(openStateOn(days, new Date("2026-12-15T08:00:00Z")).label).toBe("Closed today"); // 3 am
+  });
+  it("keeps only the days around today", () => {
+    const d = { status: "closed", ranges: [], text: null, note: null };
+    const all = Object.fromEntries(["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"].map((k) => [k, d]));
+    expect(Object.keys(hoursAround(all, "2026-12-14"))).toEqual(["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"]);
   });
 });
 

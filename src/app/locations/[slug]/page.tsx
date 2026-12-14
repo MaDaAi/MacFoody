@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 
 import { FavouriteLocationButton } from "@/components/favourite-location";
 import { LocationMenu } from "@/components/location-menu";
+import { LiveOpenBadge } from "@/components/open-status";
 import { StationHoursCard } from "@/components/station-hours-card";
 import { ReportButton } from "@/components/report-button";
 import { Badge, Card, EmptyState, Notice, PageHeader } from "@/components/ui";
 import { getHours, getMenuDay, getStationSections } from "@/lib/data";
-import { formatRanges, openStateNow } from "@/lib/hours";
+import { formatRanges, hoursAround } from "@/lib/hours";
 import { LOCATIONS, directionsUrl, getLocation } from "@/lib/locations";
 import { getRatingStats } from "@/lib/supabase/public";
 import { campusToday, formatDateLabel } from "@/lib/time";
@@ -39,7 +40,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   const [day, hoursDoc, ratings, sections] = await Promise.all([getMenuDay(today), getHours(), getRatingStats(), getStationSections(slug)]);
   const days = hoursDoc?.locations[slug]?.days ?? {};
   const todayHours = days[today];
-  const state = openStateNow(todayHours);
+  const renderedAt = new Date().toISOString();
   const items = day.items.filter((i) => i.locationSlug === slug);
   const week = Object.keys(days).filter((d) => d >= today).sort().slice(0, 7);
   const reviewed = items.filter((i) => ratings.get(i.id)?.reviewCount);
@@ -54,7 +55,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         subtitle={
           <span className="flex flex-wrap items-center gap-2">
             {loc.building}
-            <Badge tone={state.state === "open" ? "success" : "neutral"}>{state.label}</Badge>
+            <LiveOpenBadge days={hoursAround(days, today)} at={renderedAt} />
             {locRating != null && <Badge tone="accent">{locRating.toFixed(1)}★ community rating</Badge>}
           </span>
         }

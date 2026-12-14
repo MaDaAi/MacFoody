@@ -17,7 +17,7 @@ Status legend: ✅ implemented and tested · 🟡 implemented, needs a live Supa
 
 ## Phase 3: Community 🟡
 
-- 🟡 Magic-link auth, profiles, reviews, photos, helpful votes, reports, follows, badges
+- 🟡 Google sign-in (Apple planned), profiles, reviews, photos, helpful votes, reports, follows, badges
 - 🟡 Moderation queue, appeals, audit log
 - ⬜ Automated spam heuristics beyond rate limits
 - ⬜ Server-side image moderation

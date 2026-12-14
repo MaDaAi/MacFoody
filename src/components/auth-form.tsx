@@ -1,6 +1,5 @@
 "use client";
 
-import { MailCheck } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
@@ -12,9 +11,6 @@ function Inner() {
   const { sb, configured, user } = useAuth();
   const params = useSearchParams();
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [agree, setAgree] = useState(false);
   const [googleError, setGoogleError] = useState<string | null>(null);
 
   if (!configured) {
@@ -30,17 +26,9 @@ function Inner() {
       </Card>
     );
   }
-  if (state === "sent") {
-    return (
-      <EmptyState icon={<MailCheck className="h-8 w-8" />} title="Check your inbox">
-        We sent a sign-in link to <strong>{email}</strong>. It expires soon and works once.
-      </EmptyState>
-    );
-  }
-  const isMac = /@mcmaster\.ca$/i.test(email.trim());
   return (
     <Card className="p-5">
-      {params.get("error") && <Notice tone="warning" className="mb-4">That sign-in link didn&apos;t work or has expired. Try again.</Notice>}
+      {params.get("error") && <Notice tone="warning" className="mb-4">Sign-in didn&apos;t finish. Try again.</Notice>}
       <button
         type="button"
         onClick={async () => {
@@ -49,7 +37,7 @@ function Inner() {
             provider: "google",
             options: { redirectTo: `${location.origin}/auth/callback?next=/community&terms=${TERMS_VERSION}`, queryParams: { prompt: "select_account" } },
           });
-          if (error) setGoogleError("Google sign-in isn't available right now. Use the email link below.");
+          if (error) setGoogleError("Google sign-in isn't available right now. Try again in a minute.");
         }}
         className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-surface font-semibold shadow-card hover:bg-surface-2"
       >
@@ -65,39 +53,7 @@ function Inner() {
         By continuing you confirm you&apos;re 13 or older and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>. Use your McMaster Google account for a verified student badge.
       </p>
       {googleError && <p className="mt-2 text-center text-sm text-danger">{googleError}</p>}
-      <div className="my-5 flex items-center gap-3 text-xs text-muted">
-        <span className="h-px flex-1 bg-border" /> or use an email link <span className="h-px flex-1 bg-border" />
-      </div>
-      <form
-        className="space-y-4"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setState("sending");
-          const { error } = await sb!.auth.signInWithOtp({
-            email: email.trim(),
-            options: { emailRedirectTo: `${location.origin}/auth/callback?next=/community&terms=${TERMS_VERSION}`, shouldCreateUser: true },
-          });
-          setState(error ? "error" : "sent");
-        }}
-      >
-        <label className="block text-sm">
-          <span className="font-semibold">Email</span>
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@mcmaster.ca" className="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3" />
-        </label>
-        <p className="text-xs text-muted">
-          {isMac ? "McMaster emails get a verified student badge once confirmed." : "Use your McMaster email for a verified student badge. Other emails can still browse and post."} We email you a one-time link, so there&apos;s no password, and we will never ask for your MacID password.
-        </p>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--primary)]" />
-          <span>
-            I&apos;m 13 or older and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>.
-          </span>
-        </label>
-        {state === "error" && <p className="text-sm text-danger">Couldn&apos;t send the link. Check the address and try again in a minute.</p>}
-        <Button type="submit" className="w-full" disabled={state === "sending" || !agree}>
-          {state === "sending" ? "Sending…" : "Email me a sign-in link"}
-        </Button>
-      </form>
+      <p className="mt-4 text-center text-xs text-muted">We never see or store your Google password. More sign-in options may come later.</p>
     </Card>
   );
 }

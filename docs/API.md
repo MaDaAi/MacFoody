@@ -32,7 +32,7 @@ Signed-in only, same-origin only, body `{"confirm":"DELETE"}`. Deletes uploaded 
 
 ## `GET /auth/callback?code=…&next=/path`
 
-Completes magic-link sign-in. `next` must be a same-site relative path.
+Completes Google sign-in (OAuth code exchange). `next` must be a same-site relative path.
 
 ## `GET /pwa-icon/{180|192|512}[?maskable=1]`
 

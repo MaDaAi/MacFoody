@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import { CampusMap } from "@/components/campus-map";
 import { PageHeader } from "@/components/ui";
-import { getDayHours, getMenuDay } from "@/lib/data";
-import { openStateNow } from "@/lib/hours";
+import { getHours, getMenuDay } from "@/lib/data";
+import { hoursAround, type HoursByDate } from "@/lib/hours";
 import { LOCATIONS } from "@/lib/locations";
 import { campusToday } from "@/lib/time";
 
@@ -12,18 +12,15 @@ export const revalidate = 300;
 
 export default async function MapPage() {
   const today = campusToday();
-  const day = await getMenuDay(today);
+  const [day, hoursDoc] = await Promise.all([getMenuDay(today), getHours()]);
   const counts: Record<string, number> = {};
   day.items.forEach((i) => (counts[i.locationSlug] = (counts[i.locationSlug] ?? 0) + 1));
-  const status: Record<string, { open: boolean; label: string }> = {};
-  for (const l of LOCATIONS) {
-    const s = openStateNow(await getDayHours(l.slug, today));
-    status[l.slug] = { open: s.state === "open", label: s.label };
-  }
+  const hours: Record<string, HoursByDate> = {};
+  for (const l of LOCATIONS) hours[l.slug] = hoursAround(hoursDoc?.locations[l.slug]?.days, today);
   return (
     <div>
       <PageHeader title="Campus map" subtitle="Pick the building you're in to see the closest food. No location permission needed." />
-      <CampusMap status={status} counts={counts} />
+      <CampusMap hours={hours} counts={counts} at={new Date().toISOString()} />
     </div>
   );
 }

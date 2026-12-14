@@ -4,9 +4,10 @@ import Link from "next/link";
 import { DataSourceStamp } from "@/components/data-source-stamp";
 import { FoodCard, FoodRail } from "@/components/food-card";
 import { PersonalRail } from "@/components/personal-rail";
-import { Badge, Card, EmptyState, Notice, SectionHeader } from "@/components/ui";
-import { getDayHours, getMenuDay } from "@/lib/data";
-import { formatRanges, openStateNow } from "@/lib/hours";
+import { Card, Notice, SectionHeader } from "@/components/ui";
+import { OpenNowRail } from "@/components/open-status";
+import { getHours, getMenuDay } from "@/lib/data";
+import { hoursAround } from "@/lib/hours";
 import { LOCATIONS } from "@/lib/locations";
 import { recommend } from "@/lib/recommend";
 import { getRatingStats } from "@/lib/supabase/public";
@@ -29,16 +30,8 @@ const NO_PREFS = { diets: [], excludeAllergens: [], strict: false, favouriteIds:
 
 export default async function ExplorePage() {
   const today = campusToday();
-  const [day, ratings] = await Promise.all([getMenuDay(today), getRatingStats()]);
+  const [day, ratings, hoursDoc] = await Promise.all([getMenuDay(today), getRatingStats(), getHours()]);
   const items = day.items;
-
-  const withHours = await Promise.all(
-    LOCATIONS.filter((l) => !l.offCampus).map(async (l) => ({ loc: l, hours: await getDayHours(l.slug, today) })),
-  );
-  const open = withHours
-    .map((x) => ({ ...x, state: openStateNow(x.hours) }))
-    .filter((x) => x.state.state === "open")
-    .sort((a, b) => Number(b.loc.hasOfficialMenu) - Number(a.loc.hasOfficialMenu));
 
   const value = recommend(items, NO_PREFS, "best_value", { ratings, limit: 10 });
   const affordable = recommend(items, NO_PREFS, "affordable", { ratings, limit: 10 });
@@ -47,6 +40,15 @@ export default async function ExplorePage() {
   const fresh = items.filter((i) => i.firstSeen === day.date && i.priceCents != null).slice(0, 10);
   const locationCounts = new Map<string, number>();
   items.forEach((i) => locationCounts.set(i.locationSlug, (locationCounts.get(i.locationSlug) ?? 0) + 1));
+  const spots = LOCATIONS.filter((l) => !l.offCampus).map((l) => ({
+    slug: l.slug,
+    name: l.name,
+    building: l.building,
+    hasOfficialMenu: l.hasOfficialMenu,
+    dishes: locationCounts.get(l.slug) ?? 0,
+    days: hoursAround(hoursDoc?.locations[l.slug]?.days, today),
+  }));
+  const renderedAt = new Date().toISOString();
 
   return (
     <div className="space-y-10">
@@ -91,24 +93,7 @@ export default async function ExplorePage() {
 
       <section>
         <SectionHeader title="Open right now" subtitle="Official hours from Hospitality Services" href="/locations" linkLabel="All locations" />
-        {open.length === 0 ? (
-          <EmptyState title="Nothing is open at the moment">Check the directory for today&apos;s hours.</EmptyState>
-        ) : (
-          <div className="scrollbar-none -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
-            {open.map(({ loc, hours, state }) => (
-              <Link key={loc.slug} href={`/locations/${loc.slug}`} className="w-56 shrink-0 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
-                  <span className="text-xs font-semibold text-success">{state.label}</span>
-                </div>
-                <p className="mt-2 font-semibold">{loc.name}</p>
-                <p className="truncate text-xs text-muted">{loc.building}</p>
-                <p className="mt-2 text-xs text-muted">{formatRanges(hours)}</p>
-                {locationCounts.get(loc.slug) ? <Badge className="mt-2">{locationCounts.get(loc.slug)} dishes today</Badge> : null}
-              </Link>
-            ))}
-          </div>
-        )}
+        <OpenNowRail spots={spots} at={renderedAt} />
       </section>
 
       {topRated.length > 0 && (
