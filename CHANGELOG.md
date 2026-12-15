@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A clear "Back" button at the top left of every page below the main tabs (dish, location, search, settings and so on). It returns to the previous MacFoody page, or to the parent page when the page was opened from a link.
+- Hourly catch-up menu syncs that run only when today's menu is still missing (for example after McMaster's site was down for the scheduled sync), and otherwise stop before contacting McMaster.
+
 - Proof of retrieval: every sync records McMaster's own server timestamp, the HTTP status, the date printed on the official page, SHA-256 fingerprints of what was downloaded, and the sync job that ran. Pages show the exact date and time each dataset was retrieved with a link to compare against the official page, flag data older than 30 hours, and a new "Data sources & proof" page (`/data`) lists the evidence and recent syncs.
 
 - Terms of Use, with a copyright-complaint process and a "copyright" report type for reviews.

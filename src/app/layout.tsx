@@ -6,7 +6,7 @@ import { BottomNav, Sidebar } from "@/components/nav";
 import { ServiceWorker } from "@/components/service-worker";
 import { THEME_BOOT_SCRIPT, ThemeSync, ThemeToggle } from "@/components/theme";
 import { HeaderAccount } from "@/components/account";
-import { Logo } from "@/components/logo";
+import { HeaderLead } from "@/components/back-button";
 import { SearchBar } from "@/components/search-bar";
 import "./globals.css";
 
@@ -49,9 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur">
               <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-                <Link href="/" className="lg:hidden" aria-label="MacFoody home">
-                  <Logo compact />
-                </Link>
+                <HeaderLead />
                 <SearchBar />
                 <ThemeToggle />
                 <HeaderAccount />
