@@ -274,7 +274,7 @@ export function FilterPanel({
           </label>
         </fieldset>
 
-        <div className="sticky bottom-20 flex gap-2 bg-surface pt-2 lg:static">
+        <div className="sticky bottom-[var(--tabbar-space)] flex gap-2 bg-surface pt-2 lg:static">
           <Button type="submit" className="flex-1">
             Show results
           </Button>

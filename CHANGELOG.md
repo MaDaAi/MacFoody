@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Phone tab bar redesigned as a floating frosted-glass pill. The highlight slides to the current tab, and you can tap a tab or slide your finger along the bar to switch.
 - A clear "Back" button at the top left of every page below the main tabs (dish, location, search, settings and so on). It returns to the previous MacFoody page, or to the parent page when the page was opened from a link.
 - Hourly catch-up menu syncs that run only when today's menu is still missing (for example after McMaster's site was down for the scheduled sync), and otherwise stop before contacting McMaster.
 
@@ -17,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The app now draws edge to edge on notched iPhones (`viewport-fit=cover`), fixing the blank strip under the tab bar in the home-screen app; content keeps clear of the notch and home indicator.
 - Open/closed status is worked out in the browser from the visitor's own clock and the official weekly hours, so it updates every minute, rolls over at midnight, and keeps working if a sync is late. Places open past midnight now show as open after 12 am.
 - Sign-in is Google only; email magic-link sign-in is removed. Apple sign-in is planned.
 - New accounts get a random public username instead of one built from the email address; existing unchanged ones are replaced.

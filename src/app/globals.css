@@ -87,6 +87,16 @@
   --shadow-card: var(--shadow);
 }
 
+/*
+ * Phone tab bar geometry. The bar floats just above the home indicator
+ * (safe-area inset needs viewport-fit=cover, set in app/layout.tsx).
+ * --tabbar-space is how much room page content leaves for it.
+ */
+:root {
+  --tabbar-offset: max(0.75rem, calc(env(safe-area-inset-bottom) - 0.5rem));
+  --tabbar-space: calc(var(--tabbar-offset) + 4.75rem);
+}
+
 html {
   background: var(--bg);
   color: var(--text);
@@ -95,6 +105,8 @@ html {
 
 body {
   font-family: var(--font-sans);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 :focus-visible {

@@ -30,6 +30,8 @@ export const viewport: Viewport = {
   ],
   width: "device-width",
   initialScale: 1,
+  // Draw edge to edge on notched phones; the tab bar and padding use the safe-area insets.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,10 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <HeaderAccount />
               </div>
             </header>
-            <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 lg:pb-12">
+            <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-5 lg:pb-12">
               {children}
             </main>
-            <footer className="mx-auto mb-24 w-full max-w-6xl px-4 text-xs text-muted lg:mb-6">
+            <footer className="mx-auto mb-[var(--tabbar-space)] w-full max-w-6xl px-4 text-xs text-muted lg:mb-6">
               <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-4">
                 <span>MacFoody is an independent student project, not affiliated with McMaster University.</span>
                 <Link href="/about" className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">About</Link>

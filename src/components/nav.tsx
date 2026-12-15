@@ -2,7 +2,8 @@
 
 import { Compass, MapPin, MessagesSquare, Wallet, UserRound, GitCompareArrows, Heart, Settings, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 
 import { cn } from "@/lib/cn";
 import { useStore } from "@/lib/store";
@@ -86,29 +87,97 @@ export function Sidebar() {
   );
 }
 
+/**
+ * Phone tab bar: a floating frosted pill. Tap a tab, or press and slide along the
+ * bar; the highlight follows your finger and you land on the tab you let go on.
+ */
 export function BottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const listRef = useRef<HTMLUListElement>(null);
+  const drag = useRef<{ startX: number; moved: boolean; id: number } | null>(null);
+  const suppressClick = useRef(false);
+  // Highlight shown while a finger is on the bar, or right after a tap until the new page arrives.
+  const [pending, setPending] = useState<{ index: number; from: string } | null>(null);
+
+  const activeIndex = PRIMARY.findIndex(({ match }) => match(pathname));
+  const shown = pending && pending.from === pathname ? pending.index : activeIndex;
+
+  const indexAt = (clientX: number) => {
+    const rect = listRef.current?.getBoundingClientRect();
+    if (!rect) return -1;
+    const i = Math.floor(((clientX - rect.left) / rect.width) * PRIMARY.length);
+    return Math.min(PRIMARY.length - 1, Math.max(0, i));
+  };
+
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-3 z-40 mx-auto max-w-md lg:hidden"
+      style={{ bottom: "var(--tabbar-offset)" }}
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
-        {PRIMARY.map(({ href, label, icon: Icon, match }) => {
-          const active = match(pathname);
+      <ul
+        ref={listRef}
+        className="relative grid touch-none select-none grid-cols-5 rounded-full border border-white/40 bg-surface/80 p-1.5 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-surface/75"
+        onPointerDown={(e) => {
+          drag.current = { startX: e.clientX, moved: false, id: e.pointerId };
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d || d.id !== e.pointerId) return;
+          if (!d.moved && Math.abs(e.clientX - d.startX) < 8) return;
+          if (!d.moved) {
+            d.moved = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }
+          setPending({ index: indexAt(e.clientX), from: pathname });
+        }}
+        onPointerUp={(e) => {
+          const d = drag.current;
+          drag.current = null;
+          if (!d?.moved) return;
+          suppressClick.current = true;
+          const i = indexAt(e.clientX);
+          if (i !== activeIndex) router.push(PRIMARY[i].href);
+          else setPending(null);
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+          setPending(null);
+        }}
+        onClickCapture={(e) => {
+          if (suppressClick.current) {
+            suppressClick.current = false;
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+      >
+        {shown >= 0 && (
+          <li
+            aria-hidden
+            className="pointer-events-none absolute inset-y-1.5 left-1.5 rounded-full bg-primary-soft transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+            style={{ width: `calc((100% - 0.75rem) / ${PRIMARY.length})`, transform: `translateX(${shown * 100}%)` }}
+          />
+        )}
+        {PRIMARY.map(({ href, label, icon: Icon }, i) => {
+          const active = i === activeIndex;
+          const lit = i === shown;
           return (
-            <li key={href}>
+            <li key={href} className="relative">
               <Link
                 href={href}
+                draggable={false}
                 aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  if (i !== activeIndex) setPending({ index: i, from: pathname });
+                }}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold",
-                  active ? "text-primary" : "text-muted",
+                  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold transition-colors",
+                  lit ? "text-primary" : "text-muted",
                 )}
               >
-                <span className={cn("rounded-full px-4 py-1 transition-colors", active && "bg-primary-soft")}>
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
+                <Icon className={cn("h-5 w-5 transition-transform duration-200", lit && "scale-110")} aria-hidden strokeWidth={lit ? 2.4 : 2} />
                 {label}
               </Link>
             </li>

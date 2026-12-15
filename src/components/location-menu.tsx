@@ -243,7 +243,7 @@ export function LocationMenu({
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-24 right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-primary text-on-primary shadow-lg lg:bottom-8"
+          className="fixed bottom-[calc(var(--tabbar-space)+0.5rem)] right-4 z-30 grid h-12 w-12 place-items-center rounded-full bg-primary text-on-primary shadow-lg lg:bottom-8"
           aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" aria-hidden />
