@@ -2,7 +2,7 @@ import { AlertTriangle, BadgeCheck, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/cn";
-import { formatCampusDateTime, isOlderThan } from "@/lib/time";
+import { formatCampusDateTime, formatCampusShort, isOlderThan } from "@/lib/time";
 
 /** Hours after which a dataset is flagged as possibly out of date (sync runs ~3x a day). */
 export const STALE_AFTER_HOURS = 30;
@@ -26,6 +26,8 @@ export function DataSourceStamp({
   serverDate,
   retrievedFrom,
   className,
+  compact = false,
+  officialLink = false,
 }: {
   /** e.g. "Menu, prices and nutrition" */
   what: string;
@@ -36,6 +38,10 @@ export function DataSourceStamp({
   /** The address actually downloaded, when it differs from the page people should compare with. */
   retrievedFrom?: string | null;
   className?: string;
+  /** One quiet line (source, last update, link to the full proof) for everyday pages. */
+  compact?: boolean;
+  /** In compact mode, also link the official page (dish pages, so allergy details can be checked). */
+  officialLink?: boolean;
 }) {
   if (!fetchedAt || !sourceUrl) {
     return (
@@ -46,6 +52,32 @@ export function DataSourceStamp({
     );
   }
   const stale = isOlderThan(fetchedAt, STALE_AFTER_HOURS);
+  if (compact) {
+    return (
+      <p className={cn("flex flex-wrap items-center gap-x-1.5 text-xs text-muted", className)}>
+        {stale ? <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-warning" aria-hidden /> : <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-success" aria-hidden />}
+        <span>
+          {what} from McMaster · updated{" "}
+          <time dateTime={fetchedAt} title={formatCampusDateTime(fetchedAt)}>
+            {formatCampusShort(fetchedAt)}
+          </time>
+          {stale && <span className="text-warning"> (may be out of date)</span>}
+        </span>
+        {officialLink && (
+          <>
+            <span aria-hidden>·</span>
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center gap-1 font-semibold text-primary hover:underline">
+              Official page <ExternalLink className="h-3 w-3" aria-hidden />
+            </a>
+          </>
+        )}
+        <span aria-hidden>·</span>
+        <Link href="/data" className="inline-flex min-h-6 items-center font-semibold text-primary hover:underline">
+          Sources
+        </Link>
+      </p>
+    );
+  }
   return (
     <div className={cn("text-xs text-muted", className)}>
       <p className="flex items-start gap-1.5">

@@ -17,6 +17,13 @@ describe("natural language search", () => {
     expect(r.spec.q).toBeUndefined();
   });
 
+  it("non-halal is an exclusion, not a halal filter", () => {
+    const r = parseQuery("non-halal chicken");
+    expect(r.spec.excludeDiets).toEqual(["halal"]);
+    expect(r.spec.diets).toBeUndefined();
+    expect(parseQuery("not halal").spec.excludeDiets).toEqual(["halal"]);
+  });
+
   it("what can I eat at Centro today", () => {
     const r = parseQuery("What can I eat at Centro today?");
     expect(r.spec.locations).toEqual(["centro"]);

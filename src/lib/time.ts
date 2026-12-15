@@ -88,6 +88,13 @@ export function campusWeekday(now: Date = new Date()): number {
 }
 
 /** Absolute campus time for a timestamp, e.g. "Sat, Dec 13, 2026, 1:21 a.m. EST". */
+/** Short campus time for compact labels, e.g. "Mon 5:19 p.m.". */
+export function formatCampusShort(iso: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: CAMPUS_TZ, weekday: "short", hour: "numeric", minute: "2-digit" })
+    .format(new Date(iso))
+    .replace(",", "");
+}
+
 export function formatCampusDateTime(iso: string): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: CAMPUS_TZ,

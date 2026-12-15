@@ -25,6 +25,8 @@ export interface Prefs {
   nutritionEnabled: boolean;
   under18: boolean;
   diets: DietaryTag[];
+  /** Diet labels the user does not eat (e.g. halal): dishes officially carrying them are hidden. */
+  excludeDiets: DietaryTag[];
   excludeAllergens: Allergen[];
   strict: boolean;
   favouriteLocations: string[];
@@ -134,6 +136,7 @@ export const DEFAULT_PREFS: Prefs = {
   nutritionEnabled: true,
   under18: false,
   diets: [],
+  excludeDiets: [],
   excludeAllergens: [],
   strict: false,
   favouriteLocations: [],

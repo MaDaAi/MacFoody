@@ -7,9 +7,10 @@ on:
     - cron: "7 5 * * *"   # 12:07 am EST / 1:07 am EDT: new day's menu
     - cron: "7 11 * * *"  # 6:07 am EST / 7:07 am EDT: before breakfast, catches overnight edits
     - cron: "7 16 * * *"  # 11:07 am EST / 12:07 pm EDT: lunch-time changes and hours
-    # Catch-up: hourly, but only syncs when today's menu file is still missing
-    # (e.g. McMaster's site was down for the run above). Otherwise it exits early.
-    - cron: "37 6-21 * * *"
+    # Catch-up: only syncs when today's menu file is still missing (e.g. McMaster's
+    # site was down for the run above); otherwise it exits in seconds. Kept to 4 a day
+    # because a private repo's Actions minutes are limited (each job bills >= 1 min).
+    - cron: "37 6,8,13,18 * * *"  # 1:37 am, 3:37 am, 8:37 am, 1:37 pm EST
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
         id: gate
         run: |
           today=$(TZ=America/Toronto date +%F)
-          if [ "${{ github.event.schedule }}" = "37 6-21 * * *" ] && [ -f "data/menus/$today.json" ]; then
+          if [ "${{ github.event.schedule }}" = "37 6,8,13,18 * * *" ] && [ -f "data/menus/$today.json" ]; then
             echo "Menu for $today already synced; nothing to catch up."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi

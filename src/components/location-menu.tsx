@@ -87,11 +87,12 @@ export function LocationMenu({
     return [...counts.entries()];
   }, [items]);
   const hasPeriods = useMemo(() => PERIODS.some(([p]) => items.some((i) => i.mealPeriods.includes(p))), [items]);
-  const profileSet = hydrated && (prefs.diets.length > 0 || prefs.excludeAllergens.length > 0);
+  const profileSet = hydrated && (prefs.diets.length > 0 || prefs.excludeDiets.length > 0 || prefs.excludeAllergens.length > 0);
 
   const spec: FilterSpec = {
     q: q.trim() || undefined,
     diets: [...new Set([...diets, ...(useProfile ? prefs.diets : [])])],
+    excludeDiets: useProfile ? prefs.excludeDiets : [],
     excludeAllergens: useProfile ? prefs.excludeAllergens : [],
     strict: useProfile && prefs.strict,
     periods,

@@ -189,7 +189,7 @@ export default async function FoodPage({ params }: PageProps<"/food/[id]">) {
           <Card className="p-5 text-sm">
             <h2 className="font-display text-lg font-bold">Source</h2>
             <p className="mt-2 text-muted">Official data from McMaster&apos;s MacNutrition menu report. MacFoody doesn&apos;t edit prices, nutrition or allergens.</p>
-            <DataSourceStamp className="mt-3" what="This dish" fetchedAt={item.fetchedAt} sourceUrl={item.sourceUrl} />
+            <DataSourceStamp compact officialLink className="mt-3" what="Details" fetchedAt={item.fetchedAt} sourceUrl={item.sourceUrl} />
           </Card>
         </aside>
       </div>

@@ -16,6 +16,7 @@ export function DietaryProfile() {
   const chip = (on: boolean) => cn("rounded-full border px-4 py-2 text-sm", on ? "border-primary bg-primary-soft font-semibold text-primary" : "border-border bg-surface");
   const query = new URLSearchParams();
   if (prefs.diets.length) query.set("diet", prefs.diets.join(","));
+  if (prefs.excludeDiets.length) query.set("notdiet", prefs.excludeDiets.join(","));
   if (prefs.excludeAllergens.length) query.set("no", prefs.excludeAllergens.join(","));
   if (prefs.strict) query.set("strict", "1");
   return (
@@ -25,10 +26,39 @@ export function DietaryProfile() {
         <p className="text-sm text-muted">Only dishes McMaster officially classifies will match. We never guess from a dish&apos;s name.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {DIETARY_TAGS.filter((t) => t !== "kosher").map((t) => (
-            <button key={t} type="button" aria-pressed={prefs.diets.includes(t)} onClick={() => updatePrefs({ diets: prefs.diets.includes(t) ? prefs.diets.filter((x) => x !== t) : [...prefs.diets, t] })} className={chip(prefs.diets.includes(t))}>
+            <button key={t} type="button" aria-pressed={prefs.diets.includes(t)} onClick={() => updatePrefs({ diets: prefs.diets.includes(t) ? prefs.diets.filter((x) => x !== t) : [...prefs.diets, t], excludeDiets: prefs.excludeDiets.filter((x) => x !== t) })} className={chip(prefs.diets.includes(t))}>
               {DIET_LABELS[t]}
             </button>
           ))}
+        </div>
+      </Card>
+      <Card className="p-5">
+        <h2 className="font-display text-lg font-bold">I don&apos;t eat</h2>
+        <p className="text-sm text-muted">
+          Hide dishes McMaster labels as any of these, for example if you don&apos;t eat halal meat. Dishes without official labels can&apos;t be checked, so they show with a note (or are hidden in strict mode).
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {DIETARY_TAGS.filter((t) => t !== "kosher").map((t) => {
+            const on = prefs.excludeDiets.includes(t);
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={on}
+                aria-label={`Don't eat ${DIET_LABELS[t]}`}
+                onClick={() =>
+                  updatePrefs({
+                    excludeDiets: on ? prefs.excludeDiets.filter((x) => x !== t) : [...prefs.excludeDiets, t],
+                    // Can't both want and exclude the same label.
+                    diets: on ? prefs.diets : prefs.diets.filter((x) => x !== t),
+                  })
+                }
+                className={chip(on)}
+              >
+                {DIET_LABELS[t]}
+              </button>
+            );
+          })}
         </div>
       </Card>
       <Card className="p-5">

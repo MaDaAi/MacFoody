@@ -116,6 +116,18 @@ export function parseQuery(input: string): ParsedQuery {
     explanations.push(`excludes items officially listing ${[...excluded].join(", ").replace(/_/g, " ")}`);
   }
 
+  // Excluded diets ("non-halal", "not halal", "no halal"), before plain diet words
+  const notDiets: DietaryTag[] = [];
+  for (const [re, tag, label] of DIET_WORDS) {
+    const neg = new RegExp(String.raw`\b(?:non|not|no)[- ]?(?:${re.source})`);
+    if (neg.test(text)) {
+      notDiets.push(tag);
+      explanations.push(`not ${label.replace(/^officially /, "")}`);
+      consume(neg);
+    }
+  }
+  if (notDiets.length) spec.excludeDiets = notDiets;
+
   // Diets (after allergen phrases so "gluten-free" isn't read as an allergen)
   const diets: DietaryTag[] = [];
   for (const [re, tag, label] of DIET_WORDS) {

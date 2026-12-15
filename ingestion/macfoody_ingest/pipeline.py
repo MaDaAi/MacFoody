@@ -275,10 +275,27 @@ def sync(
         if owns_client:
             client.close()
         runs = load_json(runs_path, {"runs": []})
-        runs["runs"] = ([run] + runs["runs"])[:60]
+        runs["runs"] = recent_runs([run] + runs["runs"], keep_hours=RUN_LOG_HOURS)
         atomic_write_json(runs_path, runs)
         prune_old_menus(data_dir / "menus", keep_days=14)
     return run
+
+
+RUN_LOG_HOURS = 48
+
+
+def recent_runs(runs: list[dict[str, Any]], keep_hours: int, now: datetime | None = None) -> list[dict[str, Any]]:
+    """Runs started in the last ``keep_hours`` (newest first); always keeps the newest run."""
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(hours=keep_hours)
+    kept = []
+    for i, r in enumerate(runs):
+        try:
+            started = datetime.fromisoformat(str(r.get("startedAt", "")).replace("Z", "+00:00"))
+        except ValueError:
+            started = None
+        if i == 0 or (started is not None and started >= cutoff):
+            kept.append(r)
+    return kept[:60]
 
 
 def prune_old_menus(menus_dir: Path, keep_days: int) -> None:

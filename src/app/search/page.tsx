@@ -30,6 +30,7 @@ function mergeSpec(explicit: FilterSpec, parsed: FilterSpec): FilterSpec {
     ...Object.fromEntries(Object.entries(explicit).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0))),
     q: parsed.q,
     diets: pick(explicit.diets, parsed.diets),
+    excludeDiets: pick(explicit.excludeDiets, parsed.excludeDiets),
     excludeAllergens: pick(explicit.excludeAllergens, parsed.excludeAllergens),
     locations: pick(explicit.locations, parsed.locations),
     periods: pick(explicit.periods, parsed.periods),

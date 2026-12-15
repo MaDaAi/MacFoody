@@ -30,7 +30,7 @@ export default async function LocationsPage() {
       </PageHeader>
       {hoursDoc && (
         <div className="-mt-3 mb-4">
-          <DataSourceStamp what="Opening hours" fetchedAt={hoursDoc.fetchedAt} sourceUrl={hoursDoc.sourceUrl} serverDate={hoursDoc.retrieval?.serverDate} retrievedFrom={hoursDoc.retrieval?.url} />
+          <DataSourceStamp compact what="Hours" fetchedAt={hoursDoc.fetchedAt} sourceUrl={hoursDoc.sourceUrl} serverDate={hoursDoc.retrieval?.serverDate} retrievedFrom={hoursDoc.retrieval?.url} />
           <p className="mt-1 pl-5 text-xs text-muted">Hours can change without notice.</p>
         </div>
       )}

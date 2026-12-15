@@ -42,6 +42,8 @@ export interface FilterSpec {
   stations?: string[];
   periods?: MealPeriod[];
   diets?: DietaryTag[];
+  /** Hide dishes officially carrying any of these labels (e.g. someone who does not eat halal). */
+  excludeDiets?: DietaryTag[];
   excludeAllergens?: Allergen[];
   strict?: boolean;
   ranges?: Partial<Record<RangeKey, { min?: number; max?: number }>>;
@@ -110,6 +112,15 @@ export function applyFilters(
 
     if (spec.diets?.length) {
       if (!spec.diets.every((d) => item.dietaryTags.includes(d))) continue;
+    }
+
+    if (spec.excludeDiets?.length) {
+      if (item.dietaryTags.some((d) => spec.excludeDiets!.includes(d))) continue;
+      // Without an official label we can't tell, so say so (or hide it in strict mode).
+      if (item.labelStatus !== "official") {
+        if (spec.strict) continue;
+        warnings.push("Dietary labels aren't available for this item, so it may still be one you excluded.");
+      }
     }
 
     if (spec.excludeAllergens?.length) {
@@ -225,6 +236,7 @@ export function specFromParams(p: Params): FilterSpec {
     stations: list(p.station),
     periods: list(p.period) as MealPeriod[],
     diets: list(p.diet) as DietaryTag[],
+    excludeDiets: list(p.notdiet) as DietaryTag[],
     excludeAllergens: list(p.no) as Allergen[],
     strict: p.strict === "1",
     ranges,
@@ -244,6 +256,7 @@ export function paramsFromSpec(spec: FilterSpec): URLSearchParams {
   if (spec.stations?.length) u.set("station", spec.stations.join(","));
   if (spec.periods?.length) u.set("period", spec.periods.join(","));
   if (spec.diets?.length) u.set("diet", spec.diets.join(","));
+  if (spec.excludeDiets?.length) u.set("notdiet", spec.excludeDiets.join(","));
   if (spec.excludeAllergens?.length) u.set("no", spec.excludeAllergens.join(","));
   if (spec.strict) u.set("strict", "1");
   for (const [k, r] of Object.entries(spec.ranges ?? {})) {

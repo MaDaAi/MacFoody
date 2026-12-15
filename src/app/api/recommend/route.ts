@@ -39,6 +39,7 @@ export async function POST(req: NextRequest) {
     day.items,
     {
       diets: list(p.diet).filter((d): d is DietaryTag => (DIETARY_TAGS as readonly string[]).includes(d)),
+      excludeDiets: list(p.notdiet).filter((d): d is DietaryTag => (DIETARY_TAGS as readonly string[]).includes(d)),
       excludeAllergens: list(p.no).filter((a): a is Allergen => (ALLERGENS as readonly string[]).includes(a)),
       strict: p.strict === true,
       favouriteIds: list(p.fav, 200),

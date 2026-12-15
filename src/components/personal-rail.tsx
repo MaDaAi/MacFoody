@@ -34,13 +34,14 @@ export function PersonalRail() {
   const favs = Object.keys(store.favourites);
   const body = {
     diet: prefs.diets,
+    notdiet: prefs.excludeDiets,
     no: prefs.excludeAllergens,
     strict: prefs.strict,
     protein: prefs.proteinFocus,
     fav: favs.slice(0, 200),
     favloc: prefs.favouriteLocations,
   };
-  const personalised = body.diet.length + body.no.length + body.fav.length + body.favloc.length > 0 || body.strict || body.protein;
+  const personalised = body.diet.length + body.notdiet.length + body.no.length + body.fav.length + body.favloc.length > 0 || body.strict || body.protein;
   const key = JSON.stringify(body);
 
   useEffect(() => {

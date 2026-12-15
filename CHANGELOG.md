@@ -6,9 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- "I don't eat" in the dietary profile and search filters: hide dishes officially labelled halal, vegetarian, vegan or gluten-free. Dishes without official labels are shown with a note, or hidden in strict mode. Search understands "non-halal" and "not halal".
 - Phone tab bar redesigned as a floating frosted-glass pill. The highlight slides to the current tab, and you can tap a tab or slide your finger along the bar to switch.
 - A clear "Back" button at the top left of every page below the main tabs (dish, location, search, settings and so on). It returns to the previous MacFoody page, or to the parent page when the page was opened from a link.
-- Hourly catch-up menu syncs that run only when today's menu is still missing (for example after McMaster's site was down for the scheduled sync), and otherwise stop before contacting McMaster.
+- Catch-up menu syncs (4 a day) that run only when today's menu is still missing (for example after McMaster's site was down for the scheduled sync), and otherwise stop before contacting McMaster.
 
 - Proof of retrieval: every sync records McMaster's own server timestamp, the HTTP status, the date printed on the official page, SHA-256 fingerprints of what was downloaded, and the sync job that ran. Pages show the exact date and time each dataset was retrieved with a link to compare against the official page, flag data older than 30 hours, and a new "Data sources & proof" page (`/data`) lists the evidence and recent syncs.
 
@@ -18,6 +19,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The data-source note on the home, dish and locations pages is now one short line with a "Sources" link; the full proof stays on the Data sources page. The sync history keeps and shows only the last 2 days.
+- The phone's status bar now matches the light/dark setting chosen in the app, not just the phone's own setting.
 - The app now draws edge to edge on notched iPhones (`viewport-fit=cover`), fixing the blank strip under the tab bar in the home-screen app; content keeps clear of the notch and home indicator.
 - Open/closed status is worked out in the browser from the visitor's own clock and the official weekly hours, so it updates every minute, rolls over at midnight, and keeps working if a sync is late. Places open past midnight now show as open after 12 am.
 - Sign-in is Google only; email magic-link sign-in is removed. Apple sign-in is planned.

@@ -83,13 +83,14 @@ export function FilterPanel({
 
   function useProfile() {
     const p = store.prefs;
-    const next = { ...spec, diets: p.diets, excludeAllergens: p.excludeAllergens, strict: p.strict };
+    const next = { ...spec, diets: p.diets, excludeDiets: p.excludeDiets, excludeAllergens: p.excludeAllergens, strict: p.strict };
     setSpec(next);
     apply(next);
   }
 
   const activeCount =
     (spec.diets?.length ?? 0) +
+    (spec.excludeDiets?.length ?? 0) +
     (spec.excludeAllergens?.length ?? 0) +
     (spec.locations?.length ?? 0) +
     (spec.periods?.length ?? 0) +
@@ -117,7 +118,7 @@ export function FilterPanel({
         }}
         className={cn("mt-3 space-y-5 rounded-2xl border border-border bg-surface p-4 lg:mt-0 lg:block", open ? "block" : "hidden")}
       >
-        {hydrated && (store.prefs.diets.length > 0 || store.prefs.excludeAllergens.length > 0) && (
+        {hydrated && (store.prefs.diets.length > 0 || store.prefs.excludeDiets.length > 0 || store.prefs.excludeAllergens.length > 0) && (
           <Button variant="secondary" size="sm" onClick={useProfile} className="w-full">
             Apply my dietary profile
           </Button>
@@ -157,6 +158,17 @@ export function FilterPanel({
             ))}
           </div>
           <p className="mt-1 text-xs text-muted">Kosher isn&apos;t published by the official source yet.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-2 text-sm font-semibold">Hide dishes labelled</legend>
+          <div className="flex flex-wrap gap-2">
+            {DIETARY_TAGS.filter((t) => t !== "kosher").map((t: DietaryTag) => (
+              <button key={t} type="button" aria-pressed={spec.excludeDiets?.includes(t) ?? false} onClick={() => setSpec((s) => ({ ...s, excludeDiets: toggle(s.excludeDiets, t) }))} className={chip(spec.excludeDiets?.includes(t) ?? false)}>
+                Not {DIET_LABELS[t].toLowerCase()}
+              </button>
+            ))}
+          </div>
         </fieldset>
 
         <fieldset>

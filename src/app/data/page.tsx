@@ -183,7 +183,7 @@ export default async function DataPage() {
 
       <Card className="p-5 text-sm">
         <h2 className="font-display text-lg font-bold">Recent syncs</h2>
-        <p className="mt-1 text-muted">The sync runs automatically just after midnight, before breakfast and around lunch (Toronto time).</p>
+        <p className="mt-1 text-muted">The last 2 days. The sync runs automatically just after midnight, before breakfast and around lunch (Toronto time), and retries if today&apos;s menu couldn&apos;t be loaded.</p>
         <div className="mt-3 overflow-x-auto rounded-lg focus-visible:outline-2" tabIndex={0} role="region" aria-label="Recent syncs table">
           <table className="w-full min-w-[34rem] text-left">
             <thead className="text-xs text-muted">
@@ -197,7 +197,7 @@ export default async function DataPage() {
               </tr>
             </thead>
             <tbody>
-              {runs.slice(0, 12).map((run) => (
+              {runs.filter((run, i) => i === 0 || !isOlderThan(run.startedAt, 48)).map((run) => (
                 <tr key={run.startedAt} className="border-t border-border">
                   <td className="py-2 pr-3">
                     <When iso={run.startedAt} />

@@ -79,7 +79,6 @@ export default async function ExplorePage() {
           Today&apos;s menu couldn&apos;t be loaded, so this is the menu for {formatDateLabel(day.date, today)}. It may be outdated.
         </Notice>
       )}
-      <DataSourceStamp className="-mt-6" what="Menu, prices and nutrition" fetchedAt={day.fetchedAt} sourceUrl={day.sourceUrl} serverDate={day.retrieval?.serverDate} />
 
       <nav aria-label="Quick filters" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
         {QUICK_FILTERS.map((f) => (
@@ -143,6 +142,8 @@ export default async function ExplorePage() {
           <Leaf className="h-4 w-4" aria-hidden /> Visit the community
         </Link>
       </Card>
+
+      <DataSourceStamp compact what="Menus, prices and nutrition" fetchedAt={day.fetchedAt} sourceUrl={day.sourceUrl} />
     </div>
   );
 }

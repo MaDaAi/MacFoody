@@ -22,6 +22,22 @@ describe("dietary filters", () => {
   });
 });
 
+describe("excluded diets", () => {
+  it("hides dishes officially labelled with an excluded diet", () => {
+    expect(ids(applyFilters(all, { excludeDiets: ["halal"] }))).toEqual(["b", "c", "d"]);
+  });
+
+  it("warns about unlabelled dishes, and hides them in strict mode", () => {
+    const r = applyFilters(all, { excludeDiets: ["halal"] });
+    expect(r.find((x) => x.item.id === "c")?.warnings.join(" ")).toMatch(/may still be one you excluded/);
+    expect(ids(applyFilters(all, { excludeDiets: ["halal"], strict: true }))).toEqual(["b", "d"]);
+  });
+
+  it("round-trips through the URL", () => {
+    expect(specFromParams(Object.fromEntries(paramsFromSpec({ excludeDiets: ["halal", "vegan"] }))).excludeDiets).toEqual(["halal", "vegan"]);
+  });
+});
+
 describe("allergen exclusions", () => {
   it("removes items whose official label lists the allergen", () => {
     expect(ids(applyFilters(all, { excludeAllergens: ["soy"] }))).toEqual(["c", "d"]);

@@ -11,6 +11,7 @@ import type { Allergen, DietaryTag, MenuItem, RatingStats } from "./types";
 
 export interface Preferences {
   diets: DietaryTag[];
+  excludeDiets?: DietaryTag[];
   excludeAllergens: Allergen[];
   strict: boolean;
   favouriteIds: string[];
@@ -45,6 +46,7 @@ export function recommend(
   const ratings = opts.ratings ?? new Map();
   const spec: FilterSpec = {
     diets: prefs.diets,
+    excludeDiets: prefs.excludeDiets,
     excludeAllergens: prefs.excludeAllergens,
     strict: prefs.strict,
   };
