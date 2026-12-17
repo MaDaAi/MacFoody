@@ -113,11 +113,9 @@ export function ReviewList({ foodId, userId, limit = 30, showFood = false }: { f
   }
 
   async function remove(r: FeedReview) {
-    if (!sb || !confirm("Delete your review? This can't be undone.")) return;
-    const paths = r.photos.map((p) => p.path);
-    if (paths.length) await sb.storage.from("review-photos").remove(paths);
-    const { error: err } = await sb.from("reviews").delete().eq("id", r.id);
-    if (!err) setReviews((list) => list!.filter((x) => x.id !== r.id));
+    if (!confirm("Delete your review? This can't be undone.")) return;
+    const res = await fetch(`/api/reviews/${r.id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) setReviews((list) => list!.filter((x) => x.id !== r.id));
   }
 
   return (

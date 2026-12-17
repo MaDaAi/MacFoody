@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Invite-only testing: while the hosting setting `TESTER_EMAILS` lists emails, every page needs a Google sign-in with one of them. Uninvited sign-ins are signed out and their new account is deleted.
 - Privacy policy covers purpose, retention, safeguards, data breaches, opt-out and third parties in full.
+- Language filter: reviews, usernames, display names and bios with swearing, slurs or sexual language (including disguised spellings) aren't saved, and the writer is asked to rephrase.
+- Photo safety: a nudity check runs on the device before upload; the server only accepts real JPEG, PNG or WebP images and re-encodes them; every new photo stays private until a moderator approves it in the new approval queue on the admin page.
 
 ### Changed
 

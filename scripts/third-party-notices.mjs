@@ -23,7 +23,11 @@ const ALLOWED = new Set([
   // sharp/libvips: used only on the server by Next.js image optimisation, never sent to browsers.
   "LGPL-3.0-or-later", "Apache-2.0 AND LGPL-3.0-or-later", "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
   "MIT AND ISC AND BSD-3-Clause",
+  "Apache-2.0 AND MIT",
 ]);
+
+// Full text for Apache-2.0 packages that don't ship their own licence file (e.g. TensorFlow.js).
+const APACHE_TEXT = "licenses/Apache-2.0.txt";
 
 const FONTS = [
   { name: "Bricolage Grotesque", file: "licenses/fonts/BricolageGrotesque-OFL.txt", source: "https://github.com/ateliertriay/bricolage" },
@@ -104,10 +108,14 @@ for (const p of packages) {
     continue;
   }
   if (p.files.length === 0) {
-    lines.push(`No licence file is included in the published package; it is distributed under ${p.licence}.`, "");
+    const apache = p.licence.split(" AND ").includes("Apache-2.0");
+    lines.push(`No licence file is included in the published package; it is distributed under ${p.licence}.${apache ? " The Apache License 2.0 text is at the end of this file." : ""}`, "");
     continue;
   }
   for (const f of p.files) lines.push(`${f.file}:`, "", "```", f.text.replace(/```/g, "'''"), "```", "");
+}
+if (packages.some((p) => !p.platformSpecific && p.files.length === 0 && p.licence.split(" AND ").includes("Apache-2.0"))) {
+  lines.push("## Apache License 2.0", "", "```", readText(join(ROOT, APACHE_TEXT)), "```", "");
 }
 const output = lines.join("\n").split("\n").map((l) => l.trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 

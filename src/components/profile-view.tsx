@@ -142,8 +142,13 @@ function AccountForm({ auth, p }: { auth: ReturnType<typeof useAuth>; p: MyProfi
             setMsg("Usernames are 3–24 characters: lowercase letters, numbers and underscores.");
             return;
           }
-          const { error } = await sb.from("profiles").update({ username, display_name: displayName.trim() || null, bio: bio.trim() || null, show_badges: showBadges }).eq("id", p.id);
-          setMsg(error ? (error.code === "23505" ? "That username is taken." : "Couldn't save.") : "Saved.");
+          const res = await fetch("/api/profile", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, displayName: displayName.trim() || null, bio: bio.trim() || null, showBadges }),
+          }).catch(() => null);
+          const out = (await res?.json().catch(() => null)) as { error?: string } | null;
+          setMsg(res?.ok ? "Saved." : (out?.error ?? "Couldn't save."));
         }}
       >
         <label className="block text-sm">
@@ -165,7 +170,7 @@ function AccountForm({ auth, p }: { auth: ReturnType<typeof useAuth>; p: MyProfi
           <Button type="submit" size="sm">
             Save profile
           </Button>
-          {msg && <span className="text-sm text-muted">{msg}</span>}
+          {msg && <span role="status" className="text-sm text-muted">{msg}</span>}
         </div>
       </form>
 

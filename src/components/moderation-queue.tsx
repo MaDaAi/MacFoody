@@ -16,6 +16,24 @@ interface Report {
   created_at: string;
 }
 
+interface PendingPhoto {
+  id: string;
+  createdAt: string;
+  url: string | null;
+  thumbUrl: string | null;
+  width: number | null;
+  height: number | null;
+  foodId: string | null;
+  foodName: string | null;
+  reviewText: string | null;
+}
+
+async function photoAction(body: { id: string; action: "approve" | "reject" | "hide" | "remove"; reason?: string; reportId?: string }): Promise<string | null> {
+  const res = await fetch("/api/moderation/photos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  if (res?.ok) return null;
+  return ((await res?.json().catch(() => null)) as { error?: string } | null)?.error ?? "The photo action failed.";
+}
+
 interface Appeal {
   id: string;
   user_id: string;
@@ -36,6 +54,7 @@ export function ModerationQueue() {
   const { sb, profile, loading, configured } = useAuth();
   const [reports, setReports] = useState<Report[] | null>(null);
   const [appeals, setAppeals] = useState<Appeal[]>([]);
+  const [pending, setPending] = useState<PendingPhoto[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
   const isMod = profile?.role === "moderator" || profile?.role === "admin";
 
@@ -48,10 +67,14 @@ export function ModerationQueue() {
     Promise.all([
       sb.from("reports").select("*").eq("status", "open").order("created_at").limit(100),
       sb.from("appeals").select("*").eq("status", "open").order("created_at").limit(50),
-    ]).then(([r, a]) => {
+      fetch("/api/moderation/photos", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : { photos: [] }))
+        .catch(() => ({ photos: [] })),
+    ]).then(([r, a, p]) => {
       if (cancelled) return;
       setReports((r.data as Report[]) ?? []);
       setAppeals((a.data as Appeal[]) ?? []);
+      setPending((p as { photos: PendingPhoto[] }).photos ?? []);
     });
     return () => {
       cancelled = true;
@@ -73,17 +96,30 @@ export function ModerationQueue() {
       const { data } = await sb.from("reviews").select("user_id").eq("id", r.target_id).maybeSingle();
       targetUser = (data as { user_id: string } | null)?.user_id ?? null;
     }
-    if (r.target_type === "photo" && (action === "hide" || action === "remove")) await sb.from("review_photos").update({ status: action === "hide" ? "hidden" : "removed" }).eq("id", r.target_id);
+    if (r.target_type === "photo" && (action === "hide" || action === "remove")) {
+      // The server also moves or deletes the files, so a hidden photo's link stops working.
+      const err = await photoAction({ id: r.target_id, action, reason: reason.trim(), reportId: r.id });
+      if (err) {
+        setMsg(err);
+        return;
+      }
+    }
     if (r.target_type === "profile") targetUser = r.target_id;
     if ((action === "warn" || action === "restrict" || action === "ban") && targetUser) {
       await sb.from("profiles").update({ status: action === "warn" ? "warned" : action === "restrict" ? "restricted" : "banned" }).eq("id", targetUser);
       await sb.from("moderation_actions").insert({ target_type: "profile", target_id: targetUser, action, reason: reason.trim(), report_id: r.id });
-    } else {
+    } else if (r.target_type !== "photo" || (action !== "hide" && action !== "remove")) {
       await sb.from("moderation_actions").insert({ target_type: r.target_type, target_id: r.target_id, action, reason: reason.trim(), report_id: r.id });
     }
     const { error } = await sb.from("reports").update({ status: action === "dismiss_report" ? "dismissed" : "resolved", resolved_at: new Date().toISOString(), resolved_by: profile!.id }).eq("id", r.id);
     setMsg(error ? "Action recorded, but the report couldn't be closed." : "Done.");
     load();
+  }
+
+  async function review(p: PendingPhoto, action: "approve" | "reject") {
+    const err = await photoAction({ id: p.id, action });
+    setMsg(err ?? (action === "approve" ? "Photo approved and now public." : "Photo rejected and deleted."));
+    if (!err) setPending((list) => list.filter((x) => x.id !== p.id));
   }
 
   async function decide(a: Appeal, status: "upheld" | "overturned") {
@@ -99,6 +135,38 @@ export function ModerationQueue() {
   return (
     <div className="space-y-6">
       {msg && <Notice>{msg}</Notice>}
+      <div>
+        <h3 className="mb-1 font-semibold">Photos waiting for approval ({pending.length})</h3>
+        <p className="mb-2 text-sm text-muted">New photos stay private until approved. Approve only clear photos of food that follow the community guidelines; reject anything else.</p>
+        {pending.length === 0 ? (
+          <p className="text-sm text-muted">Nothing waiting.</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pending.map((p) => (
+              <Card key={p.id} className="overflow-hidden text-sm">
+                {p.thumbUrl ? (
+                  <a href={p.url ?? p.thumbUrl} target="_blank" rel="noopener noreferrer" className="block bg-surface-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.thumbUrl} alt={`Photo waiting for approval${p.foodName ? ` for ${p.foodName}` : ""}`} className="h-48 w-full object-contain" />
+                  </a>
+                ) : (
+                  <p className="p-4 text-muted">Preview unavailable.</p>
+                )}
+                <div className="space-y-2 p-3">
+                  <p>
+                    {p.foodId ? <Link href={`/food/${p.foodId}`} className="font-semibold underline">{p.foodName ?? p.foodId}</Link> : "Unknown dish"} · <span className="text-muted">{relativeTime(p.createdAt)}</span>
+                  </p>
+                  {p.reviewText && <p className="line-clamp-3 text-muted">{p.reviewText}</p>}
+                  <div className="flex gap-2">
+                    <Button size="sm" onClick={() => review(p, "approve")}>Approve</Button>
+                    <Button size="sm" variant="danger" onClick={() => review(p, "reject")}>Reject</Button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
       <div>
         <h3 className="mb-2 font-semibold">Open reports ({reports.length})</h3>
         {reports.length === 0 ? (

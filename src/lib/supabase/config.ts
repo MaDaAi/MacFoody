@@ -7,6 +7,8 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export const PHOTO_BUCKET = "review-photos";
+/** Private bucket where new photos wait for a moderator. */
+export const PENDING_PHOTO_BUCKET = "review-photos-pending";
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 export const MAX_PHOTOS_PER_REVIEW = 4;
 

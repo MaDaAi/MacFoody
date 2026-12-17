@@ -9,7 +9,7 @@
  */
 export const ACCEPTED_INPUT = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
 export const MAX_INPUT_BYTES = 15 * 1024 * 1024;
-export const MAX_OUTPUT_BYTES = 5 * 1024 * 1024;
+export const MAX_OUTPUT_BYTES = 4 * 1024 * 1024; // the server accepts up to 4 MB
 
 export interface PreparedImage {
   full: Blob;
@@ -45,7 +45,7 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
   try {
     let full = await encode(bitmap, 1600, 0.82);
     if (full.blob.size > MAX_OUTPUT_BYTES) full = await encode(bitmap, 1200, 0.7);
-    if (full.blob.size > MAX_OUTPUT_BYTES) throw new Error("That photo is too detailed to compress under 5 MB.");
+    if (full.blob.size > MAX_OUTPUT_BYTES) throw new Error("That photo is too detailed to compress under 4 MB.");
     const thumb = await encode(bitmap, 480, 0.75);
     return { full: full.blob, thumb: thumb.blob, width: full.w, height: full.h };
   } finally {

@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           <strong>What we store:</strong> your email address (used for sign-in, never shown publicly), a username (randomly generated at sign-up, so it doesn&apos;t reveal your email or MacID, and you can change it), a record of which version of these terms you accepted and when, optional display name and bio, and the reviews, ratings, photos, helpful votes, reports, follows and appeals you create.
         </li>
         <li>
-          <strong>Public:</strong> your username, display name, bio, reviews, photos and contribution counts.
+          <strong>Public:</strong> your username, display name, bio, reviews, approved photos and contribution counts. New photos are private until a moderator approves them; rejected photos are deleted.
         </li>
         <li>
           <strong>Private:</strong> your email and everything in the tracker. We never ask for your MacID password and never access your MacCard or TouchNet account.
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
       <h2>How we protect it</h2>
       <ul>
         <li>
-          <strong>Technical safeguards:</strong> every connection uses HTTPS encryption, and our providers encrypt stored data. Database access rules let each person read and change only what they&apos;re allowed to. The app also checks that changes come from the site itself, limits how often requests can be made, and keeps administrative keys on the server only.
+          <strong>Technical safeguards:</strong> every connection uses HTTPS encryption, and our providers encrypt stored data. Database access rules let each person read and change only what they&apos;re allowed to. The app also checks that changes come from the site itself, limits how often requests can be made, and keeps administrative keys on the server only. Uploaded photos are checked to be real images and re-encoded on our server, which removes location and camera details. Before upload, your browser runs an automatic nudity check on the photo; that check runs on your device and the photo isn&apos;t sent anywhere for it. Review and profile text is checked for offensive language on our server.
         </li>
         <li>
           <strong>Administrative safeguards:</strong> only the maintainer can manage the database and hosting. Moderators only have access to the moderation tools, and moderation actions are recorded in an audit log. We follow a written plan for handling data incidents.

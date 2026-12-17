@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/cn";
 import { prepareImage, type PreparedImage } from "@/lib/image";
-import { MAX_PHOTOS_PER_REVIEW, PHOTO_BUCKET } from "@/lib/supabase/config";
-import { uid } from "@/lib/store";
+import { BLOCKED_LANGUAGE_MESSAGE, hasBlockedLanguage } from "@/lib/moderation";
+import { screenPhoto, warmPhotoScreen } from "@/lib/photo-screen";
+import { MAX_PHOTOS_PER_REVIEW } from "@/lib/supabase/config";
 import type { useAuth } from "@/lib/supabase/use-auth";
 import { CommunityGate } from "./community-gate";
 import { Button, Card, Notice } from "./ui";
@@ -44,11 +45,11 @@ function StarInput({ label, value, onChange, required }: { label: string; value:
   );
 }
 
-export function ReviewForm(props: { foodId: string; foodName: string; locationSlug: string }) {
+export function ReviewForm(props: { foodId: string; foodName: string; locationSlug?: string }) {
   return <CommunityGate action="write a review">{(auth) => <Form {...props} auth={auth} />}</CommunityGate>;
 }
 
-function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodName: string; locationSlug: string; auth: ReturnType<typeof useAuth> }) {
+function Form({ foodId, auth }: { foodId: string; foodName: string; locationSlug?: string; auth: ReturnType<typeof useAuth> }) {
   const router = useRouter();
   const sb = auth.sb!;
   const userId = auth.user!.id;
@@ -61,6 +62,7 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
   const [visited, setVisited] = useState("");
   const [photos, setPhotos] = useState<{ prepared: PreparedImage; preview: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -84,16 +86,27 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
 
   useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.preview)), [photos]);
 
+
   async function addFiles(files: FileList | null) {
     if (!files) return;
     setError(null);
-    for (const f of Array.from(files).slice(0, MAX_PHOTOS_PER_REVIEW - photos.length)) {
-      try {
-        const prepared = await prepareImage(f);
-        setPhotos((p) => [...p, { prepared, preview: URL.createObjectURL(prepared.thumb) }]);
-      } catch (e) {
-        setError((e as Error).message);
+    setChecking(true);
+    try {
+      for (const f of Array.from(files).slice(0, MAX_PHOTOS_PER_REVIEW - photos.length)) {
+        try {
+          const prepared = await prepareImage(f);
+          const verdict = await screenPhoto(prepared.full);
+          if (!verdict.ok) {
+            setError(verdict.reason);
+            continue;
+          }
+          setPhotos((p) => [...p, { prepared, preview: URL.createObjectURL(prepared.thumb) }]);
+        } catch (e) {
+          setError((e as Error).message);
+        }
       }
+    } finally {
+      setChecking(false);
     }
   }
 
@@ -102,37 +115,35 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
       setError("Please choose an overall rating.");
       return;
     }
-    setBusy(true);
-    setError(null);
-    const payload = {
-      food_id: foodId,
-      food_name: foodName,
-      location_slug: locationSlug,
-      overall,
-      taste: taste || null,
-      portion: portion || null,
-      value: value || null,
-      body: body.trim() || null,
-      visited_on: visited || null,
-    };
-    const res = existing
-      ? await sb.from("reviews").update(payload).eq("id", existing.id).select("id").single()
-      : await sb.from("reviews").insert(payload).select("id").single();
-    if (res.error || !res.data) {
-      setBusy(false);
-      setError(res.error?.message.includes("rate limit") ? "You've posted a lot recently. Please try again later." : "Couldn't save your review. Please try again.");
+    if (hasBlockedLanguage(body)) {
+      setError(BLOCKED_LANGUAGE_MESSAGE);
       return;
     }
-    const reviewId = (res.data as { id: string }).id;
+    setBusy(true);
+    setError(null);
+    const res = await fetch("/api/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ foodId, overall, taste: taste || null, portion: portion || null, value: value || null, body: body.trim() || null, visitedOn: visited || null }),
+    }).catch(() => null);
+    const out = (await res?.json().catch(() => null)) as { id?: string; error?: string } | null;
+    if (!res?.ok || !out?.id) {
+      setBusy(false);
+      setError(out?.error ?? "Couldn't save your review. Please try again.");
+      return;
+    }
+    const failed: string[] = [];
     for (const p of photos) {
-      const base = `${userId}/${reviewId}/${uid()}`;
-      const up = await sb.storage.from(PHOTO_BUCKET).upload(`${base}.webp`, p.prepared.full, { contentType: "image/webp", upsert: false });
-      if (up.error) {
-        setError("Your review was saved, but a photo failed to upload.");
-        continue;
-      }
-      await sb.storage.from(PHOTO_BUCKET).upload(`${base}_thumb.webp`, p.prepared.thumb, { contentType: "image/webp", upsert: false });
-      await sb.from("review_photos").insert({ review_id: reviewId, storage_path: `${base}.webp`, width: p.prepared.width, height: p.prepared.height });
+      const form = new FormData();
+      form.append("photo", p.prepared.full, "photo");
+      const up = await fetch(`/api/reviews/${out.id}/photos`, { method: "POST", body: form }).catch(() => null);
+      if (!up?.ok) failed.push(((await up?.json().catch(() => null)) as { error?: string } | null)?.error ?? "A photo failed to upload.");
+    }
+    if (failed.length) {
+      setBusy(false);
+      setPhotos([]);
+      setError(`Your review was saved, but ${failed.length === 1 ? "a photo" : `${failed.length} photos`} couldn't be added: ${failed[0]}`);
+      return;
     }
     router.push(`/food/${foodId}`);
     router.refresh();
@@ -165,7 +176,9 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
         </label>
         <div>
           <p className="text-sm font-semibold">Photos (optional, up to {MAX_PHOTOS_PER_REVIEW})</p>
-          <p className="text-xs text-muted">Only upload photos you took of this dish. Location data and other metadata are removed before upload.</p>
+          <p className="text-xs text-muted">
+            Only upload photos you took of this dish. Location data and other metadata are removed before upload. Photos are checked automatically and appear once a moderator approves them.
+          </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {photos.map((p, i) => (
               <div key={p.preview} className="relative">
@@ -177,13 +190,18 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
               </div>
             ))}
             {photos.length < MAX_PHOTOS_PER_REVIEW && (
-              <label className="grid h-24 w-24 cursor-pointer place-items-center rounded-xl border border-dashed border-border text-muted hover:border-primary hover:text-primary">
+              <label className={cn("grid h-24 w-24 cursor-pointer place-items-center rounded-xl border border-dashed border-border text-muted hover:border-primary hover:text-primary", checking && "pointer-events-none opacity-60")} onPointerEnter={warmPhotoScreen} onFocus={warmPhotoScreen}>
                 <ImagePlus className="h-6 w-6" aria-hidden />
-                <span className="sr-only">Add photos</span>
-                <input type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple className="sr-only" onChange={(e) => addFiles(e.target.files)} />
+                <span className="sr-only">{checking ? "Checking photo" : "Add photos"}</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple disabled={checking} className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
               </label>
             )}
           </div>
+          {checking && (
+            <p role="status" className="mt-2 text-xs text-muted">
+              Checking photo…
+            </p>
+          )}
         </div>
         {error && (
           <p role="alert" className="text-sm text-danger">
@@ -195,7 +213,7 @@ function Form({ foodId, foodName, locationSlug, auth }: { foodId: string; foodNa
           <Button variant="ghost" onClick={() => router.back()}>
             Cancel
           </Button>
-          <Button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy || checking}>
             {busy ? "Saving…" : existing ? "Update review" : "Post review"}
           </Button>
         </div>

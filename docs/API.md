@@ -30,6 +30,26 @@ Signed-in only. Downloads the user's community data (profile, reviews, photos, v
 
 Signed-in only, same-origin only, body `{"confirm":"DELETE"}`. Deletes uploaded photos and the auth user; all rows cascade. Needs `SUPABASE_SERVICE_ROLE_KEY` on the server.
 
+## `POST /api/reviews`
+
+Signed-in, same-origin, account able to post. Body `{foodId, overall, taste, portion, value, body, visitedOn}` (stars 1–5 or null). Creates or updates the user's review of that dish; the dish name and location come from the catalogue. Text with swearing, slurs or sexual language is refused with `422`. Reviews can't be written to Supabase directly.
+
+## `DELETE /api/reviews/{id}`
+
+Deletes the user's own review (admins: any) and its photo files in both buckets.
+
+## `POST /api/reviews/{id}/photos`
+
+Multipart field `photo`, at most 4 MB, up to 4 photos per review. The server checks the file signature (JPEG/PNG/WebP only), decodes it fully, refuses animated or tiny images, and re-encodes it to WebP (metadata removed) plus a 480 px thumbnail. It's stored in the private `review-photos-pending` bucket with status `pending`. Refused files get `415`.
+
+## `GET /api/moderation/photos` · `POST /api/moderation/photos`
+
+Moderators only (404 for everyone else). `GET` lists pending photos with 10-minute signed links. `POST {id, action: approve|reject|hide|remove, reason?, reportId?}`: approve moves the files to the public bucket; hide moves them back to the private bucket; reject/remove deletes them. Each action is logged.
+
+## `PATCH /api/profile`
+
+Signed-in, same-origin. Body `{username, displayName, bio, showBadges}`. Username, display name and bio go through the language filter and can only be changed here.
+
 ## `GET /auth/callback?code=…&next=/path`
 
 Completes Google sign-in (OAuth code exchange). `next` must be a same-site relative path.
@@ -44,4 +64,4 @@ PNG app icons generated at the edge of the request.
 
 ## Community data (Supabase)
 
-The browser talks to Supabase directly with the anon key; Row Level Security enforces permissions. Public reads use the `review_feed`, `food_rating_stats` and `public_profiles` views.
+The browser reads Supabase directly with the anon key; Row Level Security enforces permissions. Public text and photos (reviews, review photos, username, display name, bio) are written only through the API routes above, so the language filter and photo checks can't be skipped. Public reads use the `review_feed`, `food_rating_stats` and `public_profiles` views.
