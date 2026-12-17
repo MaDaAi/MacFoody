@@ -9,6 +9,18 @@ import { formatCampusDateTime } from "@/lib/time";
 export const metadata: Metadata = { title: "About & data sources" };
 export const revalidate = 600;
 
+const TEAM = [
+  {
+    name: "Mansoor Alakoozai",
+    initials: "MA",
+    role: "Creator, design and development",
+    links: [
+      { label: "Instagram", handle: "@malakoozai", href: "https://www.instagram.com/malakoozai/" },
+      { label: "GitHub", handle: "@MaDaAi", href: "https://github.com/MaDaAi" },
+    ],
+  },
+];
+
 export default async function AboutPage() {
   const day = await getMenuDay();
   return (
@@ -17,6 +29,34 @@ export default async function AboutPage() {
       <p>
         MacFoody helps McMaster students answer: what can I eat today, where, how much does it cost, does it fit my diet, is it worth it, and can I afford it? It&apos;s free, built by a student, and <strong>not affiliated with McMaster University</strong>.
       </p>
+      <h2>The team</h2>
+      <p>MacFoody is made by a McMaster student who wanted an easier way to figure out what to eat on campus.</p>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {TEAM.map((member) => (
+          <li key={member.name} className="ml-0! flex list-none! items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4 shadow-card">
+            <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-lg font-bold text-white">
+              {member.initials}
+            </span>
+            <div className="min-w-0">
+              <p className="font-display font-bold text-text!">{member.name}</p>
+              <p className="text-sm text-muted!">{member.role}</p>
+              <div className="mt-2 flex flex-wrap gap-2 text-sm">
+                {member.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-6 items-center rounded-full bg-primary-soft px-2.5 py-0.5 no-underline!"
+                  >
+                    {link.label} · {link.handle}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
       <h2>Where the data comes from</h2>
       <ul>
         <li>
