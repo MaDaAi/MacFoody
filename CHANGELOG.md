@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Invite-only testing: while the hosting setting `TESTER_EMAILS` lists emails, every page needs a Google sign-in with one of them. Uninvited sign-ins are signed out and their new account is deleted.
+- Privacy policy covers purpose, retention, safeguards, data breaches, opt-out and third parties in full.
+
+### Changed
+
+- Server functions run in Montréal (yul1), next to the database.
+- The student badge now says "@mcmaster.ca email".
+
 - "I don't eat" in the dietary profile and search filters: hide dishes officially labelled halal, vegetarian, vegan or gluten-free. Dishes without official labels are shown with a note, or hidden in strict mode. Search understands "non-halal" and "not halal".
 - Phone tab bar redesigned as a floating frosted-glass pill. The highlight slides to the current tab, and you can tap a tab or slide your finger along the bar to switch.
 - A clear "Back" button at the top left of every page below the main tabs (dish, location, search, settings and so on). It returns to the previous MacFoody page, or to the parent page when the page was opened from a link.
