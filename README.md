@@ -13,7 +13,6 @@
 <p align="center">
   <a href="https://macfoody.vercel.app"><strong>Visit MacFoody</strong></a> ·
   <a href="#features">Features</a> ·
-  <a href="#getting-started">Getting started</a> ·
   <a href="#documentation">Documentation</a>
 </p>
 
@@ -89,70 +88,6 @@ flowchart LR
 
 See [Architecture](docs/ARCHITECTURE.md) for the full data flow, caching strategy and design decisions.
 
-## Getting started
-
-### Prerequisites
-
-- Node.js 20.9+ (Node.js 22 is used in CI)
-- npm
-- Python 3.12 for menu ingestion
-
-### Run locally
-
-```bash
-git clone https://github.com/MaDaAi/MacFoody.git
-cd MacFoody
-npm ci
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). Repository access is required to clone the project. The included menu snapshots allow local development without connecting Supabase; snapshots may be out of date.
-
-### Configure community features (optional)
-
-1. Create a Supabase project and apply the migrations in [`supabase/migrations/`](supabase/migrations/).
-2. Configure Google OAuth in Supabase. Add the application's `/auth/callback` URL to the allowed redirects.
-3. Copy [`.env.example`](.env.example) to `.env.local` and configure the following values:
-
-| Variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public client key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used for privileged account operations |
-| `TESTER_EMAILS` | Optional server-only list of invited tester email addresses |
-
-Never commit real credentials or tester email addresses. Google is the implemented sign-in provider; Apple sign-in is planned.
-
-See [Deployment](docs/DEPLOYMENT.md) for the hosting and migration instructions. Use the Google OAuth configuration rather than the older email sign-in setup.
-
-### Refresh menus locally
-
-From the repository root:
-
-```bash
-cd ingestion
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m macfoody_ingest --data-dir ../data
-```
-
-On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
-
-### Development commands
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` / `npm start` | Build and serve the production app |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Check TypeScript |
-| `npm test` | Run unit tests |
-| `npm run test:coverage` | Generate unit test coverage |
-| `npm run test:e2e` | Run browser tests after a production build (install Chromium with `npx playwright install chromium`) |
-| `npm run notices:check` | Verify third-party licence notices |
-
-For Python tests, install `requirements-dev.txt` in the ingestion environment and run `python -m pytest` from `ingestion/`.
-
 ## Project structure
 
 ```text
@@ -189,7 +124,6 @@ Read the [data-source and verification notes](docs/DATA_SOURCES.md) for coverage
 - [Data sources and verification](docs/DATA_SOURCES.md)
 - [Database](docs/DATABASE.md)
 - [API](docs/API.md)
-- [Deployment](docs/DEPLOYMENT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
