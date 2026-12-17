@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * MacFoody design tokens: maroon and gold.
+ * MacFoody design tokens: berry and amber (deliberately not McMaster's brand colours).
  */
 :root {
   --bg: #f6f3ef;
@@ -12,22 +12,22 @@
   --border: #e2d9cf;
   --text: #1c1215;
   --muted: #5c5054;
-  --primary: #7a003c;
-  --primary-strong: #5c002d;
-  --primary-soft: #f7e4ec;
+  --primary: #86204f;
+  --primary-strong: #681538;
+  --primary-soft: #f9e6ee;
   --on-primary: #ffffff;
-  --accent: #fdbf57;
-  --accent-strong: #e0a12f;
+  --accent: #f7ad45;
+  --accent-strong: #dd8f22;
   --accent-soft: #fff3d6;
   --on-accent: #3d2600;
-  --gold-text: #8a5a00;
+  --gold-text: #8a4f00;
   --success: #15803d;
   --success-soft: #dcfce7;
   --warning: #95590a;
   --warning-soft: #fef3c7;
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
-  --ring: #7a003c;
+  --ring: #86204f;
   --shadow: 0 1px 2px rgba(60, 20, 30, 0.06), 0 4px 16px -8px rgba(60, 20, 30, 0.12);
   color-scheme: light;
 }
@@ -39,22 +39,22 @@
   --border: #382b31;
   --text: #f6eee9;
   --muted: #b4a7a3;
-  --primary: #fdbf57;
-  --primary-strong: #ffd182;
-  --primary-soft: #3a2a0c;
+  --primary: #f7ad45;
+  --primary-strong: #ffc677;
+  --primary-soft: #3a250c;
   --on-primary: #2b1b00;
-  --accent: #fdbf57;
-  --accent-strong: #ffd182;
-  --accent-soft: #3a2a0c;
+  --accent: #f7ad45;
+  --accent-strong: #ffc677;
+  --accent-soft: #3a250c;
   --on-accent: #2b1b00;
-  --gold-text: #fdbf57;
+  --gold-text: #f7ad45;
   --success: #22c55e;
   --success-soft: #0f2e1b;
   --warning: #f59e0b;
   --warning-soft: #33250a;
   --danger: #f87171;
   --danger-soft: #3b1414;
-  --ring: #fdbf57;
+  --ring: #f7ad45;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }

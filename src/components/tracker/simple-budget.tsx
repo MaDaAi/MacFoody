@@ -272,9 +272,9 @@ export function SimpleBudget({ store, onAdvanced }: { store: Store; onAdvanced: 
 
   return (
     <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#7a003c_0%,#5c002d_60%,#3f001f_100%)] p-6 text-white shadow-card">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#fdbf57]/20 blur-3xl" aria-hidden />
-        <p className="text-sm font-semibold text-[#fdbf57]">{f.status === "ended" ? "Your budget period has ended" : "You can still spend today"}</p>
+      <section className="relative overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#86204f_0%,#681538_60%,#4a0e28_100%)] p-6 text-white shadow-card">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#f7ad45]/20 blur-3xl" aria-hidden />
+        <p className="text-sm font-semibold text-[#f7ad45]">{f.status === "ended" ? "Your budget period has ended" : "You can still spend today"}</p>
         <p className="mt-1 font-display text-5xl font-extrabold tabular-nums">{formatCents(Math.max(0, leftCard))}</p>
         <p className="mt-1 text-sm text-white/80">
           {leftCard < 0
@@ -282,7 +282,7 @@ export function SimpleBudget({ store, onAdvanced }: { store: Store; onAdvanced: 
             : `of ${formatCents(dailyCard)} a day${isRes ? ` · that's ${formatCents(Math.max(0, leftFood))} of food at menu prices` : ""}`}
         </p>
         <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/20" role="progressbar" aria-label="Spent today" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
-          <div className={cn("h-full rounded-full", leftCard < 0 ? "bg-red-300" : "bg-[#fdbf57]")} style={{ width: `${pct}%` }} />
+          <div className={cn("h-full rounded-full", leftCard < 0 ? "bg-red-300" : "bg-[#f7ad45]")} style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <span>

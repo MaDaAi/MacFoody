@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Server functions run in Montréal (yul1), next to the database.
 - The student badge now says "@mcmaster.ca email".
+- New berry and amber palette, logo and app icon colours, so the app no longer uses McMaster's brand maroon and gold.
 
 - "I don't eat" in the dietary profile and search filters: hide dishes officially labelled halal, vegetarian, vegan or gluten-free. Dishes without official labels are shown with a note, or hidden in strict mode. Search understands "non-halal" and "not halal".
 - Phone tab bar redesigned as a floating frosted-glass pill. The highlight slides to the current tab, and you can tap a tab or slide your finger along the bar to switch.
