@@ -1,111 +1,204 @@
 <p align="center">
-  <img src="public/icon.svg" width="72" alt="MacFoody logo" />
+  <img src="public/icon.svg" width="96" alt="MacFoody logo" />
 </p>
 
 <h1 align="center">MacFoody</h1>
+
 <p align="center"><strong>Eat smarter at Mac.</strong></p>
-<p align="center"><a href="https://macfoody.vercel.app"><strong>macfoody.vercel.app</strong></a></p>
 
 <p align="center">
-  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml"><img alt="Menu sync" src="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml/badge.svg" /></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-a3214f" /></a>
+  Discover campus food, compare meals and manage your meal plan — all in one place.
 </p>
 
-MacFoody is a free, community-driven campus food app for McMaster University students. It answers the questions you have at lunchtime:
+<p align="center">
+  <a href="https://macfoody.vercel.app"><strong>Visit MacFoody</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#documentation">Documentation</a>
+</p>
 
-- **What can I eat on campus today, and where?** Today's menus from every dining location that publishes nutrition data, with official hours.
-- **How much does it cost, and does it fit my diet?** Prices, full nutrition, ingredients, allergens and official Halal / Vegetarian / Vegan / Gluten-free classifications, with a composable filter engine and a strict mode.
-- **Is it worth it?** Student reviews, photos and confidence-weighted ratings.
-- **Can I afford it?** Every dish shows what it takes from your TouchNet balance on a residence meal plan (half the price, no tax), and a simple tracker tells you how much you can spend today to make your plan last.
-- **Does it fit my goals?** An optional, private food diary with macro tracking.
+<p align="center">
+  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml"><img alt="Continuous integration" src="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml"><img alt="Menu synchronization" src="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="MIT license (code)" src="https://img.shields.io/badge/code_license-MIT-86204f" /></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?logo=nextdotjs" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
+</p>
 
-> MacFoody is an independent student project. It is **not affiliated with, endorsed by or operated by McMaster University**.
+> **Development status:** MacFoody is under active development and supports invite-only testing. Access to the hosted app may require an invitation.
+
+## About
+
+MacFoody is a student-built progressive web app designed to make dining at McMaster University easier. Instead of switching between menu reports, operating hours and a separate budgeting tool, students can discover what is being served, check whether it meets their needs, compare options and keep track of spending in one interface.
+
+The project brings together automated data ingestion, a rule-based search engine, community features and on-device financial and nutrition tracking.
+
+MacFoody is an independent student project. It is **not affiliated with, endorsed by or operated by McMaster University**.
 
 ## Features
 
-| Area | What works today |
+| Feature | What MacFoody offers |
 | --- | --- |
-| Explore | Homepage with today's menu summary, open-now locations, best value, affordable, high-protein, top-rated and new dishes, plus personalised picks |
-| Search | Natural-language search ("halal meals under $12 at Centro", "at least 30 g protein", "dairy-free breakfast"), deterministic and free, plus a full filter panel: diets, allergen exclusions, strict mode, price, 7 nutrient ranges, location, station, meal period, open now, near a building, rating, reviews, photos; saved presets; grid/list views |
-| Dish pages | Price, serving, full nutrition and macro split, ingredients, allergens, official tags, rating distribution, reviews, availability, price history, similar dishes, source link and freshness |
-| Locations | Directory of 21 outlets with official hours and open/closed status, per-station menus, schematic campus map with "I'm near…" building picker (no location permission needed) |
-| Community | "Continue with Google" sign-in (no passwords stored; never your MacID; Apple planned), random public usernames that never reveal your email, reviews with taste/portion/value ratings, photo uploads with metadata stripping, helpful votes, reporting, public profiles, badges, following, trending and most-reviewed lists |
-| Tracker | Two-step setup from your TouchNet 360 balance, a daily "you can still spend" number and one-tap logging; under Details: residence / commuter / custom budgets, versioned 2026–27 policy, Basic/Overhead/Flex/top-up accounts, daily/weekly/monthly budgets, run-out forecast, projected end balance, excluded weekdays and time away, budgeting modes, reconciliation, transaction history with charts, CSV export/import |
-| Nutrition | Food diary with serving adjustments, custom foods, saved meals, goals with safety checks, weekly macros; can be fully disabled or have calories hidden |
-| Compare | Up to four dishes side by side, differences highlighted without declaring a "winner" |
-| Admin | Public ingestion/data-health dashboard and a moderator queue (reports, hide/remove, warn/restrict/ban, appeals) with an audit log |
-| PWA | Installable on Android, iOS, Windows, macOS and Linux; recently viewed menus work offline and are labelled as possibly outdated |
+| **Campus food discovery** | Daily published menus, prices, dining locations, station hours, open/closed status, favourites and a campus map with building-based sorting. |
+| **Smart search** | Natural-language queries, saved filters and personalised recommendations. Search by price, nutrients, dietary labels, ingredients/allergens, location and serving time. Strict mode excludes dishes with missing relevant information. |
+| **Meal comparison** | Detailed dish pages with nutrition, ingredients, dietary classifications, price history and reviews. Compare up to four dishes side by side. |
+| **Meal-plan budgeting** | Manually enter a TouchNet balance, log purchases, view daily spending estimates, reconcile transactions and forecast the remaining balance. Supports residence, commuter and custom budgets, with CSV import/export. |
+| **Community** | Google sign-in, public profiles, student reviews, photo submissions, helpful votes, following and ratings for taste, portion and value. |
+| **Optional food diary** | On-device meal logging, serving adjustments, custom foods, saved meals, weekly summaries and configurable nutrition goals. Tracking can be disabled. |
+| **Installable web app** | Responsive light/dark interface, home-screen installation on supported devices and offline access to recently viewed menus when available. |
 
-## How the data works
+### Search in everyday language
 
-Official menu data is scraped from McMaster's public [MacNutrition menu report](https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today) by a Python job in [`ingestion/`](ingestion/) and stored as versioned JSON in [`data/`](data/). A GitHub Actions workflow refreshes it just after midnight, early morning and late morning (America/Toronto). Hours come from the Hospitality Services "Open Now" feed. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for what was verified and what wasn't.
+```text
+halal meals under $12 at Centro
+at least 30 g protein
+dairy-free breakfast
+```
 
-Rules MacFoody follows:
+Queries are translated into structured filters by a deterministic parser, without a paid generative AI API. Dietary classifications are drawn from published labels rather than guessed from a dish's name.
 
-- Nothing is fabricated. Missing prices and nutrition values stay missing.
-- A dish is only "Halal", "Vegan", etc. when the official label says so, never inferred from its name.
-- Community reports never overwrite official allergen data.
-- Private financial and nutrition data stays on the user's device.
+## Engineering highlights
 
-## Tech stack
+- **Automated data pipeline** — A Python ingestion job parses published menus, nutrition labels and operating hours into versioned JSON snapshots. GitHub Actions schedules regular refreshes and catch-up runs when the current day's menu is missing. Failed syncs preserve the last good data.
+- **Traceable information** — Source links, retrieval timestamps, HTTP metadata and content fingerprints provide a record of where menu information came from. Missing values remain unknown, and suspicious nutrition figures are excluded from nutrition rankings.
+- **Constraint-aware recommendations** — Search and recommendations share the same filter engine. Dish rankings use confidence-weighted ratings rather than relying on raw star averages alone.
+- **Versioned budgeting logic** — Meal-plan policies are separated from the UI, and currency calculations use integer cents to avoid floating-point rounding errors. Budget estimates are based on manually entered balances, not access to university accounts.
+- **Privacy and community safeguards** — Tracker and diary records are stored locally by default. Supabase uses row-level security for community data; the app includes content reporting, a language filter, photo screening and moderator approval, account export/deletion and a moderation audit log.
+- **Automated quality checks** — CI runs linting, TypeScript checks, unit tests, browser-based end-to-end tests, accessibility tests, dependency checks, licence-notice checks and Python ingestion tests.
 
-Next.js 16 (App Router, TypeScript, React 19), Tailwind CSS 4, Recharts, Lucide icons, Supabase (Postgres, Auth, Storage, Row Level Security), Python 3.12 (httpx, BeautifulSoup) for ingestion, Vitest, Pytest and Playwright for tests, GitHub Actions for CI and scheduled syncs.
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Published menus and hours] --> B[Python ingestion]
+    B --> C[Versioned JSON snapshots]
+    C --> D[Next.js application]
+    D <--> E[Supabase community services]
+    D <--> F[On-device tracker and diary]
+    G[GitHub Actions] --> B
+```
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend and server | Next.js 16 (App Router), React 19, TypeScript |
+| UI and visualisation | Tailwind CSS 4, Lucide, Recharts |
+| Community backend | Supabase Auth, PostgreSQL, Storage, Row Level Security |
+| Data ingestion | Python 3.12, httpx, BeautifulSoup |
+| Testing | Vitest, Playwright, axe-core, Pytest |
+| Deployment and automation | Vercel, GitHub Actions |
+
+See [Architecture](docs/ARCHITECTURE.md) for the full data flow, caching strategy and design decisions.
 
 ## Getting started
+
+### Prerequisites
+
+- Node.js 20.9+ (Node.js 22 is used in CI)
+- npm
+- Python 3.12 for menu ingestion
+
+### Run locally
 
 ```bash
 git clone https://github.com/MaDaAi/MacFoody.git
 cd MacFoody
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The repository includes a recent menu snapshot, so the app works immediately. Community features are off until you connect Supabase (see below).
+Open [http://localhost:3000](http://localhost:3000). Repository access is required to clone the project. The included menu snapshots allow local development without connecting Supabase; snapshots may be out of date.
 
-### Refresh the menu data
+### Configure community features (optional)
+
+1. Create a Supabase project and apply the migrations in [`supabase/migrations/`](supabase/migrations/).
+2. Configure Google OAuth in Supabase. Add the application's `/auth/callback` URL to the allowed redirects.
+3. Copy [`.env.example`](.env.example) to `.env.local` and configure the following values:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public client key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used for privileged account operations |
+| `TESTER_EMAILS` | Optional server-only list of invited tester email addresses |
+
+Never commit real credentials or tester email addresses. Google is the implemented sign-in provider; Apple sign-in is planned.
+
+See [Deployment](docs/DEPLOYMENT.md) for the hosting and migration instructions. Use the Google OAuth configuration rather than the older email sign-in setup.
+
+### Refresh menus locally
+
+From the repository root:
 
 ```bash
 cd ingestion
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt   # Windows: .venv\Scripts\pip
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m macfoody_ingest --data-dir ../data
 ```
 
-### Connect community features (optional)
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
-1. Create a free Supabase project.
-2. Apply the migrations in [`supabase/migrations/`](supabase/migrations/) with `supabase db push`, or run them in order in the SQL editor.
-3. In Authentication settings, enable email sign-in with confirmation and add `<your-site>/auth/callback` to the redirect URLs.
-4. Copy `.env.example` to `.env.local` and fill in the URL and keys.
-5. Make yourself an admin: `update profiles set role = 'admin' where username = 'your_username';`
+### Development commands
 
-Full instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-## Scripts
-
-| Command | Purpose |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build / server |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript |
-| `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | End-to-end tests (Playwright, desktop + mobile), run after `npm run build` |
-| `cd ingestion && python -m pytest` | Ingestion tests against saved fixtures |
+| `npm run dev` | Start the development server |
+| `npm run build` / `npm start` | Build and serve the production app |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check TypeScript |
+| `npm test` | Run unit tests |
+| `npm run test:coverage` | Generate unit test coverage |
+| `npm run test:e2e` | Run browser tests after a production build (install Chromium with `npx playwright install chromium`) |
+| `npm run notices:check` | Verify third-party licence notices |
+
+For Python tests, install `requirements-dev.txt` in the ingestion environment and run `python -m pytest` from `ingestion/`.
+
+## Project structure
+
+```text
+MacFoody/
+├── src/app/              Next.js pages and API routes
+├── src/components/       UI and feature components
+├── src/lib/              Search, budgeting, nutrition and data logic
+├── ingestion/            Python menu and hours ingestion pipeline
+├── data/                 Versioned menu and metadata snapshots
+├── supabase/migrations/  Database schema and security policies
+├── tests/                Unit and browser tests
+├── public/               App assets and service worker
+├── docs/                 Engineering documentation
+└── .github/workflows/    CI, monitoring and scheduled data synchronization
+```
+
+## Data sources and limitations
+
+MacFoody uses published information from:
+
+- [MacNutrition](https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today) — menus, prices, nutrition, ingredients, allergens and dietary classifications.
+- [Hospitality Services](https://hospitality.mcmaster.ca/maceats/open-now/) — dining locations and hours.
+- [Residence meal-plan information](https://hospitality.mcmaster.ca/meal-plans-and-cards/meal-plans/) — published policy used for budgeting estimates.
+
+Menus are provided for planning, not live inventory. Some outlets do not publish full nutrition data. Prices, menus, ingredients, labels and hours may change, and published values can contain errors. Confirm food allergies and dietary requirements with dining staff before ordering.
+
+The meal-plan tracker is an estimate and **does not connect to MacCard, MacID or TouchNet accounts**. The official account balance remains the source of truth.
+
+Read the [data-source and verification notes](docs/DATA_SOURCES.md) for coverage, retrieval methods and known limitations.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Data sources & verification](docs/DATA_SOURCES.md)
+- [Data sources and verification](docs/DATA_SOURCES.md)
 - [Database](docs/DATABASE.md)
 - [API](docs/API.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
 
-## License
+## License and attribution
 
-Code is released under the [MIT License](LICENSE). Menu, nutrition and hours data in `data/` is published by McMaster University Hospitality Services and remains theirs; it is included for convenience and is **not** covered by the MIT license. MacFoody is an independent, non-commercial student project and is not affiliated with or endorsed by McMaster University; "McMaster" is used only to describe whose menus these are.
+Copyright © 2026 Mansoor Alakoozai.
 
-Third-party software and fonts are listed with their licences in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (regenerate with `npm run notices`).
+The source code is licensed under the [MIT License](LICENSE). Published third-party menu, nutrition, allergen and operating-hours data is **not** included in the MIT licence and remains the property of its respective owner. See [Third-party notices](THIRD_PARTY_NOTICES.md) for software and font licences.
+
+MacFoody is currently developed as an independent student project for non-commercial student use. References to McMaster University and its dining services identify the campus and sources of information and do not imply an official partnership.
