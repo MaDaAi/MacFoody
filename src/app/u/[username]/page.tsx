@@ -58,7 +58,7 @@ export default async function PublicProfilePage({ params }: PageProps<"/u/[usern
             @{p.username}
             {p.verified_student && (
               <span className="inline-flex items-center gap-0.5 text-success">
-                <BadgeCheck className="h-4 w-4" aria-hidden /> Verified student
+                <BadgeCheck className="h-4 w-4" aria-hidden /> Student (@mcmaster.ca email)
               </span>
             )}
           </span>

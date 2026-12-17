@@ -21,7 +21,7 @@ export function CommunityGate({ children, action = "do this" }: { children: (aut
   if (!auth.user) {
     return (
       <EmptyState icon={<Users className="h-8 w-8" />} title={`Sign in to ${action}`} action={<Link href="/auth" className={buttonClass()}>Sign in</Link>}>
-        Browsing is open to everyone. Posting, voting and uploading need a free account. Use your McMaster email for a verified student badge; we never ask for your MacID password.
+        Browsing is open to everyone. Posting, voting and uploading need a free account. Sign in with your @mcmaster.ca email to get a student badge; we never ask for your MacID password.
       </EmptyState>
     );
   }

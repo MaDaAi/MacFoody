@@ -139,7 +139,7 @@ export function ReviewList({ foodId, userId, limit = 30, showFood = false }: { f
                 {r.display_name ?? r.username}
               </Link>
               {r.verified_student && (
-                <span className="inline-flex items-center gap-0.5 text-xs text-success" title="Verified McMaster email">
+                <span className="inline-flex items-center gap-0.5 text-xs text-success" title="Signed in with an @mcmaster.ca email">
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Student
                 </span>
               )}

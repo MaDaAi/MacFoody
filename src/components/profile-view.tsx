@@ -118,7 +118,7 @@ function AccountForm({ auth, p }: { auth: ReturnType<typeof useAuth>; p: MyProfi
           <p className="text-sm text-muted">{auth.user?.email} (never shown publicly)</p>
           {p.verified_student && (
             <p className="mt-1 inline-flex items-center gap-1 text-sm text-success">
-              <BadgeCheck className="h-4 w-4" aria-hidden /> Verified McMaster student
+              <BadgeCheck className="h-4 w-4" aria-hidden /> Student (@mcmaster.ca email)
             </p>
           )}
         </div>
