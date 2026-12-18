@@ -3,7 +3,6 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
-import { TERMS_VERSION } from "@/lib/legal";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Card, EmptyState, Notice } from "./ui";
@@ -48,7 +47,7 @@ function Inner() {
           const next = encodeURIComponent(safeNextPath(params.get("next"), location.origin, "/community"));
           const { error } = await sb!.auth.signInWithOAuth({
             provider: "google",
-            options: { redirectTo: `${location.origin}/auth/callback?next=${next}&terms=${TERMS_VERSION}`, queryParams: { prompt: "select_account" } },
+            options: { redirectTo: `${location.origin}/auth/callback?next=${next}`, queryParams: { prompt: "select_account" } },
           });
           if (error) setGoogleError("Google sign-in isn't available right now. Try again in a minute.");
         }}
@@ -63,7 +62,7 @@ function Inner() {
         Continue with Google
       </button>
       <p className="mt-2 text-center text-xs text-muted">
-        By continuing you confirm you&apos;re 13 or older and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a>. Sign in with your @mcmaster.ca Google account to get a student badge.
+        You must be 13 or older. After you sign in, we&apos;ll ask you to read and agree to the <a href="/terms" className="text-primary underline">terms</a>, <a href="/guidelines" className="text-primary underline">community guidelines</a> and <a href="/privacy" className="text-primary underline">privacy policy</a> before you can use your account. Sign in with your @mcmaster.ca Google account to get a student badge.
       </p>
       {googleError && <p className="mt-2 text-center text-sm text-danger">{googleError}</p>}
       <p className="mt-4 text-center text-xs text-muted">We never see or store your Google password. More sign-in options may come later.</p>

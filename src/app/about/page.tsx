@@ -17,6 +17,7 @@ const TEAM = [
     links: [
       { label: "Instagram", handle: "@malakoozai", href: "https://www.instagram.com/malakoozai/" },
       { label: "GitHub", handle: "@MaDaAi", href: "https://github.com/MaDaAi" },
+      { label: "LinkedIn", handle: "Mansoor Alakoozai", href: "https://www.linkedin.com/in/mansoor-alakoozai-b98659326/" },
     ],
   },
 ];

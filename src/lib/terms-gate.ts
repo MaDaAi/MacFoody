@@ -7,7 +7,7 @@ import { isPublicPath } from "./tester-gate";
  * and is tied to the user id, so it stops matching after a version bump or a different sign-in.
  */
 export const TERMS_COOKIE = "macfoody-terms";
-export const TERMS_UPDATE_PATH = "/terms/updated";
+export const TERMS_UPDATE_PATH = "/terms/accept";
 
 export function termsCookieValue(userId: string, version: string = TERMS_VERSION): string {
   return `${userId}:${version}`;

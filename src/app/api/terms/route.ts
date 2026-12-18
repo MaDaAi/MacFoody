@@ -13,9 +13,11 @@ export async function POST(req: NextRequest) {
   const { data: auth } = await sb.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   if (!rateLimit(`terms:${auth.user.id}`, 10, 60 * 1000)) return NextResponse.json({ error: "Too many requests." }, { status: 429 });
-  const body = (await req.json().catch(() => ({}))) as { version?: string };
+  const body = (await req.json().catch(() => ({}))) as { version?: string; agreed?: boolean; age13?: boolean };
   // The person must have seen the version they're accepting; a stale page gets reloaded instead.
   if (body.version !== TERMS_VERSION) return NextResponse.json({ error: "The terms changed again. Reload the page to see the latest version." }, { status: 409 });
+
+  if (body.agreed !== true || body.age13 !== true) return NextResponse.json({ error: "Tick both boxes to agree." }, { status: 400 });
 
   const { error } = await sb.from("terms_acceptances").upsert({ user_id: auth.user.id, version: TERMS_VERSION }, { onConflict: "user_id,version", ignoreDuplicates: true });
   if (error) return NextResponse.json({ error: "Couldn't save that. Please try again." }, { status: 500 });

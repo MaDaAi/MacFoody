@@ -6,18 +6,24 @@ import { useState } from "react";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { buttonClass } from "./ui";
 
-/** Accept the new terms, or decline and sign out, download your data or delete your account. */
-export function TermsUpdateForm({ next, version }: { next: string; version: string }) {
+/**
+ * Agree to the terms (both boxes must be ticked), or decline and sign out, download your data or delete your account.
+ * Nothing is pre-ticked, so agreeing is always a deliberate action.
+ */
+export function TermsUpdateForm({ next, version, firstTime = false }: { next: string; version: string; firstTime?: boolean }) {
   const router = useRouter();
   const { sb } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [declined, setDeclined] = useState(false);
+  const [readAndAgree, setReadAndAgree] = useState(false);
+  const [oldEnough, setOldEnough] = useState(false);
+  const ready = readAndAgree && oldEnough;
 
   async function accept() {
     setBusy(true);
     setError(null);
-    const res = await fetch("/api/terms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version }) });
+    const res = await fetch("/api/terms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version, agreed: readAndAgree, age13: oldEnough }) });
     if (res.ok) {
       router.replace(next);
       router.refresh();
@@ -60,10 +66,23 @@ export function TermsUpdateForm({ next, version }: { next: string; version: stri
       )}
       {!declined ? (
         <>
-          <p className="text-sm text-muted">By selecting &quot;I agree&quot;, you confirm you&apos;ve read and accept the updated Terms of Use, Privacy Policy and Community Guidelines.</p>
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" checked={readAndAgree} onChange={(e) => setReadAndAgree(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--color-primary)]" />
+            <span>
+              I have read and agree to the{" "}
+              <a href="/terms" target="_blank" className="font-semibold text-primary underline">Terms of Use</a>,{" "}
+              <a href="/privacy" target="_blank" className="font-semibold text-primary underline">Privacy Policy</a> and{" "}
+              <a href="/guidelines" target="_blank" className="font-semibold text-primary underline">Community Guidelines</a>
+              {firstTime ? "." : " as updated."}
+            </span>
+          </label>
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" checked={oldEnough} onChange={(e) => setOldEnough(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--color-primary)]" />
+            <span>I am 13 years of age or older.</span>
+          </label>
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={accept} className={buttonClass("primary")}>
-              {busy ? "Saving…" : "I agree"}
+            <button type="button" disabled={busy || !ready} onClick={accept} className={buttonClass("primary")}>
+              {busy ? "Saving…" : firstTime ? "Agree and continue" : "I agree"}
             </button>
             <button type="button" disabled={busy} onClick={() => setDeclined(true)} className={buttonClass("secondary")}>
               I don&apos;t agree
@@ -73,7 +92,7 @@ export function TermsUpdateForm({ next, version }: { next: string; version: stri
       ) : (
         <>
           <p className="text-sm">
-            Without agreeing, you can&apos;t keep using your account. You can sign out, download a copy of your data, or delete your account and everything you&apos;ve posted. You can come back and agree at any time.
+            Without agreeing, you can&apos;t use your account. You can sign out, download a copy of your data, or delete your account and everything you&apos;ve posted. You can come back and agree at any time.
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={busy} onClick={signOut} className={buttonClass("secondary")}>

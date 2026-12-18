@@ -7,7 +7,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - "We've updated our terms" screen: after a significant change to the Terms of Use, Privacy Policy or Community Guidelines, signed-in people see what changed, with links to the full documents, and must agree before using their account again. Anyone who doesn't agree can sign out, download their data or delete their account.
-- Team section on the About page.
+- Team section on the About page (Instagram, GitHub and LinkedIn).
+- New accounts agree to the Terms of Use, Privacy Policy and Community Guidelines on their own screen right after sign-up: two unticked boxes (read and agree; 13 or older) must be ticked before the account can be used. Signing in alone no longer counts as agreeing.
 - Invite-only testing: while the hosting setting `TESTER_EMAILS` lists emails, every page needs a Google sign-in with one of them. Uninvited sign-ins are signed out and their new account is deleted.
 - Privacy policy covers purpose, retention, safeguards, data breaches, opt-out and third parties in full.
 - Language filter: reviews, usernames, display names and bios with swearing, slurs or sexual language (including disguised spellings) aren't saved, and the writer is asked to rephrase.

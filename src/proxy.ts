@@ -8,7 +8,7 @@ import { isGateOn, isInvited, isPublicPath, testerEmails } from "@/lib/tester-ga
 const notFound = () => new NextResponse("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
 
 /** Routes that read the session even when the tester gate is off. Everything else stays cacheable. */
-const SESSION_ROUTES = /^\/(community|review|profile|admin|auth|u|terms\/updated)(\/|$)/;
+const SESSION_ROUTES = /^\/(community|review|profile|admin|auth|u|terms\/accept)(\/|$)/;
 
 /**
  * Keeps the Supabase auth session fresh, hides /admin from everyone who isn't a

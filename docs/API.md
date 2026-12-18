@@ -32,7 +32,7 @@ Signed-in only, same-origin only, body `{"confirm":"DELETE"}`. Deletes uploaded 
 
 ## `POST /api/terms`
 
-Body `{ "version": "YYYY-MM-DD" }` (must equal the current terms version, else 409). Records that the signed-in user accepted it. Until they do, pages redirect to `/terms/updated?next=…` and member API routes return 403 with `code: "terms"`. Export and delete stay available.
+Body `{ "version": "YYYY-MM-DD", "agreed": true, "age13": true }` (both flags required, else 400) (must equal the current terms version, else 409). Records that the signed-in user accepted it. Until they do, pages redirect to `/terms/accept?next=…` and member API routes return 403 with `code: "terms"`. Export and delete stay available.
 
 ## `POST /api/reviews`
 

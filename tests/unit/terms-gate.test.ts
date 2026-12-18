@@ -11,7 +11,7 @@ describe("terms gate", () => {
   });
 
   it("lets people read the legal pages, accept, export or delete before accepting", () => {
-    for (const path of ["/terms", "/terms/updated", "/privacy", "/guidelines", "/auth", "/auth/callback", "/api/terms", "/api/account/export", "/api/account/delete"]) {
+    for (const path of ["/terms", "/terms/accept", "/privacy", "/guidelines", "/auth", "/auth/callback", "/api/terms", "/api/account/export", "/api/account/delete"]) {
       expect(isTermsExempt(path)).toBe(true);
     }
   });
