@@ -1,17 +1,20 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { TERMS_VERSION } from "@/lib/legal";
+import { TERMS_COOKIE, TERMS_UPDATE_PATH, isTermsExempt, termsCookieValue } from "@/lib/terms-gate";
 import { isGateOn, isInvited, isPublicPath, testerEmails } from "@/lib/tester-gate";
 
 const notFound = () => new NextResponse("Not found", { status: 404, headers: { "Content-Type": "text/plain" } });
 
 /** Routes that read the session even when the tester gate is off. Everything else stays cacheable. */
-const SESSION_ROUTES = /^\/(community|review|profile|admin|auth|u)(\/|$)/;
+const SESSION_ROUTES = /^\/(community|review|profile|admin|auth|u|terms\/updated)(\/|$)/;
 
 /**
  * Keeps the Supabase auth session fresh, hides /admin from everyone who isn't a
  * moderator or admin (they get a plain 404) and, while TESTER_EMAILS is set,
- * lets only invited testers past the sign-in page.
+ * lets only invited testers past the sign-in page. Signed-in people who haven't accepted
+ * the current terms version are sent to the "We've updated our terms" page first.
  */
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -57,8 +60,27 @@ export async function proxy(request: NextRequest) {
     return redirect;
   }
 
+  const userId = typeof claims?.sub === "string" ? claims.sub : null;
+  if (userId && !isTermsExempt(path) && request.cookies.get(TERMS_COOKIE)?.value !== termsCookieValue(userId)) {
+    const { data: accepted, error } = await supabase.from("terms_acceptances").select("version").eq("user_id", userId).eq("version", TERMS_VERSION).maybeSingle();
+    if (!error && !accepted) {
+      if (path.startsWith("/api/")) return NextResponse.json({ error: "Please accept the updated terms first.", code: "terms" }, { status: 403 });
+      const to = request.nextUrl.clone();
+      to.pathname = TERMS_UPDATE_PATH;
+      to.search = "";
+      to.searchParams.set("next", `${path}${request.nextUrl.search}`);
+      const redirect = NextResponse.redirect(to);
+      response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+      redirect.headers.set("Cache-Control", "no-store");
+      return redirect;
+    }
+    // A lookup error lets the request through without caching, so the check runs again next time.
+    if (accepted) {
+      response.cookies.set(TERMS_COOKIE, termsCookieValue(userId), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 365 });
+    }
+  }
+
   if (isAdmin) {
-    const userId = claims?.sub;
     if (!userId) return notFound();
     const { data: profile } = await supabase.from("profiles").select("role, status").eq("id", userId).maybeSingle();
     if (!profile || profile.status === "banned" || (profile.role !== "moderator" && profile.role !== "admin")) return notFound();

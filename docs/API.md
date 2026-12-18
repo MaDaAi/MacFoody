@@ -30,6 +30,10 @@ Signed-in only. Downloads the user's community data (profile, reviews, photos, v
 
 Signed-in only, same-origin only, body `{"confirm":"DELETE"}`. Deletes uploaded photos and the auth user; all rows cascade. Needs `SUPABASE_SERVICE_ROLE_KEY` on the server.
 
+## `POST /api/terms`
+
+Body `{ "version": "YYYY-MM-DD" }` (must equal the current terms version, else 409). Records that the signed-in user accepted it. Until they do, pages redirect to `/terms/updated?next=…` and member API routes return 403 with `code: "terms"`. Export and delete stay available.
+
 ## `POST /api/reviews`
 
 Signed-in, same-origin, account able to post. Body `{foodId, overall, taste, portion, value, body, visitedOn}` (stars 1–5 or null). Creates or updates the user's review of that dish; the dish name and location come from the catalogue. Text with swearing, slurs or sexual language is refused with `422`. Reviews can't be written to Supabase directly.

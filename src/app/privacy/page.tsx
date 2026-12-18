@@ -166,7 +166,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Changes</h2>
-      <p>If we make significant changes, we&apos;ll update this page and the date at the top. See also our <Link href="/terms">Terms of Use</Link>.</p>
+      <p>If we make significant changes, we&apos;ll update this page and the date at the top. If you have an account, we&apos;ll show you a summary of what changed and ask you to accept the new version before you keep using it; if you don&apos;t, you can download your data or delete your account. See also our <Link href="/terms">Terms of Use</Link>.</p>
     </Prose>
   );
 }

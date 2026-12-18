@@ -50,7 +50,7 @@ export default function TermsPage() {
 
       <h2>7. Changes and ending</h2>
       <p>
-        We may change these terms or the service. If changes are significant we&apos;ll note them here with a new date and ask you to accept them the next time you sign in. You can stop using MacFoody and delete your account at any time from your profile.
+        We may change these terms or the service. If changes are significant we&apos;ll note them here with a new date, show you a summary of what changed, and ask you to accept them before you keep using your account. If you don&apos;t agree, you can sign out, download your data or delete your account. You can stop using MacFoody and delete your account at any time from your profile.
       </p>
 
       <h2>8. Governing law</h2>
