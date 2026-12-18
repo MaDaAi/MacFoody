@@ -64,3 +64,6 @@ data/.tmp-*
 # supabase cli
 supabase/.temp/
 supabase/.branches/
+
+# Temporary on-campus menu sync log
+local-sync.log
