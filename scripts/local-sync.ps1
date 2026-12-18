@@ -22,6 +22,8 @@ function Write-Log([string]$message) {
 }
 
 function Invoke-Git {
+  # Windows PowerShell turns any stderr line (even a warning) into an error under "Stop"; rely on the exit code instead.
+  $ErrorActionPreference = "Continue"
   & git -C $repo @args 2>&1 | Out-String
   if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed" }
 }
@@ -47,9 +49,11 @@ try {
   # 3. Run the same ingestion the GitHub workflow runs.
   Push-Location (Join-Path $repo "ingestion")
   try {
+    $ErrorActionPreference = "Continue"
     $output = & python -m macfoody_ingest --data-dir ../data 2>&1 | Out-String
     $code = $LASTEXITCODE
   } finally {
+    $ErrorActionPreference = "Stop"
     Pop-Location
   }
   $summary = ($output -split "`n" | Where-Object { $_ -match '^\{"status"' } | Select-Object -Last 1)
@@ -60,7 +64,8 @@ try {
   }
 
   # 4. Commit and push only if the data changed, with the same author and message as the GitHub bot.
-  $changes = & git -C $repo status --porcelain -- data
+  # Only real status lines ("XY path"), not line-ending warnings git prints alongside them.
+  $changes = (Invoke-Git status --porcelain -- data) -split "`r?`n" | Where-Object { $_ -match '^[ MADRCU?!]{2} \S' }
   if (-not $changes) {
     Write-Log "No data changes. $summary"
     exit 0
@@ -76,7 +81,7 @@ try {
       $null = Invoke-Git pull --quiet --rebase origin main
       $null = Invoke-Git push --quiet origin HEAD:main
     } catch {
-      $null = & git -C $repo rebase --abort 2>&1
+      try { $null = Invoke-Git rebase --abort } catch { }
       $null = Invoke-Git reset --quiet --hard origin/main
       Write-Log "Push failed; will retry next run."
       exit 1
