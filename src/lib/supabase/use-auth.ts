@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
 import { getBrowserSupabase } from "./browser";
+import { thumbPath } from "./config";
 
 export interface MyProfile {
   id: string;
@@ -49,4 +50,9 @@ export function useAuth() {
 export function photoUrl(path: string): string {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   return `${base}/storage/v1/object/public/review-photos/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+/** The small version of an approved photo, for lists and previews. */
+export function photoThumbUrl(path: string): string {
+  return photoUrl(thumbPath(path));
 }

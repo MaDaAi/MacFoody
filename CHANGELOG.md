@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - The language filter now also catches words hidden with invisible characters or accents, more insults and self-harm taunts ("kys"), and no longer blocks food words such as shiitake, cumin and Jongga kimchi.
+- Review lists load small thumbnails and open the full photo on tap, and stored photos are smaller (1280 px), so pages load faster and use far less data.
 - Photos can only be deleted through the app (so approved files never stay online after their review is gone), the public photo folder can't be listed, and new photo rows default to waiting for approval.
 - Server functions run in Montréal (yul1), next to the database.
 - The student badge now says "@mcmaster.ca email".

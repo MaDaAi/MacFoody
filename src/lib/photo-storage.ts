@@ -2,12 +2,9 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { PENDING_PHOTO_BUCKET, PHOTO_BUCKET } from "./supabase/config";
+import { PENDING_PHOTO_BUCKET, PHOTO_BUCKET, thumbPath } from "./supabase/config";
 
-/** "<uid>/<review>/<name>.webp" → its thumbnail path. */
-export function thumbPath(path: string): string {
-  return path.replace(/\.(webp|jpe?g)$/, "_thumb.$1");
-}
+export { thumbPath };
 
 /** Remove a photo and its thumbnail from both buckets (missing files are ignored). */
 export async function removePhotoFiles(admin: SupabaseClient, paths: string[]): Promise<void> {

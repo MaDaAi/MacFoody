@@ -2,6 +2,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
 import { cleanPhoto, PhotoRejected, sniffImage } from "@/lib/photo-server";
+import { PHOTO_MAX_SIDE, THUMB_MAX_SIDE, thumbPath } from "@/lib/supabase/config";
 
 async function makeImage(format: "jpeg" | "png" | "webp", width = 800, height = 600): Promise<Buffer> {
   return sharp({ create: { width, height, channels: 3, background: { r: 200, g: 120, b: 40 } } })
@@ -28,10 +29,10 @@ describe("cleanPhoto", () => {
     const out = await cleanPhoto(await makeImage(format, 3000, 2000));
     expect(sniffImage(out.full)).toBe("webp");
     expect(sniffImage(out.thumb)).toBe("webp");
-    expect(out.width).toBe(1600);
-    expect(out.height).toBe(1067);
+    expect(out.width).toBe(PHOTO_MAX_SIDE);
+    expect(out.height).toBe(Math.round((PHOTO_MAX_SIDE * 2000) / 3000));
     const thumbMeta = await sharp(out.thumb).metadata();
-    expect(Math.max(thumbMeta.width!, thumbMeta.height!)).toBe(480);
+    expect(Math.max(thumbMeta.width!, thumbMeta.height!)).toBe(THUMB_MAX_SIDE);
   });
 
   it("refuses a script renamed to .jpg", async () => {
@@ -75,5 +76,12 @@ describe("cleanPhoto", () => {
   it("refuses empty and oversized uploads", async () => {
     await expect(cleanPhoto(Buffer.alloc(0))).rejects.toBeInstanceOf(PhotoRejected);
     await expect(cleanPhoto(Buffer.alloc(5 * 1024 * 1024, 1))).rejects.toBeInstanceOf(PhotoRejected);
+  });
+});
+
+describe("thumbPath", () => {
+  it("names the thumbnail next to the photo", () => {
+    expect(thumbPath("a/b/photo.webp")).toBe("a/b/photo_thumb.webp");
+    expect(thumbPath("a/b/old.jpg")).toBe("a/b/old_thumb.jpg");
   });
 });

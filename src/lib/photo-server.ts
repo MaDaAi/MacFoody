@@ -2,6 +2,8 @@ import "server-only";
 
 import sharp, { type Metadata } from "sharp";
 
+import { PHOTO_MAX_SIDE, PHOTO_QUALITY, THUMB_MAX_SIDE, THUMB_QUALITY } from "./supabase/config";
+
 /**
  * Server-side photo check. Whatever the browser sends, we only keep pixels:
  * 1. the first bytes must be a real JPEG, PNG or WebP signature (so a script,
@@ -53,8 +55,8 @@ export async function cleanPhoto(input: Buffer): Promise<CleanPhoto> {
 
   try {
     const base = sharp(input, opts).rotate(); // apply EXIF orientation, then forget the EXIF
-    const full = await base.clone().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true });
-    const thumb = await base.clone().resize(480, 480, { fit: "inside", withoutEnlargement: true }).webp({ quality: 75 }).toBuffer();
+    const full = await base.clone().resize(PHOTO_MAX_SIDE, PHOTO_MAX_SIDE, { fit: "inside", withoutEnlargement: true }).webp({ quality: PHOTO_QUALITY }).toBuffer({ resolveWithObject: true });
+    const thumb = await base.clone().resize(THUMB_MAX_SIDE, THUMB_MAX_SIDE, { fit: "inside", withoutEnlargement: true }).webp({ quality: THUMB_QUALITY }).toBuffer();
     return { full: full.data, thumb, width: full.info.width, height: full.info.height };
   } catch {
     throw new PhotoRejected("That file isn't a readable photo.");

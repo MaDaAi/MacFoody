@@ -11,6 +11,20 @@ export const PHOTO_BUCKET = "review-photos";
 export const PENDING_PHOTO_BUCKET = "review-photos-pending";
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 export const MAX_PHOTOS_PER_REVIEW = 4;
+/**
+ * Stored photo sizes. The full photo opens when someone taps a thumbnail;
+ * lists only load the thumbnail. Keeping both small stretches the storage and
+ * download (egress) allowances of the hosting plan.
+ */
+export const PHOTO_MAX_SIDE = 1280;
+export const PHOTO_QUALITY = 78;
+export const THUMB_MAX_SIDE = 480;
+export const THUMB_QUALITY = 70;
+
+/** "<uid>/<review>/<name>.webp" → its thumbnail path. */
+export function thumbPath(path: string): string {
+  return path.replace(/\.(webp|jpe?g)$/, "_thumb.$1");
+}
 
 /**
  * Session cookie hardening. Supabase's SSR helpers need JavaScript access to

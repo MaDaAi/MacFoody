@@ -3,10 +3,13 @@
 /**
  * Prepare a user photo for upload:
  * - checks it really decodes as an image (not just the file extension)
- * - resizes to at most 1600 px and re-encodes as WebP, which drops EXIF
+ * - resizes to at most PHOTO_MAX_SIDE px and re-encodes as WebP, which drops EXIF
  *   metadata such as GPS location and camera serial numbers
- * - produces a 480 px thumbnail
+ * - produces a thumbnail for the preview
+ * The server checks and re-encodes the photo again; this keeps the upload small.
  */
+import { PHOTO_MAX_SIDE, THUMB_MAX_SIDE } from "./supabase/config";
+
 export const ACCEPTED_INPUT = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
 export const MAX_INPUT_BYTES = 15 * 1024 * 1024;
 export const MAX_OUTPUT_BYTES = 4 * 1024 * 1024; // the server accepts up to 4 MB
@@ -43,10 +46,10 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     throw new Error("That file isn't a readable image.");
   }
   try {
-    let full = await encode(bitmap, 1600, 0.82);
-    if (full.blob.size > MAX_OUTPUT_BYTES) full = await encode(bitmap, 1200, 0.7);
+    let full = await encode(bitmap, PHOTO_MAX_SIDE, 0.82);
+    if (full.blob.size > MAX_OUTPUT_BYTES) full = await encode(bitmap, 1024, 0.7);
     if (full.blob.size > MAX_OUTPUT_BYTES) throw new Error("That photo is too detailed to compress under 4 MB.");
-    const thumb = await encode(bitmap, 480, 0.75);
+    const thumb = await encode(bitmap, THUMB_MAX_SIDE, 0.75);
     return { full: full.blob, thumb: thumb.blob, width: full.w, height: full.h };
   } finally {
     bitmap.close();

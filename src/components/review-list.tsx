@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { wilsonLowerBound } from "@/lib/ratings";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
-import { photoUrl, useAuth } from "@/lib/supabase/use-auth";
+import { photoThumbUrl, photoUrl, useAuth } from "@/lib/supabase/use-auth";
 import { relativeTime } from "@/lib/time";
 import { ReportButton } from "./report-button";
 import { Stars } from "./stars";
@@ -163,7 +163,7 @@ export function ReviewList({ foodId, userId, limit = 30, showFood = false }: { f
               {r.photos.map((p) => (
                 <li key={p.id} className="shrink-0">
                   <a href={photoUrl(p.path)} target="_blank" rel="noopener noreferrer">
-                    <Image src={photoUrl(p.path)} alt={`Photo of ${r.food_name} by ${r.username}`} width={160} height={120} className="h-28 w-36 rounded-xl object-cover" unoptimized />
+                    <Image src={photoThumbUrl(p.path)} alt={`Photo of ${r.food_name} by ${r.username}`} width={160} height={120} className="h-28 w-36 rounded-xl object-cover" unoptimized />
                   </a>
                 </li>
               ))}
