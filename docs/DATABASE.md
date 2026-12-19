@@ -26,10 +26,10 @@ Schema: [`supabase/migrations/`](../supabase/migrations/) (`20261210000000_init.
 - `private.is_moderator()`, `private.is_admin()`, `private.can_post()` are `security definer` helpers used by policies. They live in a schema that isn't exposed through the API, so they can't be called via `/rest/v1/rpc`.
 - Trigger functions can't be executed directly by API roles.
 - Users can't change their own `role`, `status` or `verified_student` (trigger `protect_profile_fields`).
-- Reviews: anyone reads published ones; authors read their own; only the server (service role, via `/api/reviews`) inserts or edits them, after the language filter; moderators can change status. One review per user per dish (`unique (user_id, food_id)`).
-- Profiles: signed-in clients can't change `username`, `display_name` or `bio` (trigger `protect_profile_fields`); `/api/profile` does, after the language filter.
+- Reviews: anyone reads published ones; authors read their own; only the server (service role, via `/api/reviews`) inserts, edits or deletes them, after the language and link filters; moderators can change status. One review per user per dish (`unique (user_id, food_id)`).
+- Profiles: signed-in clients can't change `username`, `display_name` or `bio` (trigger `protect_profile_fields`); `/api/profile` does, after the language and link filters.
 - Votes: no voting on your own review.
-- Photos: only the server uploads. New photos go to the private `review-photos-pending` bucket with `review_photos.status = 'pending'` and become public (moved to `review-photos`) only when a moderator approves them. Hidden photos move back to the private bucket; removed ones are deleted. Both buckets accept WebP only, up to 5 MB.
+- Photos: only the server uploads. New photos go to the private `review-photos-pending` bucket with `review_photos.status = 'pending'` and become public (moved to `review-photos`) only when a moderator approves them. Hidden photos move back to the private bucket; removed ones are deleted. Both buckets accept WebP only, up to 5 MB. Neither bucket can be listed or written by clients; approved photos are served only by their public URL. Photo rows default to `pending` and can only be deleted by the server, which removes the files too.
 - Reports: anyone signed in can file; only moderators read others' reports.
 - Rate limits in the database: 10 reviews, 30 photos, 20 reports per user per hour.
 - Every moderation action is copied into `audit_log` by trigger.

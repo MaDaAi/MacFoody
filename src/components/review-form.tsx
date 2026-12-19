@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/cn";
 import { prepareImage, type PreparedImage } from "@/lib/image";
-import { BLOCKED_LANGUAGE_MESSAGE, hasBlockedLanguage } from "@/lib/moderation";
+import { publicTextProblem } from "@/lib/moderation";
 import { screenPhoto, warmPhotoScreen } from "@/lib/photo-screen";
 import { MAX_PHOTOS_PER_REVIEW } from "@/lib/supabase/config";
 import type { useAuth } from "@/lib/supabase/use-auth";
@@ -115,8 +115,9 @@ function Form({ foodId, auth }: { foodId: string; foodName: string; locationSlug
       setError("Please choose an overall rating.");
       return;
     }
-    if (hasBlockedLanguage(body)) {
-      setError(BLOCKED_LANGUAGE_MESSAGE);
+    const problem = publicTextProblem(body);
+    if (problem) {
+      setError(problem);
       return;
     }
     setBusy(true);

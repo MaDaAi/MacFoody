@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
 import { getFoods } from "@/lib/data";
-import { BLOCKED_LANGUAGE_MESSAGE, hasBlockedLanguage } from "@/lib/moderation";
+import { publicTextProblem } from "@/lib/moderation";
 import { isSameOrigin, rateLimit } from "@/lib/security";
 import { requireMember } from "@/lib/supabase/admin";
 
@@ -20,7 +20,7 @@ const Body = z.object({
 /**
  * Create or update the signed-in member's review of a dish.
  * Reviews are only written here (the database refuses direct client writes),
- * so the language filter can't be skipped.
+ * so the language and link filters can't be skipped.
  */
 export async function POST(req: NextRequest) {
   if (!isSameOrigin(req)) return NextResponse.json({ error: "Bad origin." }, { status: 403 });
@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: "Please check the review and try again." }, { status: 400 });
   const r = parsed.data;
   const text = r.body?.trim() || null;
-  if (hasBlockedLanguage(text)) return NextResponse.json({ error: BLOCKED_LANGUAGE_MESSAGE, field: "body" }, { status: 422 });
+  const problem = publicTextProblem(text);
+  if (problem) return NextResponse.json({ error: problem, field: "body" }, { status: 422 });
 
   // Dish name and location come from our own catalogue, never from the request.
   const food = (await getFoods()).foods[r.foodId];

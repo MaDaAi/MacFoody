@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 
-import { BLOCKED_LANGUAGE_MESSAGE, hasBlockedLanguage } from "@/lib/moderation";
+import { BLOCKED_LANGUAGE_MESSAGE, hasBlockedLanguage, publicTextProblem } from "@/lib/moderation";
 import { isSameOrigin, rateLimit } from "@/lib/security";
 import { requireMember } from "@/lib/supabase/admin";
 
@@ -24,7 +24,9 @@ export async function PATCH(req: NextRequest) {
   const { username, showBadges } = parsed.data;
   const displayName = parsed.data.displayName || null;
   const bio = parsed.data.bio || null;
-  if ([username.replace(/_/g, " "), displayName, bio].some(hasBlockedLanguage)) return NextResponse.json({ error: BLOCKED_LANGUAGE_MESSAGE }, { status: 422 });
+  if (hasBlockedLanguage(username.replace(/_/g, " ")) || hasBlockedLanguage(username)) return NextResponse.json({ error: BLOCKED_LANGUAGE_MESSAGE }, { status: 422 });
+  const problem = publicTextProblem(displayName) ?? publicTextProblem(bio);
+  if (problem) return NextResponse.json({ error: problem }, { status: 422 });
 
   const { error } = await member.admin.from("profiles").update({ username, display_name: displayName, bio, show_badges: showBadges }).eq("id", member.userId);
   if (error) return NextResponse.json({ error: error.code === "23505" ? "That username is taken." : "Couldn't save." }, { status: error.code === "23505" ? 409 : 500 });

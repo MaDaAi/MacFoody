@@ -36,7 +36,7 @@ Body `{ "version": "YYYY-MM-DD", "agreed": true, "age13": true }` (both flags re
 
 ## `POST /api/reviews`
 
-Signed-in, same-origin, account able to post. Body `{foodId, overall, taste, portion, value, body, visitedOn}` (stars 1–5 or null). Creates or updates the user's review of that dish; the dish name and location come from the catalogue. Text with swearing, slurs or sexual language is refused with `422`. Reviews can't be written to Supabase directly.
+Signed-in, same-origin, account able to post. Body `{foodId, overall, taste, portion, value, body, visitedOn}` (stars 1–5 or null). Creates or updates the user's review of that dish; the dish name and location come from the catalogue. Text with swearing, slurs, sexual language, self-harm taunts, links, email addresses or phone numbers is refused with `422`. Reviews can't be written to Supabase directly.
 
 ## `DELETE /api/reviews/{id}`
 
@@ -52,7 +52,7 @@ Moderators only (404 for everyone else). `GET` lists pending photos with 10-minu
 
 ## `PATCH /api/profile`
 
-Signed-in, same-origin. Body `{username, displayName, bio, showBadges}`. Username, display name and bio go through the language filter and can only be changed here.
+Signed-in, same-origin. Body `{username, displayName, bio, showBadges}`. Username, display name and bio go through the language filter (display name and bio also the link/contact filter) and can only be changed here.
 
 ## `GET /auth/callback?code=…&next=/path`
 
