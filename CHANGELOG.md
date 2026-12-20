@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- "Today at Mac" card: the first time you open the home page each day (only when today's menu is in), a short card shows how many dishes are on, how many places are open now, and two picks. "Don't show this again" turns it off; Settings can turn it back on.
 - Food log rings: swipe between calories, protein, carbs and fat (or tap the dots). "Show more nutrients" lists saturated fat, cholesterol, sodium, fibre, sugar, vitamin C, calcium and iron; sodium, sugar and saturated fat goals count as limits ("over limit" instead of "goal reached").
 - Food log shows how the day is going at a glance: a calorie ring ("kcal left" against your goal) and protein, carbs and fat bars, with a shortcut to set goals when none are set.
 
@@ -25,6 +26,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Menu sync on GitHub no longer fails for minutes when McMaster's menu site can't be reached from outside campus; it skips in seconds and picks up again on its own once the site is reachable.
 - The phone status bar now switches colour as soon as you change light/dark mode, without a refresh.
 - The first card in the home page rows no longer sits flush against the screen edge.
 - Phones no longer zoom in when you tap the search bar or any other text field, and the page can no longer be swiped sideways.

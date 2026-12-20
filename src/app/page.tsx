@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { DailyWelcome, type WelcomePick } from "@/components/daily-welcome";
 import { DataSourceStamp } from "@/components/data-source-stamp";
 import { FoodCard, FoodRail } from "@/components/food-card";
 import { PersonalRail } from "@/components/personal-rail";
@@ -48,9 +49,17 @@ export default async function ExplorePage() {
     days: hoursAround(hoursDoc?.locations[l.slug]?.days, today),
   }));
   const renderedAt = new Date().toISOString();
+  const pick = (i: (typeof items)[number], why: string): WelcomePick => ({ id: i.id, name: i.name, where: i.locationName, priceCents: i.priceCents, why });
+  const picks: WelcomePick[] = [
+    ...(value[0] ? [pick(value[0].item, "Most protein per dollar")] : []),
+    ...(fresh[0] ? [pick(fresh[0], "New today")] : topRated[0] ? [pick(topRated[0].item, "Top rated")] : []),
+  ];
 
   return (
     <div className="space-y-8">
+      {!day.isFallback && items.length > 0 && (
+        <DailyWelcome date={day.date} dateLabel={new Date(`${day.date}T12:00:00Z`).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })} dishes={items.length} fresh={items.filter((i) => i.firstSeen === day.date).length} cheap={items.filter((i) => i.priceCents != null && i.priceCents <= 800).length} spots={spots.map((x) => x.days)} picks={picks} />
+      )}
       <h1 className="font-display text-2xl font-extrabold tracking-tight">{day.isFallback ? "Latest menu" : "Today's menu"}</h1>
 
       {day.isFallback && day.items.length > 0 && (

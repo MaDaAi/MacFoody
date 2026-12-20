@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { clearStore, migrate, setStore, updatePrefs, useHydrated, useStore } from "@/lib/store";
 import { SignOutButton } from "./account";
+import { WELCOME_KEY } from "./daily-welcome";
 import { chooseTheme } from "./theme";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Card, Notice, Skeleton } from "./ui";
@@ -19,6 +20,34 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint?: stri
       </span>
       <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[var(--primary)]" />
     </label>
+  );
+}
+
+/** The once-a-day "Today at Mac" card; "Don't show this again" on the card turns this off. */
+function WelcomeToggle() {
+  const [on, setOn] = useState(() => {
+    try {
+      return localStorage.getItem(WELCOME_KEY) !== "off";
+    } catch {
+      return true;
+    }
+  });
+  return (
+    <Toggle
+      label="Daily welcome card"
+      hint="A quick look at today's menu the first time you open the app each day."
+      checked={on}
+      onChange={(v) => {
+        try {
+          // Back on: clear the key so it can show again (today's card shows next time you open the home page).
+          if (v) localStorage.removeItem(WELCOME_KEY);
+          else localStorage.setItem(WELCOME_KEY, "off");
+        } catch {
+          /* storage blocked */
+        }
+        setOn(v);
+      }}
+    />
   );
 }
 
@@ -48,6 +77,9 @@ export function SettingsView() {
               </label>
             ))}
           </div>
+        </div>
+        <div className="py-1">
+          <WelcomeToggle />
         </div>
         <div className="py-2">
           <Link href="/settings/dietary" className="block py-2 text-sm font-semibold text-primary hover:underline">
