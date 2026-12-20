@@ -46,6 +46,14 @@ try {
   $null = Invoke-Git fetch --quiet origin main
   $null = Invoke-Git reset --quiet --hard origin/main
 
+  # 2b. The task fires every hour so a PC that was asleep catches up quickly. A full sync (and push)
+  # happens at the usual three slots; other hours only sync when today's menu is still missing.
+  $torontoNow = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, "Eastern Standard Time")
+  $todayFile = Join-Path $repo ("data\menus\{0:yyyy-MM-dd}.json" -f $torontoNow)
+  if ((Test-Path $todayFile) -and (@(6, 11, 16) -notcontains $torontoNow.Hour)) {
+    exit 0
+  }
+
   # 3. Run the same ingestion the GitHub workflow runs.
   Push-Location (Join-Path $repo "ingestion")
   try {
