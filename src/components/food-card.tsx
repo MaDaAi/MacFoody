@@ -99,5 +99,5 @@ export function FoodGrid({ children, view = "grid" }: { children: React.ReactNod
 }
 
 export function FoodRail({ children }: { children: React.ReactNode }) {
-  return <div className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [&>*]:w-72 [&>*]:shrink-0 [&>*]:snap-start">{children}</div>;
+  return <div className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [&>*]:w-72 [&>*]:shrink-0 [&>*]:snap-start">{children}</div>;
 }

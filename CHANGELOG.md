@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Food log rings: swipe between calories, protein, carbs and fat (or tap the dots). "Show more nutrients" lists saturated fat, cholesterol, sodium, fibre, sugar, vitamin C, calcium and iron; sodium, sugar and saturated fat goals count as limits ("over limit" instead of "goal reached").
 - Food log shows how the day is going at a glance: a calorie ring ("kcal left" against your goal) and protein, carbs and fat bars, with a shortcut to set goals when none are set.
 
 ### Changed
@@ -14,6 +15,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- The phone status bar now switches colour as soon as you change light/dark mode, without a refresh.
+- The first card in the home page rows no longer sits flush against the screen edge.
 - Phones no longer zoom in when you tap the search bar or any other text field, and the page can no longer be swiped sideways.
 
 - "We've updated our terms" screen: after a significant change to the Terms of Use, Privacy Policy or Community Guidelines, signed-in people see what changed, with links to the full documents, and must agree before using their account again. Anyone who doesn't agree can sign out, download their data or delete their account.

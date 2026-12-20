@@ -22,8 +22,13 @@ function syncThemeColor() {
   const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   if (!bg) return;
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+    if (m.content === bg && !m.hasAttribute("media")) return;
     m.removeAttribute("media");
     m.content = bg;
+    // iOS Safari ignores a changed content value until the tag is re-inserted,
+    // so move the same element back into place to make it re-read the colour.
+    const parent = m.parentNode;
+    if (parent) parent.insertBefore(m, m.nextSibling);
   });
 }
 

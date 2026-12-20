@@ -20,7 +20,7 @@ export function Diary({ store }: { store: Store }) {
   const [adding, setAdding] = useState(false);
   const [editingGoals, setEditingGoals] = useState(false);
   const entries = store.diary.filter((e) => e.date === date);
-  const total = sumNutrition(entries.map((e) => e.nutrition)).values;
+  const totals = sumNutrition(entries.map((e) => e.nutrition));
   // Only show meal headings when the user actually tagged something.
   const tagged = entries.some((e) => e.meal && e.meal !== GENERAL_MEAL);
   const order = [...MEAL_TAGS, ...new Set(entries.map((e) => e.meal).filter((m) => m && m !== GENERAL_MEAL && !(MEAL_TAGS as readonly string[]).includes(m))), GENERAL_MEAL];
@@ -58,7 +58,7 @@ export function Diary({ store }: { store: Store }) {
       </div>
 
       <Card className="p-5">
-        <DaySummary totals={total} goals={store.goals} hideCalories={store.prefs.hideCalories} onSetGoals={() => setEditingGoals(true)} />
+        <DaySummary totals={totals} goals={store.goals} hideCalories={store.prefs.hideCalories} onSetGoals={() => setEditingGoals(true)} />
         {editingGoals ? (
           <GoalsForm store={store} onDone={() => setEditingGoals(false)} />
         ) : (
