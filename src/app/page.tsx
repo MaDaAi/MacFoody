@@ -4,6 +4,7 @@ import { DailyWelcome, type WelcomePick } from "@/components/daily-welcome";
 import { DataSourceStamp } from "@/components/data-source-stamp";
 import { FoodCard, FoodRail } from "@/components/food-card";
 import { PersonalRail } from "@/components/personal-rail";
+import { TrySomethingNew } from "@/components/try-something-new";
 import { Notice, SectionHeader } from "@/components/ui";
 import { OpenNowRail } from "@/components/open-status";
 import { getHours, getMenuDay } from "@/lib/data";
@@ -71,6 +72,8 @@ export default async function ExplorePage() {
       </nav>
 
       <PersonalRail />
+
+      <TrySomethingNew />
 
       <section>
         <SectionHeader title="Open now" href="/locations" linkLabel="All locations" />

@@ -100,9 +100,11 @@ export function recommend(
         reasons.push(`Fits today's remaining budget at $${(item.priceCents / 100).toFixed(2)}`);
         break;
       case "new_to_try":
-        if (tried.has(item.id)) continue;
-        score = (item.firstSeen === opts.today ? 10 : 0) + (rating ?? 3.5);
-        reasons.push(item.firstSeen === opts.today ? "New on the menu today" : "Something you haven't logged yet");
+        // A random real dish (not a side or add-on) that changes every day, skipping what the user already eats.
+        if (tried.has(item.id) || item.priceCents == null || item.priceCents < 400) continue;
+        if (!item.nutritionSuspect && item.nutrition.calories != null && item.nutrition.calories < 250) continue;
+        score = dailyRandom(opts.today ?? item.date, item.id);
+        reasons.push(item.firstSeen === opts.today ? "New on the menu today" : tried.size ? "You haven't logged this yet" : "Today's random pick");
         break;
       case "for_you":
       default:
@@ -126,7 +128,36 @@ export function recommend(
     if (item.priceCents == null) score -= 1;
     recs.push({ item, score, reasons: [...new Set(reasons)], warnings });
   }
-  return recs.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name)).slice(0, opts.limit ?? 12);
+  recs.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
+  return (category === "new_to_try" ? spreadOut(recs) : recs).slice(0, opts.limit ?? 12);
+}
+
+/** At most two picks per location up front, so a random row isn't five grab-and-go salads from one café. */
+function spreadOut(recs: Recommendation[]): Recommendation[] {
+  const seen = new Map<string, number>();
+  const first: Recommendation[] = [];
+  const later: Recommendation[] = [];
+  for (const r of recs) {
+    const n = seen.get(r.item.locationSlug) ?? 0;
+    seen.set(r.item.locationSlug, n + 1);
+    (n < 2 ? first : later).push(r);
+  }
+  return [...first, ...later];
+}
+
+/** A stable number in [0, 1) for a dish on a given day, so the pick changes daily but not on every reload. */
+export function dailyRandom(day: string, id: string): number {
+  let h = 0x811c9dc5;
+  for (const ch of `${day}:${id}`) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 0x01000193);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0) / 2 ** 32;
 }
 
 function label(tag: DietaryTag): string {

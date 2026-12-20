@@ -201,4 +201,14 @@ describe("recommendations", () => {
     const items = [item({ id: "lo", priceCents: 1000, nutrition: { protein_g: 10 } }), item({ id: "hi", priceCents: 500, nutrition: { protein_g: 30 } })];
     expect(recommend(items, prefs, "best_value")[0].item.id).toBe("hi");
   });
+  it("try something new skips tried dishes and sides, and reshuffles by day", () => {
+    const items = Array.from({ length: 20 }, (_, n) => item({ id: `d${n}`, priceCents: 900, nutrition: { calories: 600 } }));
+    items.push(item({ id: "gravy", priceCents: 150, nutrition: { calories: 80 } }));
+    const ids = (today: string) => recommend(items, prefs, "new_to_try", { triedIds: ["d0"], today, limit: 20 }).map((r) => r.item.id);
+    const a = ids("2026-12-20");
+    expect(a).not.toContain("d0");
+    expect(a).not.toContain("gravy");
+    expect(a).toEqual(ids("2026-12-20"));
+    expect(a).not.toEqual(ids("2026-12-21"));
+  });
 });

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- "Try something new" row on the home page: dishes from today's menu you haven't logged, bought or saved, in a new random order every day (at most two per location at the front, no sides or add-ons). Diet and allergen settings still apply.
 - First-open agreement for people using MacFoody without an account: two unticked boxes (read and agree to the Terms, Privacy Policy and Guidelines; 13 or older) before the app can be used, shown again when the terms change. Legal pages stay readable before agreeing.
 - "Today at Mac" card: the first time you open the home page each day (only when today's menu is in), a short card shows three picks: most protein per dollar, most filling for the price, and the cheapest full meal. "Don't show this again" turns it off; Settings can turn it back on.
 - Food log rings: swipe between calories, protein, carbs and fat (or tap the dots). "Show more nutrients" lists saturated fat, cholesterol, sodium, fibre, sugar, vitamin C, calcium and iron; sodium, sugar and saturated fat goals count as limits ("over limit" instead of "goal reached").
