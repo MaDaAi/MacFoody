@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Food log shows how the day is going at a glance: a calorie ring ("kcal left" against your goal) and protein, carbs and fat bars, with a shortcut to set goals when none are set.
+
+### Changed
+
+- Food log is one list with a single "Add food" button. Breakfast, lunch, dinner and snack are optional tags (in the log dialog and the diary) instead of a required choice; untagged food is just logged for the day.
+
+### Fixed
+
+- Phones no longer zoom in when you tap the search bar or any other text field, and the page can no longer be swiped sideways.
+
 - "We've updated our terms" screen: after a significant change to the Terms of Use, Privacy Policy or Community Guidelines, signed-in people see what changed, with links to the full documents, and must agree before using their account again. Anyone who doesn't agree can sign out, download their data or delete their account.
 - Team section on the About page (Instagram, GitHub and LinkedIn).
 - New accounts agree to the Terms of Use, Privacy Policy and Community Guidelines on their own screen right after sign-up: two unticked boxes (read and agree; 13 or older) must be ticked before the account can be used. Signing in alone no longer counts as agreeing.

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkPlus, ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { BookmarkPlus, ChevronLeft, ChevronRight, Plus, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -10,21 +10,28 @@ import { setStore, uid, type DiaryEntry, type Store } from "@/lib/store";
 import { addDays, campusToday, formatDateLabel } from "@/lib/time";
 import type { Nutrition } from "@/lib/types";
 import { Button, Card, EmptyState } from "../ui";
-
-const MEALS = ["breakfast", "lunch", "dinner", "snack"];
+import { DaySummary } from "./day-summary";
+import { GENERAL_MEAL, MEAL_TAGS, MealTagPicker } from "./meal-tag";
+import { GoalsForm } from "./nutrition";
 
 export function Diary({ store }: { store: Store }) {
   const today = campusToday();
   const [date, setDate] = useState(today);
-  const [adding, setAdding] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [editingGoals, setEditingGoals] = useState(false);
   const entries = store.diary.filter((e) => e.date === date);
-  const meals = [...new Set([...MEALS, ...entries.map((e) => e.meal)])];
   const total = sumNutrition(entries.map((e) => e.nutrition)).values;
+  // Only show meal headings when the user actually tagged something.
+  const tagged = entries.some((e) => e.meal && e.meal !== GENERAL_MEAL);
+  const order = [...MEAL_TAGS, ...new Set(entries.map((e) => e.meal).filter((m) => m && m !== GENERAL_MEAL && !(MEAL_TAGS as readonly string[]).includes(m))), GENERAL_MEAL];
+  const groups = tagged
+    ? order.map((meal) => ({ meal, list: entries.filter((e) => (e.meal || GENERAL_MEAL) === meal) })).filter((g) => g.list.length > 0)
+    : [{ meal: GENERAL_MEAL, list: entries }];
 
-  function saveMeal(meal: string) {
-    const items = entries.filter((e) => e.meal === meal);
+  function saveMeal(meal: string, items: DiaryEntry[]) {
     if (!items.length) return;
-    const name = prompt("Name this saved meal", `${meal[0].toUpperCase()}${meal.slice(1)} combo`);
+    const suggested = meal === GENERAL_MEAL ? "My usual" : `${meal[0].toUpperCase()}${meal.slice(1)} combo`;
+    const name = prompt("Name this saved meal", suggested);
     if (!name) return;
     setStore((s) => ({
       ...s,
@@ -49,41 +56,65 @@ export function Diary({ store }: { store: Store }) {
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
-      <p className="text-center text-sm text-muted">
-        <span className="cal">{Math.round(total.calories ?? 0)} kcal · </span>
-        {Math.round(total.protein_g ?? 0)} g protein · {Math.round(total.carbohydrate_g ?? 0)} g carbs · {Math.round(total.fat_g ?? 0)} g fat
-      </p>
 
-      {meals.map((meal) => {
-        const list = entries.filter((e) => e.meal === meal);
-        return (
-          <Card key={meal} className="p-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold capitalize">{meal}</h3>
-              <div className="flex gap-1">
-                {list.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={() => saveMeal(meal)} aria-label={`Save ${meal} as a meal`}>
-                    <BookmarkPlus className="h-4 w-4" />
-                  </Button>
-                )}
-                <Button variant="ghost" size="sm" onClick={() => setAdding(adding === meal ? null : meal)}>
-                  <Plus className="h-4 w-4" aria-hidden /> Add
-                </Button>
-              </div>
-            </div>
-            {adding === meal && <AddFood store={store} date={date} meal={meal} onDone={() => setAdding(null)} />}
-            {list.length === 0 ? (
-              <p className="mt-1 text-sm text-muted">Nothing logged.</p>
-            ) : (
-              <ul className="mt-2 divide-y divide-border">
+      <Card className="p-5">
+        <DaySummary totals={total} goals={store.goals} hideCalories={store.prefs.hideCalories} onSetGoals={() => setEditingGoals(true)} />
+        {editingGoals ? (
+          <GoalsForm store={store} onDone={() => setEditingGoals(false)} />
+        ) : (
+          (store.goals.calories || store.goals.protein_g || store.goals.carbohydrate_g || store.goals.fat_g) && (
+            <button type="button" onClick={() => setEditingGoals(true)} className="mt-4 inline-flex min-h-6 items-center text-xs font-semibold text-primary hover:underline">
+              Change goals
+            </button>
+          )
+        )}
+      </Card>
+
+      <Card className="p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-semibold">{entries.length ? `What you ate (${entries.length})` : "What you ate"}</h3>
+          <div className="flex items-center gap-1">
+            {!tagged && entries.length > 1 && (
+              <Button variant="ghost" size="sm" onClick={() => saveMeal(GENERAL_MEAL, entries)} aria-label="Save these as a meal">
+                <BookmarkPlus className="h-4 w-4" />
+              </Button>
+            )}
+            <Button size="sm" variant={adding ? "secondary" : "primary"} onClick={() => setAdding((a) => !a)}>
+              {adding ? <X className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />} {adding ? "Close" : "Add food"}
+            </Button>
+          </div>
+        </div>
+        {adding && <AddFood store={store} date={date} onDone={() => setAdding(false)} />}
+        {entries.length === 0 ? (
+          <p className="mt-2 text-sm text-muted">
+            Nothing logged {date === today ? "today" : "this day"}. Tap <strong>Log</strong> on any dish, or{" "}
+            <Link href="/search" className="inline-flex min-h-6 items-center font-semibold text-primary hover:underline">
+              find something to eat
+            </Link>
+            .
+          </p>
+        ) : (
+          groups.map(({ meal, list }) => (
+            <section key={meal} className="mt-3">
+              {tagged && (
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-semibold uppercase tracking-wide text-muted">{meal === GENERAL_MEAL ? "Other" : meal}</h4>
+                  {list.length > 1 && (
+                    <Button variant="ghost" size="sm" onClick={() => saveMeal(meal, list)} aria-label={meal === GENERAL_MEAL ? "Save these as a meal" : `Save ${meal} as a meal`}>
+                      <BookmarkPlus className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
+              )}
+              <ul className="divide-y divide-border">
                 {list.map((e) => (
                   <EntryRow key={e.id} e={e} />
                 ))}
               </ul>
-            )}
-          </Card>
-        );
-      })}
+            </section>
+          ))
+        )}
+      </Card>
     </div>
   );
 }
@@ -128,7 +159,8 @@ function EntryRow({ e }: { e: DiaryEntry }) {
   );
 }
 
-function AddFood({ store, date, meal, onDone }: { store: Store; date: string; meal: string; onDone: () => void }) {
+function AddFood({ store, date, onDone }: { store: Store; date: string; onDone: () => void }) {
+  const [meal, setMeal] = useState<string>(GENERAL_MEAL);
   const [tab, setTab] = useState<"recent" | "saved" | "custom">("recent");
   const [name, setName] = useState("");
   const [vals, setVals] = useState({ calories: "", protein_g: "", carbohydrate_g: "", fat_g: "" });
@@ -138,8 +170,9 @@ function AddFood({ store, date, meal, onDone }: { store: Store; date: string; me
     setStore((s) => ({ ...s, diary: [...s.diary, { ...entry, id: uid(), date, meal, loggedAt: new Date().toISOString() }] }));
 
   return (
-    <div className="mt-3 rounded-xl bg-surface-2 p-3">
-      <div role="tablist" className="mb-3 flex gap-1 text-sm">
+    <div className="mt-3 space-y-3 rounded-xl bg-surface-2 p-3">
+      <MealTagPicker value={meal} onChange={setMeal} />
+      <div role="tablist" className="flex gap-1 text-sm">
         {(["recent", "saved", "custom"] as const).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} type="button" onClick={() => setTab(t)} className={cn("rounded-full px-3 py-1 capitalize", tab === t ? "bg-surface font-semibold" : "text-muted")}>
             {t === "saved" ? "Saved meals" : t === "custom" ? "Custom food" : "Recent"}
@@ -221,7 +254,7 @@ function AddFood({ store, date, meal, onDone }: { store: Store; date: string; me
           </div>
           <p className="text-xs text-muted">Leave a value blank if you don&apos;t know it. We never guess.</p>
           <Button type="submit" size="sm">
-            Add to {meal}
+            {meal === GENERAL_MEAL ? "Add" : `Add to ${meal}`}
           </Button>
         </form>
       )}

@@ -13,6 +13,7 @@ import { campusToday } from "@/lib/time";
 import { buildTransaction, currentBalances } from "@/lib/tracker";
 import type { MenuItem } from "@/lib/types";
 import { Button, Notice, buttonClass } from "./ui";
+import { GENERAL_MEAL, MealTagPicker } from "./tracker/meal-tag";
 
 export function FavouriteButton({ id, name, locationSlug, locationName, withLabel = false }: { id: string; name: string; locationSlug: string; locationName: string; withLabel?: boolean }) {
   const store = useStore();
@@ -85,13 +86,6 @@ const METHODS: { value: PaymentMethod; label: string }[] = [
   { value: "cash", label: "Cash" },
 ];
 
-/** Pick the diary meal from the dish's meal period, or from the time of day for all-day items. */
-function defaultMeal(periods: MenuItem["mealPeriods"]): string {
-  if (periods.length === 1 && periods[0] !== "all_day" && periods[0] !== "late_night") return periods[0];
-  const h = new Date().getHours();
-  return h < 11 ? "breakfast" : h < 16 ? "lunch" : h < 21 ? "dinner" : "snack";
-}
-
 function nowLocalInput(): string {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -119,7 +113,7 @@ function LogDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   const [mode, setMode] = useState<LogMode>("both");
   const [servings, setServings] = useState(1);
   const [qty, setQty] = useState(1);
-  const [meal, setMeal] = useState(() => defaultMeal(item.mealPeriods));
+  const [meal, setMeal] = useState<string>(GENERAL_MEAL);
   const [method, setMethod] = useState<PaymentMethod>(defaultMethod);
   const [taxable, setTaxable] = useState(true);
   const [initialAt] = useState(nowLocalInput);
@@ -240,16 +234,8 @@ function LogDialog({ item, onClose }: { item: MenuItem; onClose: () => void }) {
           </label>
 
           {effectiveMode !== "buy" && (
-            <div className="grid grid-cols-2 gap-3">
-              <label className="block text-sm">
-                <span className="font-semibold">Meal</span>
-                <select value={meal} onChange={(e) => setMeal(e.target.value)} className="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3">
-                  <option value="breakfast">Breakfast</option>
-                  <option value="lunch">Lunch</option>
-                  <option value="dinner">Dinner</option>
-                  <option value="snack">Snack</option>
-                </select>
-              </label>
+            <div className="space-y-3">
+              <MealTagPicker value={meal} onChange={setMeal} />
               <label className="block text-sm">
                 <span className="font-semibold">Servings eaten</span>
                 <input type="number" min={0.25} max={10} step={0.25} value={servings} onChange={(e) => setServings(Math.max(0.25, Number(e.target.value) || 1))} className="mt-1 h-11 w-full rounded-xl border border-border bg-bg px-3" />

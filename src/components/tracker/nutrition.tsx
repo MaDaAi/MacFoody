@@ -126,7 +126,7 @@ export function NutritionDashboard({ store }: { store: Store }) {
   );
 }
 
-function GoalsForm({ store, onDone }: { store: Store; onDone: () => void }) {
+export function GoalsForm({ store, onDone }: { store: Store; onDone: () => void }) {
   const [goals, setGoals] = useState<NutritionGoals>(store.goals);
   const v = validateGoals(goals, { under18: store.prefs.under18 });
   return (

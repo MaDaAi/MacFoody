@@ -147,3 +147,26 @@ input[type="radio"]:not(.sr-only) {
   min-width: 1.5rem;
   min-height: 1.5rem;
 }
+
+/*
+ * Phones: iOS zooms the page in when a text field under 16px gets focus and
+ * then stays zoomed. Keep form fields at 16px on touch screens so that never
+ * happens. Pinch-to-zoom still works (we never set maximum-scale).
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* No double-tap zoom on buttons and links; also drops the 300ms tap delay. */
+html {
+  touch-action: manipulation;
+}
+
+/* Nothing should push the page sideways and make it swipe left and right. */
+body {
+  overflow-x: clip;
+}
