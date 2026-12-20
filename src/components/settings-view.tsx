@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { clearStore, migrate, setStore, updatePrefs, useHydrated, useStore } from "@/lib/store";
 import { SignOutButton } from "./account";
-import { useEffectiveTheme } from "./theme";
+import { chooseTheme } from "./theme";
 import { useAuth } from "@/lib/supabase/use-auth";
 import { Button, Card, Notice, Skeleton } from "./ui";
 
@@ -26,7 +26,6 @@ export function SettingsView() {
   const store = useStore();
   const hydrated = useHydrated();
   const [msg, setMsg] = useState<string | null>(null);
-  const theme = useEffectiveTheme();
   if (!hydrated) return <Skeleton className="h-96 w-full" />;
   const { prefs } = store;
 
@@ -35,11 +34,17 @@ export function SettingsView() {
       <Card className="divide-y divide-border px-5">
         <div className="py-4">
           <h2 className="font-display text-lg font-bold">Appearance</h2>
-          <div role="radiogroup" aria-label="Theme" className="mt-2 flex gap-2">
-            {(["light", "dark"] as const).map((t) => (
-              <label key={t} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm capitalize ${theme === t ? "border-primary bg-primary-soft font-semibold text-primary" : "border-border"}`}>
-                <input type="radio" name="theme" className="sr-only" checked={theme === t} onChange={() => updatePrefs({ theme: t })} />
-                {t}
+          <div role="radiogroup" aria-label="Theme" className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                ["system", "Match my phone"],
+                ["light", "Light"],
+                ["dark", "Dark"],
+              ] as const
+            ).map(([t, label]) => (
+              <label key={t} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${prefs.theme === t ? "border-primary bg-primary-soft font-semibold text-primary" : "border-border"}`}>
+                <input type="radio" name="theme" className="sr-only" checked={prefs.theme === t} onChange={() => chooseTheme(t)} />
+                {label}
               </label>
             ))}
           </div>

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { cn } from "@/lib/cn";
-import { NUTRIENT_LABELS, macroSplit, progress, sumNutrition, validateGoals, type GoalCategory, type NutritionGoals } from "@/lib/nutrition";
+import { NUTRIENT_LABELS, sumNutrition, validateGoals, type GoalCategory, type NutritionGoals } from "@/lib/nutrition";
 import { setStore, type Store } from "@/lib/store";
 import { addDays, campusToday } from "@/lib/time";
 import type { NutrientKey } from "@/lib/types";
@@ -20,81 +20,37 @@ const CATEGORIES: [GoalCategory, string][] = [
   ["custom", "Custom"],
 ];
 
-export function NutritionDashboard({ store }: { store: Store }) {
+/** Last 7 days: averages, a macro chart and the most logged foods. Today lives in the food log above. */
+export function WeekSummary({ store }: { store: Store }) {
   const today = campusToday();
   const hideCal = store.prefs.hideCalories;
-  const [editing, setEditing] = useState(false);
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(today, i - 6)), [today]);
-  const todayTotals = sumNutrition(store.diary.filter((e) => e.date === today).map((e) => e.nutrition));
   const weekly = days.map((d) => {
     const t = sumNutrition(store.diary.filter((e) => e.date === d).map((e) => e.nutrition)).values;
     return { day: d.slice(5), protein: Math.round(t.protein_g ?? 0), carbs: Math.round(t.carbohydrate_g ?? 0), fat: Math.round(t.fat_g ?? 0), calories: Math.round(t.calories ?? 0) };
   });
   const loggedDays = days.filter((d) => store.diary.some((e) => e.date === d)).length;
   const avg = (k: "protein" | "carbs" | "fat" | "calories") => (loggedDays ? Math.round(weekly.reduce((s, w) => s + w[k], 0) / loggedDays) : null);
-  const split = macroSplit(todayTotals.values);
   const frequent = useMemo(() => {
     const m = new Map<string, number>();
     store.diary.forEach((e) => m.set(e.name, (m.get(e.name) ?? 0) + 1));
-    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
   }, [store.diary]);
-  const g = store.goals;
-  const keys = GOAL_KEYS.filter((k) => !(hideCal && k === "calories"));
+  if (loggedDays === 0) return null;
 
   return (
-    <div className="space-y-6">
-      <Notice>MacFoody isn&apos;t a medical app. Nutrition values come from McMaster&apos;s published data; for personal advice, talk to a registered dietitian. You can turn tracking off or hide calories in Settings.</Notice>
-
-      <Card className="p-5">
-        <div className="flex items-center justify-between">
-          <h3 className="font-display text-lg font-bold">Today</h3>
-          <Button variant="secondary" size="sm" onClick={() => setEditing((e) => !e)}>
-            {editing ? "Close" : "Set goals"}
-          </Button>
-        </div>
-        {editing && <GoalsForm store={store} onDone={() => setEditing(false)} />}
-        <ul className="mt-4 space-y-3">
-          {keys.map((k) => {
-            const v = todayTotals.values[k];
-            const goal = g[k];
-            const p = progress(v, goal);
-            return (
-              <li key={k} className={cn(k === "calories" && "cal")}>
-                <div className="flex justify-between text-sm">
-                  <span>{NUTRIENT_LABELS[k].label}</span>
-                  <span className="tabular-nums text-muted">
-                    <strong className="text-text">{Math.round(v ?? 0)}</strong>
-                    {goal ? ` / ${goal}` : ""} {NUTRIENT_LABELS[k].unit}
-                    {todayTotals.incomplete.includes(k) && " *"}
-                  </span>
-                </div>
-                {p != null && (
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuenow={Math.round(p * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`${NUTRIENT_LABELS[k].label} progress`}>
-                    <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, p * 100)}%` }} />
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        {todayTotals.incomplete.length > 0 && <p className="mt-2 text-xs text-muted">* Some foods didn&apos;t list this value, so the total may be higher.</p>}
-        {split && (
-          <p className="mt-4 text-sm text-muted">
-            Energy split today: protein {Math.round(split.protein * 100)}% · carbs {Math.round(split.carbs * 100)}% · fat {Math.round(split.fat * 100)}%
-          </p>
-        )}
-      </Card>
-
+    <section className="space-y-4">
+      <h2 className="font-display text-lg font-bold">This week</h2>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {!hideCal && <Stat className="cal" label="Avg calories (7d)" value={avg("calories") ?? "—"} hint={`${loggedDays} days logged`} />}
-        <Stat label="Avg protein (7d)" value={avg("protein") != null ? `${avg("protein")} g` : "—"} />
-        <Stat label="Avg carbs (7d)" value={avg("carbs") != null ? `${avg("carbs")} g` : "—"} />
-        <Stat label="Avg fat (7d)" value={avg("fat") != null ? `${avg("fat")} g` : "—"} />
+        {!hideCal && <Stat className="cal" label="Avg calories" value={avg("calories") ?? "—"} hint={`${loggedDays} of 7 days logged`} />}
+        <Stat label="Avg protein" value={`${avg("protein")} g`} />
+        <Stat label="Avg carbs" value={`${avg("carbs")} g`} />
+        <Stat label="Avg fat" value={`${avg("fat")} g`} />
       </div>
 
       <Card className="p-5">
-        <h3 className="font-display text-lg font-bold">Macros this week</h3>
-        <div className="mt-3 h-56" role="img" aria-label="Stacked bars of grams of protein, carbs and fat per day">
+        <h3 className="font-semibold">Macros by day</h3>
+        <div className="mt-3 h-52" role="img" aria-label="Stacked bars of grams of protein, carbs and fat per day">
           <ResponsiveContainer>
             <BarChart data={weekly} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
@@ -109,12 +65,12 @@ export function NutritionDashboard({ store }: { store: Store }) {
         </div>
       </Card>
 
-      {frequent.length > 0 && (
+      {frequent.length > 1 && (
         <Card className="p-5">
-          <h3 className="font-display text-lg font-bold">Most logged</h3>
+          <h3 className="font-semibold">You eat these the most</h3>
           <ul className="mt-2 space-y-1 text-sm">
             {frequent.map(([name, n]) => (
-              <li key={name} className="flex justify-between">
+              <li key={name} className="flex justify-between gap-2">
                 <span className="truncate">{name}</span>
                 <span className="text-muted">{n}×</span>
               </li>
@@ -122,7 +78,7 @@ export function NutritionDashboard({ store }: { store: Store }) {
           </ul>
         </Card>
       )}
-    </div>
+    </section>
   );
 }
 

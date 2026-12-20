@@ -4,7 +4,8 @@ import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { formatRanges, openStateOn, type HoursByDate, type OpenState } from "@/lib/hours";
-import type { DiningLocation } from "@/lib/locations";
+import { BUILDINGS, distanceMetres, walkingMinutes, type DiningLocation } from "@/lib/locations";
+import { updatePrefs, useHydrated, useStore } from "@/lib/store";
 import { campusToday } from "@/lib/time";
 import { useNow } from "@/lib/use-now";
 import { Badge, Card, EmptyState } from "./ui";
@@ -76,12 +77,35 @@ export function OpenNowRail({ spots, at }: { spots: OpenSpot[]; at: string }) {
 export function LocationsList({ rows, at }: { rows: { loc: DiningLocation; days: HoursByDate; dishes: number }[]; at: string }) {
   const now = useLiveNow(at);
   const today = campusToday(now);
+  const { prefs } = useStore();
+  const hydrated = useHydrated();
+  // "I'm near" is a building picked by hand and kept on this device. No location permission.
+  const near = BUILDINGS.find((b) => b.code === (hydrated ? prefs.building : null)) ?? null;
+  const walk = (loc: DiningLocation) => (near && !loc.offCampus ? walkingMinutes(distanceMetres(near.lat, near.lng, loc.approxLat, loc.approxLng)) : null);
   const live = rows
-    .map((r) => ({ ...r, state: openStateOn(r.days, now) }))
-    .sort((a, b) => Number(b.state.state === "open") - Number(a.state.state === "open") || Number(b.loc.hasOfficialMenu) - Number(a.loc.hasOfficialMenu) || a.loc.name.localeCompare(b.loc.name));
+    .map((r) => ({ ...r, state: openStateOn(r.days, now), mins: walk(r.loc) }))
+    .sort(
+      (a, b) =>
+        Number(b.state.state === "open") - Number(a.state.state === "open") ||
+        (a.mins ?? 999) - (b.mins ?? 999) ||
+        Number(b.loc.hasOfficialMenu) - Number(a.loc.hasOfficialMenu) ||
+        a.loc.name.localeCompare(b.loc.name),
+    );
   return (
+    <div className="space-y-4">
+      <label className="flex items-center gap-3 text-sm">
+        <span className="shrink-0 font-semibold">I&apos;m near</span>
+        <select value={near?.code ?? ""} onChange={(e) => updatePrefs({ building: e.target.value || null })} className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface px-3">
+          <option value="">Anywhere on campus</option>
+          {BUILDINGS.map((b) => (
+            <option key={b.code} value={b.code}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+      </label>
     <ul className="grid gap-3 md:grid-cols-2">
-      {live.map(({ loc, days, dishes, state }) => (
+      {live.map(({ loc, days, dishes, state, mins }) => (
         <li key={loc.slug}>
           <Card className="flex h-full flex-col gap-2 p-4">
             <div className="flex items-start justify-between gap-2">
@@ -89,11 +113,13 @@ export function LocationsList({ rows, at }: { rows: { loc: DiningLocation; days:
                 <Link href={`/locations/${loc.slug}`} className="font-display text-lg font-bold hover:underline">
                   {loc.name}
                 </Link>
-                <p className="text-xs text-muted">{loc.building}</p>
+                <p className="text-xs text-muted">
+                  {loc.building}
+                  {mins != null && ` · ~${mins} min walk`}
+                </p>
               </div>
               <Badge tone={tone(state)}>{state.label}</Badge>
             </div>
-            <p className="text-sm text-muted">{loc.description}</p>
             <div className="mt-auto flex flex-wrap items-center gap-2 pt-1 text-xs text-muted">
               <span>Today: {formatRanges(days[today])}</span>
               {loc.hasOfficialMenu ? (
@@ -109,5 +135,6 @@ export function LocationsList({ rows, at }: { rows: { loc: DiningLocation; days:
         </li>
       ))}
     </ul>
+    </div>
   );
 }

@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test.describe("explore", () => {
   test("homepage shows today's menu summary and navigation", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Eat smarter at Mac.");
-    await expect(page.getByText(/dishes across \d+ dining locations/)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^(Today's|Latest) menu$/);
+    await expect(page.getByRole("navigation", { name: "Quick filters" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Tracker" }).first()).toBeAttached();
     await expect(page.getByText("not affiliated with McMaster University", { exact: false }).first()).toBeVisible();
   });
@@ -103,7 +103,7 @@ test.describe("location menu", () => {
 });
 
 test.describe("pages", () => {
-  for (const path of ["/locations", "/map", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/terms", "/guidelines", "/about"]) {
+  for (const path of ["/locations", "/community", "/favourites", "/compare", "/settings", "/settings/dietary", "/privacy", "/terms", "/guidelines", "/about"]) {
     test(`${path} renders`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBeLessThan(400);

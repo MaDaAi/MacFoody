@@ -74,7 +74,7 @@ export function PersonalRail() {
       <Link href="/settings/dietary" className="flex items-center gap-3 rounded-2xl border border-dashed border-border bg-surface p-4 text-sm hover:border-primary">
         <SlidersHorizontal className="h-5 w-5 text-primary" aria-hidden />
         <span>
-          <strong>Set your dietary profile</strong> to get personalised picks that always respect your restrictions.
+          <strong>Halal, vegetarian or allergies?</strong> Set it once and we&apos;ll pick for you.
         </span>
       </Link>
     );
@@ -82,7 +82,7 @@ export function PersonalRail() {
   return (
     <>
       <section>
-        <SectionHeader title="Picked for you" subtitle="Based on your dietary profile and favourites" href="/settings/dietary" linkLabel="Edit profile" />
+        <SectionHeader title="Picked for you" href="/settings/dietary" linkLabel="Edit" />
         {recs == null ? (
           <div className="flex gap-3 overflow-hidden">
             {[0, 1, 2].map((i) => (
@@ -101,7 +101,7 @@ export function PersonalRail() {
       </section>
       {budgetRecs && budgetRecs.length > 0 && budgetLeft != null && (
         <section>
-          <SectionHeader title="Within today's budget" subtitle={`You have $${(budgetLeft / 100).toFixed(2)} left for today`} href="/tracker" linkLabel="Tracker" />
+          <SectionHeader title={`Within today's $${(budgetLeft / 100).toFixed(2)}`} href="/tracker" linkLabel="Tracker" />
           <FoodRail>
             {budgetRecs.map((r) => (
               <FoodCard key={r.item.id} item={r.item} stats={r.stats ?? undefined} reasons={r.reasons} warnings={r.warnings} />

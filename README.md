@@ -38,7 +38,7 @@ MacFoody is an independent student project. It is **not affiliated with, endorse
 
 | Feature | What MacFoody offers |
 | --- | --- |
-| **Campus food discovery** | Daily published menus, prices, dining locations, station hours, open/closed status, favourites and a campus map with building-based sorting. |
+| **Campus food discovery** | Daily published menus, prices, dining locations, station hours, open/closed status, favourites, and an "I'm near" building picker that sorts places by walking time. |
 | **Smart search** | Natural-language queries, saved filters and personalised recommendations. Search by price, nutrients, dietary labels, ingredients/allergens, location and serving time. Strict mode excludes dishes with missing relevant information. |
 | **Meal comparison** | Detailed dish pages with nutrition, ingredients, dietary classifications, price history and reviews. Compare up to four dishes side by side. |
 | **Meal-plan budgeting** | Manually enter a TouchNet balance, log purchases, view daily spending estimates, reconcile transactions and forecast the remaining balance. Supports residence, commuter and custom budgets, with CSV import/export. |

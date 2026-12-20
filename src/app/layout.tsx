@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { BottomNav, Sidebar } from "@/components/nav";
 import { ServiceWorker } from "@/components/service-worker";
-import { THEME_BOOT_SCRIPT, ThemeSync, ThemeToggle } from "@/components/theme";
+import { THEME_BOOT_SCRIPT, ThemeSync } from "@/components/theme";
 import { HeaderAccount } from "@/components/account";
 import { HeaderLead } from "@/components/back-button";
 import { SearchBar } from "@/components/search-bar";
@@ -53,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
                 <HeaderLead />
                 <SearchBar />
-                <ThemeToggle />
                 <HeaderAccount />
               </div>
             </header>

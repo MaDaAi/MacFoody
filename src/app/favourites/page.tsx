@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Favourites" };
 export default function FavouritesPage() {
   return (
     <div>
-      <PageHeader title="Favourites" subtitle="Saved dishes, and whether they're on today's menu." />
+      <PageHeader title="Favourites" />
       <FavouritesList />
     </div>
   );

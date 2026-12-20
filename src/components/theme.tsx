@@ -1,9 +1,8 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useEffect } from "react";
 
-import { STORAGE_KEY, updatePrefs, useHydrated, useStore } from "@/lib/store";
+import { STORAGE_KEY, updatePrefs, useHydrated, useStore, type Theme } from "@/lib/store";
 
 /**
  * Runs before paint (inlined in <head>) to apply the saved theme and the
@@ -51,28 +50,12 @@ export function ThemeSync() {
   return null;
 }
 
-/** The theme actually showing: an explicit choice, or the device setting until the user picks one. */
-export function useEffectiveTheme(): "light" | "dark" {
-  const { prefs } = useStore();
-  const hydrated = useHydrated();
-  if (!hydrated) return "light";
-  if (prefs.theme === "light" || prefs.theme === "dark") return prefs.theme;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-export function ThemeToggle() {
-  const theme = useEffectiveTheme();
-  const next = theme === "dark" ? "light" : "dark";
-  const Icon = theme === "dark" ? Moon : Sun;
-  return (
-    <button
-      type="button"
-      onClick={() => updatePrefs({ theme: next })}
-      className="grid h-10 w-10 place-items-center rounded-full border border-border bg-surface text-muted hover:text-text"
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
-    >
-      <Icon className="h-5 w-5" aria-hidden />
-    </button>
-  );
+/**
+ * Change the theme from Settings. Safari on iOS 26 takes its top-bar colour
+ * from the page when it loads and ignores theme-color changes after that, so
+ * reload once the choice is saved (it is stored synchronously).
+ */
+export function chooseTheme(theme: Theme) {
+  updatePrefs({ theme });
+  window.location.reload();
 }

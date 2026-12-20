@@ -14,7 +14,7 @@ const STACK_KEY = "macfoody:nav-stack";
 
 /** Where "Back" goes when there is no in-app page to return to (opened from a link or a fresh launch). */
 export function parentOf(pathname: string): string {
-  if (pathname.startsWith("/locations/") || pathname === "/map") return "/locations";
+  if (pathname.startsWith("/locations/")) return "/locations";
   if (pathname.startsWith("/review") || pathname.startsWith("/u/")) return "/community";
   if (pathname.startsWith("/settings") || pathname === "/favourites" || pathname === "/compare") return "/profile";
   return "/";

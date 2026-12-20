@@ -11,6 +11,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Home page: the big banner is gone. It now opens with a plain "Today's menu" heading, quick filters and the food rows, with shorter titles and no extra explanations. The duplicate "Dining locations" grid and the community promo card were removed.
+- Tracker has three tabs that fit on a phone: Money, History and Food. Food combines the food log and the weekly nutrition view; old #diary and #nutrition links still work.
+- Profile shows your name, bio and badge with an "Edit profile" button; the edit form opens only when needed. Sign out, export and delete account sit in a collapsed "Account" section.
+- Light/dark mode moved to Settings (with a "Match my phone" option); the header button is gone.
+- "I'm near" building picker moved onto the Locations list, which sorts open places by walking time.
+
+### Removed
+
+- Campus map page (`/map`) and its schematic drawing.
+
 - Food log is one list with a single "Add food" button. Breakfast, lunch, dinner and snack are optional tags (in the log dialog and the diary) instead of a required choice; untagged food is just logged for the day.
 
 ### Fixed

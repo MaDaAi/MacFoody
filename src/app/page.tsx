@@ -1,10 +1,9 @@
-import { ArrowRight, Leaf, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 import { DataSourceStamp } from "@/components/data-source-stamp";
 import { FoodCard, FoodRail } from "@/components/food-card";
 import { PersonalRail } from "@/components/personal-rail";
-import { Card, Notice, SectionHeader } from "@/components/ui";
+import { Notice, SectionHeader } from "@/components/ui";
 import { OpenNowRail } from "@/components/open-status";
 import { getHours, getMenuDay } from "@/lib/data";
 import { hoursAround } from "@/lib/hours";
@@ -51,36 +50,14 @@ export default async function ExplorePage() {
   const renderedAt = new Date().toISOString();
 
   return (
-    <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-[1.6rem] bg-[linear-gradient(135deg,#86204f_0%,#681538_55%,#4a0e28_100%)] px-6 py-8 text-white shadow-card md:px-10 md:py-10">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#f7ad45]/25 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-1 left-0 h-1.5 w-full bg-[#f7ad45]" aria-hidden />
-        <p className="text-sm font-semibold text-[#f7ad45]">{formatDateLabel(day.date, today)} on campus</p>
-        <h1 className="mt-1 max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight md:text-5xl">
-          Eat smarter at <span className="text-[#f7ad45]">Mac</span>.
-        </h1>
-        <p className="mt-3 max-w-xl text-sm text-white/85 md:text-base">
-          {items.length > 0
-            ? `${items.length.toLocaleString()} dishes across ${locationCounts.size} dining locations today, with prices, nutrition and allergens from McMaster's official nutrition site.`
-            : "Today's menus haven't been published yet."}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link href="/search" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#f7ad45] px-4 text-sm font-bold text-[#3d2600] hover:bg-[#ffc677]">
-            Browse today&apos;s menu <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <Link href="/tracker" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/40 px-4 text-sm font-bold text-white hover:bg-white/10">
-            Plan my meal budget
-          </Link>
-        </div>
-      </section>
+    <div className="space-y-8">
+      <h1 className="font-display text-2xl font-extrabold tracking-tight">{day.isFallback ? "Latest menu" : "Today's menu"}</h1>
 
       {day.isFallback && day.items.length > 0 && (
-        <Notice tone="warning" title="Showing an older menu">
-          Today&apos;s menu couldn&apos;t be loaded, so this is the menu for {formatDateLabel(day.date, today)}. It may be outdated.
-        </Notice>
+        <Notice tone="warning">Today&apos;s menu isn&apos;t out yet. Showing the menu from {formatDateLabel(day.date, today)}.</Notice>
       )}
 
-      <nav aria-label="Quick filters" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
+      <nav aria-label="Quick filters" className="scrollbar-none -mx-4 -mt-4 flex gap-2 overflow-x-auto px-4">
         {QUICK_FILTERS.map((f) => (
           <Link key={f.label} href={f.href} className="shrink-0 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold shadow-card hover:border-accent-strong hover:bg-accent-soft">
             {f.label}
@@ -91,20 +68,20 @@ export default async function ExplorePage() {
       <PersonalRail />
 
       <section>
-        <SectionHeader title="Open right now" subtitle="Official hours from Hospitality Services" href="/locations" linkLabel="All locations" />
+        <SectionHeader title="Open now" href="/locations" linkLabel="All locations" />
         <OpenNowRail spots={spots} at={renderedAt} />
       </section>
 
       {topRated.length > 0 && (
-        <Rail title="Top rated by students" subtitle="Confidence-weighted, so one 5-star review can't top the list" href="/search?sort=rating" recs={topRated} ratings={ratings} />
+        <Rail title="Top rated" href="/search?sort=rating" recs={topRated} ratings={ratings} />
       )}
-      <Rail title="Best value" subtitle="Most protein per dollar on today's menu" href="/search?sort=protein_per_dollar" recs={value} ratings={ratings} />
-      <Rail title="Affordable picks" subtitle="Mains and snacks under $8" href="/search?price_max=8&sort=price_asc" recs={affordable} ratings={ratings} />
-      <Rail title="High protein" subtitle="25 g of protein or more" href="/search?protein_g_min=25&sort=protein_desc" recs={protein} ratings={ratings} />
+      <Rail title="Most protein per dollar" href="/search?sort=protein_per_dollar" recs={value} ratings={ratings} />
+      <Rail title="Under $8" href="/search?price_max=8&sort=price_asc" recs={affordable} ratings={ratings} />
+      <Rail title="High protein" href="/search?protein_g_min=25&sort=protein_desc" recs={protein} ratings={ratings} />
 
       {fresh.length > 0 && (
         <section>
-          <SectionHeader title="New on the menu" subtitle="First seen today" />
+          <SectionHeader title="New today" />
           <FoodRail>
             {fresh.map((i) => (
               <FoodCard key={i.id} item={i} stats={ratings.get(i.id)} />
@@ -113,36 +90,6 @@ export default async function ExplorePage() {
         </section>
       )}
 
-      <section>
-        <SectionHeader title="Dining locations" subtitle="Where today's food is" href="/locations" />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {LOCATIONS.filter((l) => l.hasOfficialMenu)
-            .sort((a, b) => (locationCounts.get(b.slug) ?? 0) - (locationCounts.get(a.slug) ?? 0))
-            .map((l) => (
-              <Link key={l.slug} href={`/locations/${l.slug}`} className="flex items-center justify-between rounded-2xl border border-border bg-surface p-4 hover:border-primary">
-                <div>
-                  <p className="font-semibold">{l.name}</p>
-                  <p className="text-xs text-muted">{l.building}</p>
-                </div>
-                <span className="text-sm font-bold text-primary">{locationCounts.get(l.slug) ?? 0}</span>
-              </Link>
-            ))}
-        </div>
-      </section>
-
-      <Card className="flex flex-col items-start gap-3 bg-surface-2 p-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex gap-3">
-          <Sparkles className="mt-1 h-5 w-5 text-primary" aria-hidden />
-          <div>
-            <p className="font-display text-lg font-bold">Know something we don&apos;t?</p>
-            <p className="text-sm text-muted">Review dishes, upload real photos and help other students decide.</p>
-          </div>
-        </div>
-        <Link href="/community" className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-on-primary">
-          <Leaf className="h-4 w-4" aria-hidden /> Visit the community
-        </Link>
-      </Card>
-
       <DataSourceStamp compact what="Menus, prices and nutrition" fetchedAt={day.fetchedAt} sourceUrl={day.sourceUrl} />
     </div>
   );
@@ -150,13 +97,11 @@ export default async function ExplorePage() {
 
 function Rail({
   title,
-  subtitle,
   href,
   recs,
   ratings,
 }: {
   title: string;
-  subtitle: string;
   href: string;
   recs: ReturnType<typeof recommend>;
   ratings: Awaited<ReturnType<typeof getRatingStats>>;
@@ -164,7 +109,7 @@ function Rail({
   if (!recs.length) return null;
   return (
     <section>
-      <SectionHeader title={title} subtitle={subtitle} href={href} />
+      <SectionHeader title={title} href={href} />
       <FoodRail>
         {recs.map((r) => (
           <FoodCard key={r.item.id} item={r.item} stats={ratings.get(r.item.id)} reasons={r.reasons} />

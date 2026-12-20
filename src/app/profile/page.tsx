@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Profile" };
 export default function ProfilePage() {
   return (
     <div>
-      <PageHeader title="Profile" subtitle="Your public community identity is separate from your private tracker." />
+      <PageHeader title="Profile" />
       <ProfileView />
     </div>
   );

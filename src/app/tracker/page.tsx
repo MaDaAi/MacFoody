@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Tracker" };
 export default function TrackerPage() {
   return (
     <div>
-      <PageHeader title="Tracker" subtitle="Meal plan, purchases and nutrition, kept private on this device." />
+      <PageHeader title="Tracker" />
       <Tracker />
     </div>
   );

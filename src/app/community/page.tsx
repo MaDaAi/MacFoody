@@ -37,7 +37,7 @@ export default async function CommunityPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Community" subtitle="Honest reviews and real photos from McMaster students." />
+      <PageHeader title="Community" />
       {!configured && (
         <Notice tone="warning" title="Community database not connected">
           Reviews, photos and votes need a Supabase project. See <code>docs/DEPLOYMENT.md</code> to connect one.

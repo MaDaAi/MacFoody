@@ -1,6 +1,4 @@
-import { Map as MapIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { DataSourceStamp } from "@/components/data-source-stamp";
 import { LocationsList } from "@/components/open-status";
@@ -23,11 +21,7 @@ export default async function LocationsPage() {
 
   return (
     <div>
-      <PageHeader title="Dining locations" subtitle={`${LOCATIONS.length} campus food spots`}>
-        <Link href="/map" className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-semibold hover:bg-surface-2">
-          <MapIcon className="h-4 w-4" aria-hidden /> Campus map
-        </Link>
-      </PageHeader>
+      <PageHeader title="Dining locations" />
       {hoursDoc && (
         <div className="-mt-3 mb-4">
           <DataSourceStamp compact what="Hours" fetchedAt={hoursDoc.fetchedAt} sourceUrl={hoursDoc.sourceUrl} serverDate={hoursDoc.retrieval?.serverDate} retrievedFrom={hoursDoc.retrieval?.url} />

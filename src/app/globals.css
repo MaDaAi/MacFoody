@@ -104,6 +104,8 @@ html {
 }
 
 body {
+  /* iOS 26 Safari tints its top bar from the page background, so set it here too. */
+  background: var(--bg);
   font-family: var(--font-sans);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);

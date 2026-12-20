@@ -13,7 +13,7 @@ import { Logo } from "./logo";
 
 const PRIMARY = [
   { href: "/", label: "Explore", icon: Compass, match: (p: string) => p === "/" || p.startsWith("/search") || p.startsWith("/food") },
-  { href: "/locations", label: "Locations", icon: MapPin, match: (p: string) => p.startsWith("/locations") || p.startsWith("/map") },
+  { href: "/locations", label: "Locations", icon: MapPin, match: (p: string) => p.startsWith("/locations") },
   { href: "/community", label: "Community", icon: MessagesSquare, match: (p: string) => p.startsWith("/community") || p.startsWith("/review") },
   { href: "/tracker", label: "Tracker", icon: Wallet, match: (p: string) => p.startsWith("/tracker") },
   { href: "/profile", label: "Profile", icon: UserRound, match: (p: string) => p.startsWith("/profile") || p.startsWith("/settings") },
