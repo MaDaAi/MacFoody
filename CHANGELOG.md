@@ -6,12 +6,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- "Today at Mac" card: the first time you open the home page each day (only when today's menu is in), a short card shows how many dishes are on, how many places are open now, and two picks. "Don't show this again" turns it off; Settings can turn it back on.
+- First-open agreement for people using MacFoody without an account: two unticked boxes (read and agree to the Terms, Privacy Policy and Guidelines; 13 or older) before the app can be used, shown again when the terms change. Legal pages stay readable before agreeing.
+- "Today at Mac" card: the first time you open the home page each day (only when today's menu is in), a short card shows three picks: most protein per dollar, most filling for the price, and the cheapest full meal. "Don't show this again" turns it off; Settings can turn it back on.
 - Food log rings: swipe between calories, protein, carbs and fat (or tap the dots). "Show more nutrients" lists saturated fat, cholesterol, sodium, fibre, sugar, vitamin C, calcium and iron; sodium, sugar and saturated fat goals count as limits ("over limit" instead of "goal reached").
 - Food log shows how the day is going at a glance: a calorie ring ("kcal left" against your goal) and protein, carbs and fat bars, with a shortcut to set goals when none are set.
 
 ### Changed
 
+- Menu sync runs on GitHub 7 times a day, every 3 hours from 00:05 Toronto time; the on-campus computer only steps in when GitHub falls behind. Data-only sync commits no longer run the full test suite (a weekly run still checks new dish names).
+- "Trending this fortnight" is now "Trending the last 2 weeks".
 - Home page: the big banner is gone. It now opens with a plain "Today's menu" heading, quick filters and the food rows, with shorter titles and no extra explanations. The duplicate "Dining locations" grid and the community promo card were removed.
 - Tracker has three tabs that fit on a phone: Money, History and Food. Food combines the food log and the weekly nutrition view; old #diary and #nutrition links still work.
 - Profile shows your name, bio and badge with an "Edit profile" button; the edit form opens only when needed. Sign out, export and delete account sit in a collapsed "Account" section.

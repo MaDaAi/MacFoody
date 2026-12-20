@@ -51,7 +51,7 @@ export default async function CommunityPage() {
         <aside className="space-y-4">
           <Card className="p-5">
             <h2 className="flex items-center gap-2 font-display text-lg font-bold">
-              <Flame className="h-5 w-5 text-primary" aria-hidden /> Trending this fortnight
+              <Flame className="h-5 w-5 text-primary" aria-hidden /> Trending the last 2 weeks
             </h2>
             {trendingList.length === 0 ? (
               <p className="mt-2 text-sm text-muted">Not enough recent reviews yet.</p>

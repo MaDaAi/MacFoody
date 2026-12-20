@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { TERMS_VERSION } from "./src/lib/legal";
+
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 export default defineConfig({
@@ -10,8 +12,20 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
-    // Most tests don't want the once-a-day welcome card in the way; welcome.spec.ts clears this.
-    storageState: { cookies: [], origins: [{ origin: `http://localhost:${PORT}`, localStorage: [{ name: "macfoody:welcome", value: "off" }] }] },
+    // Start as someone who already agreed to the terms and turned the daily card off;
+    // welcome.spec.ts starts from a fresh browser to test both dialogs.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: `http://localhost:${PORT}`,
+          localStorage: [
+            { name: "macfoody:welcome", value: "off" },
+            { name: "macfoody:agreed", value: TERMS_VERSION },
+          ],
+        },
+      ],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

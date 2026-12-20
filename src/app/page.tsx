@@ -49,16 +49,12 @@ export default async function ExplorePage() {
     days: hoursAround(hoursDoc?.locations[l.slug]?.days, today),
   }));
   const renderedAt = new Date().toISOString();
-  const pick = (i: (typeof items)[number], why: string): WelcomePick => ({ id: i.id, name: i.name, where: i.locationName, priceCents: i.priceCents, why });
-  const picks: WelcomePick[] = [
-    ...(value[0] ? [pick(value[0].item, "Most protein per dollar")] : []),
-    ...(fresh[0] ? [pick(fresh[0], "New today")] : topRated[0] ? [pick(topRated[0].item, "Top rated")] : []),
-  ];
+  const picks = welcomePicks(items);
 
   return (
     <div className="space-y-8">
       {!day.isFallback && items.length > 0 && (
-        <DailyWelcome date={day.date} dateLabel={new Date(`${day.date}T12:00:00Z`).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })} dishes={items.length} fresh={items.filter((i) => i.firstSeen === day.date).length} cheap={items.filter((i) => i.priceCents != null && i.priceCents <= 800).length} spots={spots.map((x) => x.days)} picks={picks} />
+        <DailyWelcome date={day.date} dateLabel={new Date(`${day.date}T12:00:00Z`).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })} picks={picks} />
       )}
       <h1 className="font-display text-2xl font-extrabold tracking-tight">{day.isFallback ? "Latest menu" : "Today's menu"}</h1>
 
@@ -126,4 +122,25 @@ function Rail({
       </FoodRail>
     </section>
   );
+}
+
+/**
+ * Three picks for the daily card, from real meals only (not toppings or sides):
+ * most protein per dollar, most filling for the price, and the cheapest full meal.
+ */
+function welcomePicks(items: Awaited<ReturnType<typeof getMenuDay>>["items"]): WelcomePick[] {
+  const meals = items.filter((i) => i.priceCents != null && i.priceCents >= 400 && (i.nutrition.calories ?? 0) >= 400);
+  const per = (i: (typeof meals)[number], v: number | null | undefined) => (v ?? 0) / (i.priceCents! / 100);
+  const used = new Set<string>();
+  const best = (list: typeof meals, score: (i: (typeof meals)[number]) => number, why: string): WelcomePick[] => {
+    const top = list.filter((i) => !used.has(i.id)).sort((a, b) => score(b) - score(a))[0];
+    if (!top) return [];
+    used.add(top.id);
+    return [{ id: top.id, name: top.name, where: top.locationName, priceCents: top.priceCents, why }];
+  };
+  return [
+    ...best(meals, (i) => per(i, i.nutrition.protein_g), "Most protein per dollar"),
+    ...best(meals, (i) => per(i, i.nutrition.calories), "Most filling for the price"),
+    ...best(meals.filter((i) => (i.nutrition.calories ?? 0) >= 500 && (i.nutrition.protein_g ?? 0) >= 20), (i) => -i.priceCents!, "Cheapest full meal"),
+  ];
 }

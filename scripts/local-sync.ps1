@@ -1,4 +1,4 @@
-# Temporary menu sync from a computer on the McMaster campus network.
+# Backup menu sync from a computer on the McMaster campus network (GitHub Actions is primary).
 #
 # Since December 2026 the MacNutrition menu report only answers inside McMaster's network, so the
 # GitHub Actions sync times out. This script does the same job as .github/workflows/sync-menus.yml:
@@ -46,11 +46,13 @@ try {
   $null = Invoke-Git fetch --quiet origin main
   $null = Invoke-Git reset --quiet --hard origin/main
 
-  # 2b. The task fires every hour so a PC that was asleep catches up quickly. A full sync (and push)
-  # happens at the usual three slots; other hours only sync when today's menu is still missing.
+  # 2b. Backup only. GitHub's sync runs every 3 hours; this PC steps in only when today's menu is
+  # missing or the data on GitHub is more than 3.5 hours old (GitHub couldn't reach the site).
   $torontoNow = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, "Eastern Standard Time")
   $todayFile = Join-Path $repo ("data\menus\{0:yyyy-MM-dd}.json" -f $torontoNow)
-  if ((Test-Path $todayFile) -and (@(6, 11, 16) -notcontains $torontoNow.Hour)) {
+  $lastDataCommit = [int64]((Invoke-Git log -1 --format=%ct origin/main -- data).Trim())
+  $ageHours = ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - $lastDataCommit) / 3600
+  if ((Test-Path $todayFile) -and $ageHours -lt 3.5) {
     exit 0
   }
 

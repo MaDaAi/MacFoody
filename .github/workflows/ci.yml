@@ -3,7 +3,13 @@ name: CI
 on:
   push:
     branches: [main]
+    # Menu-sync commits only touch data/ (up to 7 a day); they deploy on Vercel without a full CI run.
+    paths-ignore: ["data/**"]
   pull_request:
+  schedule:
+    # Weekly run so new dish names are still checked against the review filters (tests/unit/moderation.test.ts).
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read

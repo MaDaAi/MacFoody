@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { BottomNav, Sidebar } from "@/components/nav";
 import { ServiceWorker } from "@/components/service-worker";
+import { FirstRunAgreement } from "@/components/first-run-agreement";
 import { THEME_BOOT_SCRIPT, ThemeSync } from "@/components/theme";
 import { HeaderAccount } from "@/components/account";
 import { HeaderLead } from "@/components/back-button";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ThemeSync />
+        <FirstRunAgreement />
         <ServiceWorker />
         <div className="flex min-h-dvh">
           <Sidebar />

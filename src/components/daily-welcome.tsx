@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { openStateOn, type HoursByDate } from "@/lib/hours";
 import { formatCents } from "@/lib/money";
+import { AGREED_EVENT, hasAgreed } from "./first-run-agreement";
 import { campusToday } from "@/lib/time";
 
 /** localStorage key: the campus date it was last shown, or "off" for "don't show again". */
@@ -20,30 +20,33 @@ export interface WelcomePick {
 }
 
 /**
- * Once-a-day card on the first visit of the day: what's on today, how much is
- * open right now and a couple of picks. Only shown when today's menu is synced.
+ * Once-a-day card on the first visit of the day with three picks from today's
+ * menu. Only shown when today's menu is synced.
  */
-export function DailyWelcome({ date, dateLabel, dishes, fresh, cheap, spots, picks }: { date: string; dateLabel: string; dishes: number; fresh: number; cheap: number; spots: HoursByDate[]; picks: WelcomePick[] }) {
+export function DailyWelcome({ date, dateLabel, picks }: { date: string; dateLabel: string; picks: WelcomePick[] }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [show, setShow] = useState(false);
   const [never, setNever] = useState(false);
-  const [openNow, setOpenNow] = useState<number | null>(null);
 
   useEffect(() => {
-    let seen: string | null = null;
-    try {
-      seen = localStorage.getItem(WELCOME_KEY);
-    } catch {
-      return;
+    const check = () => {
+      let seen: string | null = null;
+      try {
+        seen = localStorage.getItem(WELCOME_KEY);
+      } catch {
+        return;
+      }
+      if (seen === "off" || seen === date || date !== campusToday() || !picks.length) return;
+      setShow(true);
+    };
+    // First visit: wait until the terms are agreed, so the two dialogs never stack.
+    if (!hasAgreed()) {
+      window.addEventListener(AGREED_EVENT, check, { once: true });
+      return () => window.removeEventListener(AGREED_EVENT, check);
     }
-    if (seen === "off" || seen === date || date !== campusToday()) return;
-    const now = new Date();
-    // Reading the clock and storage can only happen after mount, so this runs once here.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOpenNow(spots.filter((d) => openStateOn(d, now).state === "open").length);
-    setShow(true);
-  }, [date, spots]);
+    check();
+  }, [date, picks.length]);
 
   useEffect(() => {
     if (show) ref.current?.showModal();
@@ -76,23 +79,11 @@ export function DailyWelcome({ date, dateLabel, dishes, fresh, cheap, spots, pic
         <h2 id={titleId} className="mt-0.5 font-display text-2xl font-extrabold">
           Today at Mac
         </h2>
-        <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {[
-            [dishes.toLocaleString(), "dishes"],
-            [openNow ?? "–", "open now"],
-            fresh > 0 ? [fresh, "new today"] : [cheap, "under $8"],
-          ].map(([v, l]) => (
-            <div key={l} className="rounded-2xl bg-white/10 px-2 py-2">
-              <dt className="sr-only">{l}</dt>
-              <dd className="font-display text-xl font-bold tabular-nums">{v}</dd>
-              <dd className="text-xs text-white/80">{l}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-1 text-sm text-white/85">Three good picks on today&apos;s menu.</p>
       </div>
 
       {picks.length > 0 && (
-        <ul className="divide-y divide-border px-5">
+        <ul className="divide-y divide-border px-5 pt-1">
           {picks.map((p) => (
             <li key={p.id}>
               <Link href={`/food/${p.id}`} onClick={close} className="flex items-center gap-3 py-3">
@@ -109,9 +100,9 @@ export function DailyWelcome({ date, dateLabel, dishes, fresh, cheap, spots, pic
       )}
 
       <div className="space-y-3 border-t border-border p-5">
-        <Link href="/search" onClick={close} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-on-primary">
-          See today&apos;s menu <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
+        <button type="button" onClick={close} className="flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-bold text-on-primary">
+          Got it
+        </button>
         <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={never} onChange={(e) => setNever(e.target.checked)} className="h-4 w-4 accent-[var(--primary)]" />
           Don&apos;t show this again
