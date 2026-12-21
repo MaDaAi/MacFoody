@@ -63,7 +63,9 @@ export default async function ExplorePage() {
         <Notice tone="warning">Today&apos;s menu isn&apos;t out yet. Showing the menu from {formatDateLabel(day.date, today)}.</Notice>
       )}
 
-      <nav aria-label="Quick filters" className="scrollbar-none -mx-4 -mt-4 flex gap-2 overflow-x-auto px-4">
+      <TrySomethingNew />
+
+      <nav aria-label="Quick filters" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
         {QUICK_FILTERS.map((f) => (
           <Link key={f.label} href={f.href} className="shrink-0 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold shadow-card hover:border-accent-strong hover:bg-accent-soft">
             {f.label}
@@ -72,8 +74,6 @@ export default async function ExplorePage() {
       </nav>
 
       <PersonalRail />
-
-      <TrySomethingNew />
 
       <section>
         <SectionHeader title="Open now" href="/locations" linkLabel="All locations" />
