@@ -71,7 +71,6 @@ export function recommend(
     const ppd = proteinPerDollar(item);
     const protein = item.nutritionSuspect ? null : (item.nutrition.protein_g ?? null);
 
-    if (prefs.diets.length) reasons.push(`Officially ${prefs.diets.map(label).join(" + ")}`);
     if (prefs.excludeAllergens.length && item.allergenStatus !== "unknown") reasons.push("No listed conflicts with your allergen settings");
 
     switch (category) {
@@ -104,7 +103,7 @@ export function recommend(
         if (tried.has(item.id) || item.priceCents == null || item.priceCents < 400) continue;
         if (!item.nutritionSuspect && item.nutrition.calories != null && item.nutrition.calories < 250) continue;
         score = dailyRandom(opts.today ?? item.date, item.id);
-        reasons.push(item.firstSeen === opts.today ? "New on the menu today" : tried.size ? "You haven't logged this yet" : "Today's random pick");
+        if (item.firstSeen === opts.today) reasons.push("New on the menu today");
         break;
       case "for_you":
       default:
@@ -158,8 +157,4 @@ export function dailyRandom(day: string, id: string): number {
   h = Math.imul(h, 0xc2b2ae35);
   h ^= h >>> 16;
   return (h >>> 0) / 2 ** 32;
-}
-
-function label(tag: DietaryTag): string {
-  return { halal: "Halal", vegan: "Vegan", vegetarian: "Vegetarian", gluten_free: "Gluten-free", kosher: "Kosher" }[tag];
 }

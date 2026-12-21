@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Dish cards no longer repeat "Officially Halal" (or other diets) under the diet tag, and "Try something new" cards drop the "haven't logged" note; only "New on the menu today" stays.
 - Menu sync runs on GitHub 7 times a day, every 3 hours from 00:05 Toronto time; the on-campus computer only steps in when GitHub falls behind. Data-only sync commits no longer run the full test suite (a weekly run still checks new dish names).
 - "Trending this fortnight" is now "Trending the last 2 weeks".
 - Home page: the big banner is gone. It now opens with a plain "Today's menu" heading, quick filters and the food rows, with shorter titles and no extra explanations. The duplicate "Dining locations" grid and the community promo card were removed.
