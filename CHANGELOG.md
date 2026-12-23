@@ -6,7 +6,6 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- `setup.sh`, `start.sh` and `save.sh`: one command each to set up a computer, open the app, and save changes to the live site.
 - "Try something new" row at the top of the home page: dishes from today's menu you haven't logged, bought or saved, in a new random order every day (at most two per location at the front, no sides or add-ons). Diet and allergen settings still apply.
 - First-open agreement for people using MacFoody without an account: two unticked boxes (read and agree to the Terms, Privacy Policy and Guidelines; 13 or older) before the app can be used, shown again when the terms change. Legal pages stay readable before agreeing.
 - "Today at Mac" card: the first time you open the home page each day (only when today's menu is in), a short card shows three picks: most protein per dollar, most filling for the price, and the cheapest full meal. "Don't show this again" turns it off; Settings can turn it back on.
@@ -15,7 +14,6 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
-- README is a short step-by-step guide; the full project description moved to `docs/OVERVIEW.md`.
 - Dish cards no longer repeat "Officially Halal" (or other diets) under the diet tag, and "Try something new" cards drop the "haven't logged" note; only "New on the menu today" stays.
 - Menu sync runs on GitHub 7 times a day, every 3 hours from 00:05 Toronto time; the on-campus computer only steps in when GitHub falls behind. Data-only sync commits no longer run the full test suite (a weekly run still checks new dish names).
 - "Trending this fortnight" is now "Trending the last 2 weeks".
