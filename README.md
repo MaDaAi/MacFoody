@@ -4,135 +4,81 @@
 
 <h1 align="center">MacFoody</h1>
 
-<p align="center"><strong>Eat smarter at Mac.</strong></p>
-
 <p align="center">
-  Discover campus food, compare meals and manage your meal plan — all in one place.
+  Campus menus, search and meal-plan tracking for McMaster students.<br />
+  <a href="https://macfoody.vercel.app"><strong>Open the live site</strong></a>
 </p>
 
-<p align="center">
-  <a href="https://macfoody.vercel.app"><strong>Visit MacFoody</strong></a> ·
-  <a href="#features">Features</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
+## New computer? Do this once
 
-<p align="center">
-  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml"><img alt="Continuous integration" src="https://github.com/MaDaAi/MacFoody/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml"><img alt="Menu synchronization" src="https://github.com/MaDaAi/MacFoody/actions/workflows/sync-menus.yml/badge.svg" /></a>
-  <a href="LICENSE"><img alt="MIT license (code)" src="https://img.shields.io/badge/code_license-MIT-86204f" /></a>
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?logo=nextdotjs" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
-</p>
+Open a terminal. Copy one box, paste it with **Ctrl+Shift+V**, press **Enter**, and wait for it to finish before the next one.
 
-> **Development status:** MacFoody is under active development and supports invite-only testing. Access to the hosted app may require an invitation.
+**1. Install the tools** (this is for CachyOS). Type your computer password if it asks; you won't see it as you type. If it asks a yes/no question, answer yes.
 
-## About
+```bash
+sudo pacman -Syu --needed git github-cli nodejs-lts-krypton npm
+```
 
-MacFoody is a student-built progressive web app designed to make dining at McMaster University easier. Instead of switching between menu reports, operating hours and a separate budgeting tool, students can discover what is being served, check whether it meets their needs, compare options and keep track of spending in one interface.
+**2. Sign in to GitHub.** It shows a code, then opens your browser. Type the code there.
 
-The project brings together automated data ingestion, a rule-based search engine, community features and on-device financial and nutrition tracking.
+```bash
+gh auth login --hostname github.com --git-protocol https --web
+```
 
-MacFoody is an independent student project. It is **not affiliated with, endorsed by or operated by McMaster University**.
+**3. Download the app**
 
-## Features
+```bash
+gh repo clone MaDaAi/MacFoody
+```
 
-| Feature | What MacFoody offers |
+**4. Go into its folder**
+
+```bash
+cd MacFoody
+```
+
+**5. Set everything up**
+
+```bash
+bash setup.sh
+```
+
+When it says **All set**, you're done. You never have to do this part again on that computer.
+
+## Every day
+
+Open a terminal and go to the folder first:
+
+```bash
+cd ~/MacFoody
+```
+
+| I want to... | Type this |
 | --- | --- |
-| **Campus food discovery** | Daily published menus, prices, dining locations, station hours, open/closed status, favourites, and an "I'm near" building picker that sorts places by walking time. |
-| **Smart search** | Natural-language queries, saved filters and personalised recommendations. Search by price, nutrients, dietary labels, ingredients/allergens, location and serving time. Strict mode excludes dishes with missing relevant information. |
-| **Meal comparison** | Detailed dish pages with nutrition, ingredients, dietary classifications, price history and reviews. Compare up to four dishes side by side. |
-| **Meal-plan budgeting** | Manually enter a TouchNet balance, log purchases, view daily spending estimates, reconcile transactions and forecast the remaining balance. Supports residence, commuter and custom budgets, with CSV import/export. |
-| **Community** | Google sign-in, public profiles, student reviews, photo submissions, helpful votes, following and ratings for taste, portion and value. |
-| **Optional food diary** | On-device meal logging, serving adjustments, custom foods, saved meals, weekly summaries and configurable nutrition goals. Tracking can be disabled. |
-| **Installable web app** | Responsive light/dark interface, home-screen installation on supported devices and offline access to recently viewed menus when available. |
+| **Open the app** | `bash start.sh` |
+| **Stop the app** | Press **Ctrl+C** in the terminal |
+| **Save my changes and update the live site** | `bash save.sh "what I changed"` |
 
-### Search in everyday language
+`start.sh` gets the newest version for you. `save.sh` checks for mistakes first and asks before anything goes live.
 
-```text
-halal meals under $12 at Centro
-at least 30 g protein
-dairy-free breakfast
-```
+**Switching computers?** Run `save.sh` on the one you're leaving and `start.sh` on the other one.
 
-Queries are translated into structured filters by a deterministic parser, without a paid generative AI API. Dietary classifications are drawn from published labels rather than guessed from a dish's name.
+## Something went wrong?
 
-## Engineering highlights
-
-- **Automated data pipeline** — A Python ingestion job parses published menus, nutrition labels and operating hours into versioned JSON snapshots. GitHub Actions schedules regular refreshes and catch-up runs when the current day's menu is missing. Failed syncs preserve the last good data.
-- **Traceable information** — Source links, retrieval timestamps, HTTP metadata and content fingerprints provide a record of where menu information came from. Missing values remain unknown, and suspicious nutrition figures are excluded from nutrition rankings.
-- **Constraint-aware recommendations** — Search and recommendations share the same filter engine. Dish rankings use confidence-weighted ratings rather than relying on raw star averages alone.
-- **Versioned budgeting logic** — Meal-plan policies are separated from the UI, and currency calculations use integer cents to avoid floating-point rounding errors. Budget estimates are based on manually entered balances, not access to university accounts.
-- **Privacy and community safeguards** — Tracker and diary records are stored locally by default. Supabase uses row-level security for community data; the app includes content reporting, a language filter, photo screening and moderator approval, account export/deletion and a moderation audit log.
-- **Automated quality checks** — CI runs linting, TypeScript checks, unit tests, browser-based end-to-end tests, accessibility tests, dependency checks, licence-notice checks and Python ingestion tests.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[Published menus and hours] --> B[Python ingestion]
-    B --> C[Versioned JSON snapshots]
-    C --> D[Next.js application]
-    D <--> E[Supabase community services]
-    D <--> F[On-device tracker and diary]
-    G[GitHub Actions] --> B
-```
-
-| Layer | Technologies |
+| Problem | Do this |
 | --- | --- |
-| Frontend and server | Next.js 16 (App Router), React 19, TypeScript |
-| UI and visualisation | Tailwind CSS 4, Lucide, Recharts |
-| Community backend | Supabase Auth, PostgreSQL, Storage, Row Level Security |
-| Data ingestion | Python 3.12, httpx, BeautifulSoup |
-| Testing | Vitest, Playwright, axe-core, Pytest |
-| Deployment and automation | Vercel, GitHub Actions |
+| "No such file or directory" | You're in the wrong folder. Run `cd ~/MacFoody` and try again. |
+| "Port 3000 is in use" | The app is already open in another terminal. Use that one, or press **Ctrl+C** there. |
+| The sign-in page says accounts aren't connected | Normal on your own computer. Sign-in works on the live site. |
+| Menus are old | Normal while McMaster's menu site only works on campus. |
+| Anything else | Run `bash setup.sh` again. It's safe to repeat. |
 
-See [Architecture](docs/ARCHITECTURE.md) for the full data flow, caching strategy and design decisions.
+**Don't use GitHub's "Download ZIP" button.** A ZIP can't get updates or save your changes.
 
-## Project structure
+**On Windows:** use the **Git Bash** app as your terminal. For step 1, install [Git](https://git-scm.com/downloads), [GitHub CLI](https://cli.github.com) and [Node.js LTS](https://nodejs.org) instead.
 
-```text
-MacFoody/
-├── src/app/              Next.js pages and API routes
-├── src/components/       UI and feature components
-├── src/lib/              Search, budgeting, nutrition and data logic
-├── ingestion/            Python menu and hours ingestion pipeline
-├── data/                 Versioned menu and metadata snapshots
-├── supabase/migrations/  Database schema and security policies
-├── tests/                Unit and browser tests
-├── public/               App assets and service worker
-├── docs/                 Engineering documentation
-└── .github/workflows/    CI, monitoring and scheduled data synchronization
-```
+## More
 
-## Data sources and limitations
+How it works, features and data sources: [docs/OVERVIEW.md](docs/OVERVIEW.md)
 
-MacFoody uses published information from:
-
-- [MacNutrition](https://macnutrition.mcmaster.ca/Nutrition/ServiceMenuReport/Today) — menus, prices, nutrition, ingredients, allergens and dietary classifications.
-- [Hospitality Services](https://hospitality.mcmaster.ca/maceats/open-now/) — dining locations and hours.
-- [Residence meal-plan information](https://hospitality.mcmaster.ca/meal-plans-and-cards/meal-plans/) — published policy used for budgeting estimates.
-
-Menus are provided for planning, not live inventory. Some outlets do not publish full nutrition data. Prices, menus, ingredients, labels and hours may change, and published values can contain errors. Confirm food allergies and dietary requirements with dining staff before ordering.
-
-The meal-plan tracker is an estimate and **does not connect to MacCard, MacID or TouchNet accounts**. The official account balance remains the source of truth.
-
-Read the [data-source and verification notes](docs/DATA_SOURCES.md) for coverage, retrieval methods and known limitations.
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Data sources and verification](docs/DATA_SOURCES.md)
-- [Database](docs/DATABASE.md)
-- [API](docs/API.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
-
-## License and attribution
-
-Copyright © 2026 Mansoor Alakoozai.
-
-The source code is licensed under the [MIT License](LICENSE). Published third-party menu, nutrition, allergen and operating-hours data is **not** included in the MIT licence and remains the property of its respective owner. See [Third-party notices](THIRD_PARTY_NOTICES.md) for software and font licences.
-
-MacFoody is currently developed as an independent student project for non-commercial student use. References to McMaster University and its dining services identify the campus and sources of information and do not imply an official partnership.
+MacFoody is an independent student project. It is **not affiliated with, endorsed by or operated by McMaster University**. The code is under the [MIT License](LICENSE); the menu data is not, and remains the property of McMaster University.
